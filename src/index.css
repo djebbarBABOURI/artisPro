@@ -198,3 +198,132 @@ dialog.modale::backdrop {
         transition: none !important
     }
 }
+
+/* Habillage */
+@layer base {
+    body {
+        background: linear-gradient(180deg, #fff7e8, #f7f8fc 30rem) no-repeat #f7f8fc
+    }
+}
+
+.carte {
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px #0f23400d, 0 8px 24px #0f23400a
+}
+
+.survol {
+    transition: translate .2s, box-shadow .2s
+}
+
+.survol:hover {
+    translate: 0 -4px;
+    box-shadow: 0 18px 40px #0f23401f
+}
+
+.champ:focus {
+    border-color: var(--color-blue-500);
+    box-shadow: 0 0 0 4px #ffa80026;
+    outline: none
+}
+
+.btn {
+    box-shadow: 0 6px 16px #ffa80040
+}
+
+.btn2 {
+    background: #fff
+}
+
+.pastille {
+    display: inline-block;
+    border-radius: 999px;
+    padding: .15rem .7rem;
+    font-size: .85rem;
+    font-weight: 600
+}
+
+dialog.modale.large {
+    width: min(42rem, calc(100% - 2rem))
+}
+
+/* Mode sombre */
+.bouton-theme {
+    position: fixed;
+    bottom: 4.5rem;
+    inset-inline-end: 1rem;
+    z-index: 50
+}
+
+.avatar {
+    background: linear-gradient(135deg, #ffa800, #ff8a00);
+    color: #fff
+}
+
+body {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+/* Palette crème, orange et bleu nuit */
+:root {
+    --creme: #fbeac8;
+    --creme-doux: #fcf3e2;
+    --color-blue-50: #fff7e8;
+    --color-blue-100: #fdecc4;
+    --color-blue-400: #ffbc3d;
+    --color-blue-500: #ffb11f;
+    --color-blue-600: #ffa800;
+    --color-blue-700: #a86400;
+    --color-blue-800: #8a5200
+}
+
+body {
+    background: #fafafa
+}
+
+.hero {
+    background: var(--creme)
+}
+
+.creme {
+    background: var(--creme-doux)
+}
+
+.btn {
+    color: #0f2340
+}
+
+.btn:hover {
+    background: #ffba33;
+    color: #0f2340
+}
+
+.anneau {
+    box-shadow: 0 0 0 6px var(--creme-doux)
+}
+
+.avatar {
+    background: var(--creme);
+    color: #0f2340
+}
+
+#footer {
+    background: var(--creme) !important;
+    color: #0f2340 !important
+}
+
+#footer :is(h3, p, a, li, span, nav) {
+    color: #0f2340
+}
+
+#footer a.bg-blue-600 {
+    background: #ffa800
+}
+
+#footer input,
+#footer .bg-gray-800 {
+    background: #fff
+}
+
+.logo {
+    width: auto
+}
