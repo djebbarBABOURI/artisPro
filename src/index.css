@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+.custom-backdrop {
+    backdrop-filter: blur(8px);
+    /* Applique un flou à l'arrière-plan */
+    -webkit-backdrop-filter: blur(8px);
+    /* Pour Safari */
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border-right: 1px solid #e5e7eb;
+    background-color: white;
+}
+
+.sidebar-header {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-menu {
+    padding: 0.5rem 0;
+}
+
+.sidebar-menu-item {
+    margin: 0.25rem 0;
+}
+
+.sidebar-menu-button {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    color: #4b5563;
+    transition: all 0.2s;
+}
+
+.sidebar-menu-button:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.sidebar-footer {
+    padding: 1rem 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+@theme {
+    --font-sans: "Figtree", sans-serif;
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --color-black: #0f2340;
+    --color-blue-50: #fff7e8;
+    --color-blue-100: #dfe6fb;
+    --color-blue-200: #c3d0f7;
+    --color-blue-300: #9db0f0;
+    --color-blue-400: #6c87e8;
+    --color-blue-500: #ffa800;
+    --color-blue-600: #ffa800;
+    --color-blue-700: #2544ad;
+    --color-blue-800: #1f378a;
+    --color-blue-900: #1b2e6e;
+    --color-gray-50: #f5f7fb;
+    --color-gray-100: #ecf0f7;
+    --color-gray-200: #dfe4ee;
+    --color-gray-300: #c8d0df;
+    --color-gray-400: #8792a8;
+    --color-gray-500: #5f6b83;
+    --color-gray-600: #475269;
+    --color-gray-700: #343e55;
+    --color-gray-800: #232c42;
+    --color-gray-900: #0f2340;
+}
+
+@layer base {
+    body {
+        color: var(--color-gray-900);
+        background: #fff
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        letter-spacing: -.01em
+    }
+
+    button,
+    a,
+    select,
+    [role=button] {
+        cursor: pointer;
+        transition: background-color .2s, color .2s, border-color .2s
+    }
+
+    button:disabled {
+        cursor: not-allowed
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-blue-400);
+        outline-offset: 2px
+    }
+
+    table {
+        font-variant-numeric: tabular-nums
+    }
+
+    main {
+        animation: entree .25s ease
+    }
+}
+
+.champ {
+    width: 100%;
+    border: 1px solid var(--color-gray-300);
+    border-radius: .75rem;
+    background: #fff;
+    padding: .65rem .85rem
+}
+
+.champ[aria-invalid=true] {
+    border-color: #dc2626
+}
+
+.btn {
+    border-radius: 999px;
+    background: var(--color-blue-600);
+    color: #fff;
+    padding: .65rem 1.25rem;
+    font-weight: 600
+}
+
+.btn:hover {
+    background: var(--color-blue-700)
+}
+
+.btn:disabled {
+    opacity: .5
+}
+
+.btn2 {
+    border-radius: 999px;
+    border: 1px solid var(--color-gray-300);
+    padding: .6rem 1.1rem;
+    font-weight: 600
+}
+
+.btn2:hover {
+    background: var(--color-blue-50)
+}
+
+.carte {
+    border: 1px solid var(--color-gray-200);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1.25rem
+}
+
+dialog.modale {
+    margin: auto;
+    width: min(28rem, calc(100% - 2rem));
+    max-height: 92dvh;
+    border-radius: 1.5rem;
+    border-top: 6px solid #ffa800;
+    box-shadow: 0 30px 80px #0f234040;
+    transition: opacity .2s, translate .2s
+}
+
+dialog.modale::backdrop {
+    background: #0f234080;
+    backdrop-filter: blur(6px)
+}
+
+@starting-style {
+    dialog[open].modale {
+        opacity: 0;
+        translate: 0 14px
+    }
+}
+
+@keyframes entree {
+    from {
+        opacity: 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
