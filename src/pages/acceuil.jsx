@@ -1,17 +1,20 @@
-import Logo from '../components/logo'
+import Logo from '../components/logo';
+import Calendrier from '../components/calendrier';
+import { demandes, api, token } from '../demo';
 
 function Acceuil() {
-
     return (
-
         <div>
             Hello World !
             <Logo />
-        </div>
 
+            <Calendrier
+                demandes={demandes}
+                api={api}
+                token={token}
+            />
+        </div>
     );
 }
-
-
 
 export default Acceuil;
