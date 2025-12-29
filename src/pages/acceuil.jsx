@@ -10,7 +10,7 @@ import {
     Realisations,
     Statistiques
 } from '../components/galerie';
-
+import AuthModal from "../components/AuthModal";
 import { api, MDP } from '../demo';
 import { useMetiers } from "../components/metiers";
 function Acceuil() {
@@ -20,6 +20,13 @@ function Acceuil() {
     const [erreur, setErreur] = useState('');
     const [chargement, setChargement] = useState(true);
     const metiers = useMetiers();
+
+    const [mode, setMode] = useState(null);
+
+    const connexionReussie = (data) => {
+        setUser(data.user);
+        setMode(null);
+    };
     useEffect(() => {
         const charger = async () => {
             try {
@@ -60,8 +67,31 @@ function Acceuil() {
 
     return (
         <main className="space-y-6 p-4">
+            <header className="flex items-center justify-between p-4">
+                <Logo />
 
-            <Logo />
+                <div className="flex gap-2">
+                    <button
+                        className="btn2"
+                        onClick={() => setMode("connexion")}
+                    >
+                        Connexion
+                    </button>
+
+                    <button
+                        className="btn"
+                        onClick={() => setMode("inscription")}
+                    >
+                        Inscription
+                    </button>
+                </div>
+            </header>
+
+            <AuthModal
+                mode={mode}
+                setMode={setMode}
+                onOk={connexionReussie}
+            />
 
             <h1 className="text-2xl font-bold">
                 Bienvenue {user?.nom}
