@@ -1,19 +1,99 @@
+
+import { useEffect, useState } from 'react';
+
 import Logo from '../components/logo';
 import Calendrier from '../components/calendrier';
-import { demandes, api, token } from '../demo';
+
+import {
+    Avatar,
+    PhotoProfil,
+    Realisations,
+    Statistiques
+} from '../components/galerie';
+
+import { api, MDP } from '../demo';
 
 function Acceuil() {
+    const [token, setToken] = useState(null);
+    const [user, setUser] = useState(null);
+    const [demandes, setDemandes] = useState([]);
+    const [erreur, setErreur] = useState('');
+    const [chargement, setChargement] = useState(true);
+
+    useEffect(() => {
+        const charger = async () => {
+            try {
+                // Connexion au compte client de démonstration
+                const session = await api('/connexion', null, {
+                    email: 'admin@artispro.dz',
+                    mdp: MDP
+                });
+
+                setToken(session.token);
+                setUser(session.user);
+
+                // Récupération des demandes
+                const resultat = await api(
+                    '/demandes',
+                    session.token
+                );
+
+                setDemandes(resultat);
+
+            } catch (e) {
+                setErreur(e.message);
+            } finally {
+                setChargement(false);
+            }
+        };
+
+        charger();
+    }, []);
+
+    if (chargement) {
+        return <p>Chargement de votre espace...</p>;
+    }
+
+    if (erreur) {
+        return <p role="alert">{erreur}</p>;
+    }
+
     return (
-        <div>
-            Hello World !
+        <main className="space-y-6 p-4">
+
             <Logo />
 
+            <h1 className="text-2xl font-bold">
+                Bienvenue {user?.nom}
+            </h1>
+
+            {/* Profil */}
+            <section>
+                <PhotoProfil
+                    token={token}
+                    user={user}
+                    onMaj={(avatar) =>
+                        setUser((ancien) => ({
+                            ...ancien,
+                            avatar
+                        }))
+                    }
+                />
+
+                <Avatar
+                    nom={user.nom}
+                    id={user.avatar}
+                />
+            </section>
+
+            {/* Calendrier */}
             <Calendrier
                 demandes={demandes}
                 api={api}
                 token={token}
             />
-        </div>
+
+        </main>
     );
 }
 
