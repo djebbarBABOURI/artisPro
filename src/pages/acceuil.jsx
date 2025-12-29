@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import Logo from '../components/logo';
 import Calendrier from '../components/calendrier';
-
+import Artisans from "../components/artisans";
 import {
     Avatar,
     PhotoProfil,
@@ -12,14 +12,14 @@ import {
 } from '../components/galerie';
 
 import { api, MDP } from '../demo';
-
+import { useMetiers } from "../components/metiers";
 function Acceuil() {
     const [token, setToken] = useState(null);
     const [user, setUser] = useState(null);
     const [demandes, setDemandes] = useState([]);
     const [erreur, setErreur] = useState('');
     const [chargement, setChargement] = useState(true);
-
+    const metiers = useMetiers();
     useEffect(() => {
         const charger = async () => {
             try {
@@ -93,6 +93,30 @@ function Acceuil() {
                 token={token}
             />
 
+            {/* Espace artisan */}
+            {user.role === 'artisan' && (
+                <Realisations
+                    api={api}
+                    token={token}
+                />
+            )}
+
+            {/* Espace administrateur */}
+            {user.role === 'admin' && (
+                <Statistiques
+                    api={api}
+                    token={token}
+                />
+            )}
+
+            <Artisans />
+            <select>
+                {metiers.map((metier, index) => (
+                    <option key={`${metier}-${index}`} value={metier}>
+                        {metier}
+                    </option>
+                ))}
+            </select>
         </main>
     );
 }
