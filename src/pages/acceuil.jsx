@@ -14,7 +14,10 @@ import AuthModal from "../components/AuthModal";
 import { api, MDP } from '../demo';
 import { useMetiers } from "../components/metiers";
 import Footer from "../components/footer";
-
+import Header from "../components/header";
+import Info from "../components/info";
+import { Methode, Villes } from "../components/sections";
+import TestimonialsSection from "../components/TestimonialsSection";
 function Acceuil() {
     const [token, setToken] = useState(null);
     const [user, setUser] = useState(null);
@@ -69,6 +72,7 @@ function Acceuil() {
 
     return (
         <main className="space-y-6 p-4">
+            <Header />
             <header className="flex items-center justify-between p-4">
                 <Logo />
 
@@ -149,6 +153,16 @@ function Acceuil() {
                     </option>
                 ))}
             </select>
+
+            <Info />
+
+            <Methode />
+
+            <Artisans />
+
+            <Villes />
+
+            <TestimonialsSection />
             <Footer />
         </main>
     );

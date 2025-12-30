@@ -1,0 +1,40 @@
+import { MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useApi } from "./artisans";
+
+const ETAPES = [["Décrire", "Expliquez votre panne en quelques mots"], ["Comparer", "Recevez les devis des artisans"], ["Réserver", "Choisissez un créneau qui vous convient"], ["Noter", "Donnez votre avis après le travail"]];
+
+export function Methode() {
+    return (
+        <section className="mx-auto max-w-6xl px-4 py-16">
+            <p className="text-center font-bold uppercase text-[#b36b00]">Notre méthode</p>
+            <h2 className="mb-8 text-center text-3xl font-bold">Votre dépannage, en 4 temps</h2>
+            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{ETAPES.map(([titre, texte], i) => (
+                <li key={titre} className="carte survol"><span className="creme mb-3 grid size-10 place-items-center rounded-full font-bold">{i + 1}</span><h3 className="font-bold">{titre}</h3><p className="text-sm text-gray-600">{texte}</p></li>))}
+            </ol>
+        </section>
+    );
+}
+
+export function Villes() {
+    const { liste } = useApi("/artisans");
+    const villes = [...new Set(liste.map((a) => a.ville))].sort();
+    if (!villes.length) return null;
+    return (
+        <section className="hero px-4 py-16">
+            <div className="mx-auto max-w-6xl">
+                <h2 className="mb-8 text-center text-3xl font-bold">Où nous trouver ?</h2>
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{villes.map((v) => {
+                    const ici = liste.filter((a) => a.ville === v);
+                    return (
+                        <li key={v}><Link className="carte survol flex h-full items-start gap-4" to={`/artisans?region=${encodeURIComponent(v)}`}>
+                            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#ffa800] text-[#0f2340]"><MapPin /></span>
+                            <span className="me-auto"><b className="block text-lg">{v}</b><span className="text-sm">{ici.length} artisan(s)</span>
+                                <span className="mt-2 flex flex-wrap gap-1">{[...new Set(ici.map((a) => a.metier))].map((m) => <span key={m} className="pastille creme">{m}</span>)}</span></span>
+                            <span aria-hidden="true">→</span>
+                        </Link></li>);
+                })}</ul>
+            </div>
+        </section>
+    );
+}
