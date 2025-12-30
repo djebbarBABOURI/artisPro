@@ -13,6 +13,8 @@ import {
 import AuthModal from "../components/AuthModal";
 import { api, MDP } from '../demo';
 import { useMetiers } from "../components/metiers";
+import Footer from "../components/footer";
+
 function Acceuil() {
     const [token, setToken] = useState(null);
     const [user, setUser] = useState(null);
@@ -147,6 +149,7 @@ function Acceuil() {
                     </option>
                 ))}
             </select>
+            <Footer />
         </main>
     );
 }
