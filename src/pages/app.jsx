@@ -1,0 +1,195 @@
+import { useMetiers } from "../components/metiers";
+const locale = () => "fr-FR";
+import { useCallback, useEffect, useRef, useState } from "react";
+import AuthModal from "../components/AuthModal";
+import Logo from "../components/logo";
+import { Link } from "react-router-dom";
+import EspaceDemandes from "../components/demandes";
+import { Compte, Messages, Validation } from "../components/espace";
+import Calendrier from "../components/calendrier";
+import { Avatar, Realisations, Statistiques } from "../components/galerie";
+import Tableau from "../components/tableau";
+
+const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const champ = "champ";
+const bouton = "btn";
+const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée" };
+const lire = (f) => Object.fromEntries(new FormData(f));
+
+async function api(chemin, token, corps, method = corps ? "POST" : "GET") {
+    const r = await fetch(API + chemin, {
+        method, body: corps && JSON.stringify(corps),
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    });
+    const data = await r.json();
+    if (!r.ok) throw Object.assign(new Error(typeof data.detail === "string" ? data.detail : "Vérifiez les champs saisis."), { status: r.status });
+    return data;
+}
+
+function Acces({ onOk }) {
+    const [mode, setMode] = useState("connexion"); // la fenêtre s’ouvre dès qu’il faut un compte
+    return (
+        <section className="carte mx-auto max-w-md space-y-3 text-center">
+            <h2 className="text-2xl font-bold">Votre espace ArtisPro</h2>
+            <p className="text-gray-600">Connectez-vous pour suivre vos demandes, devis et rendez-vous.</p>
+            <button className="btn me-2" onClick={() => setMode("connexion")}>Connexion</button>
+            <button className="btn2" onClick={() => setMode("inscription")}>Inscription</button>
+            <AuthModal mode={mode} setMode={setMode} onOk={onOk} />
+        </section>
+    );
+}
+
+function Nouvelle({ diag, analyser, creer }) {
+    const METIERS = useMetiers();
+    const [metier, setMetier] = useState("");
+    const choisi = metier || diag?.metier || "";
+    return (
+        <form id="nouvelle" className="carte space-y-3" onSubmit={(e) => { e.preventDefault(); creer({ ...lire(e.target), metier: choisi }, e.target); setMetier(""); }}>
+            <h2 className="text-lg font-semibold">Décrivez votre problème</h2>
+            <textarea name="texte" aria-label="Décrivez votre problème" className={champ} minLength="8" required onChange={(e) => analyser(e.target.value)} placeholder="Ex. : l’eau coule sous l’évier" />
+            {diag?.alerte && <p className="font-semibold text-red-700">{diag.alerte}</p>}
+            {diag?.metier && <p>Diagnostic : {diag.metier}, {diag.urgence} (confiance {Math.round(diag.confiance * 100)} %)</p>}
+            <select className={champ} value={choisi} onChange={(e) => setMetier(e.target.value)} required aria-label="Métier">
+                <option value="">Choisir le métier</option>{METIERS.map((m) => <option key={m}>{m}</option>)}
+            </select>
+            <input name="ville" className={champ} placeholder="Ville" required />
+            <button className={bouton}>Envoyer la demande</button>
+        </form>
+    );
+}
+
+function Carte({ d, role, agir, supprimer }) {
+    const form = (action, bouton_, champs) => (
+        <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); agir(d.id, action, lire(e.target)); }}>
+            {champs}<button className={bouton}>{bouton_}</button>
+        </form>
+    );
+    return (
+        <li className="carte space-y-2">
+            <p className={d.urgence === "urgent" ? "font-semibold text-red-700" : "font-semibold"}>{d.metier}, {d.urgence}. {STATUT[d.statut]}</p>
+            <p data-brut className="break-words">{d.texte}</p>
+            <p className="text-sm text-gray-600">Client : {d.client}, {d.ville}{d.artisan && `. Artisan : ${d.artisan}`}</p>
+            {d.prix && <p>Devis : {d.prix} DA. {d.detail}</p>}
+            {d.rdv && <p>Rendez-vous : {d.rdv.replace("T", " à ")}</p>}
+            {d.note && <p>Avis : {d.note}/5. {d.avis}</p>}
+            {role === "artisan" && ["nouvelle", "devis"].includes(d.statut) && !d.prix && form("devis", "Envoyer le devis", <>
+                <input name="prix" type="number" min="1" className={champ} placeholder="Prix en DA" aria-label="Prix en DA" required />
+                <input name="detail" className={champ} placeholder="Ce qui est inclus" aria-label="Ce qui est inclus" /></>)}
+            {role === "client" && d.statut === "devis" && d.offres.length > 0 && <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); agir(d.id, "accepter", lire(e.target)); }}>
+                <fieldset className="space-y-1"><legend className="font-semibold">Choisissez un devis ({d.offres.length})</legend>
+                    {d.offres.map((o) => <label key={o.id} className="flex gap-2 rounded-xl border border-gray-200 p-2 has-checked:border-[#ffa800] has-checked:bg-amber-50">
+                        <input type="radio" name="devis_id" value={o.id} required defaultChecked={d.offres.length === 1} />
+                        <span><b>{o.prix} DA</b>, {o.artisan}<span className="block text-sm text-gray-600">{o.detail}</span></span>
+                    </label>)}
+                </fieldset>
+                <input name="rdv" type="datetime-local" className={champ} required aria-label="Date du rendez-vous" />
+                <button className={bouton}>Accepter et fixer le rendez-vous</button>
+            </form>}
+            {role === "artisan" && d.statut === "acceptee" && form("terminer", "Marquer comme terminé")}
+            {role === "client" && d.statut === "terminee" && !d.note && form("avis", "Publier l’avis", <>
+                <input name="note" type="number" min="1" max="5" className={champ} placeholder="Note sur 5" aria-label="Note sur 5" required />
+                <input name="avis" className={champ} placeholder="Votre commentaire" aria-label="Votre commentaire" /></>)}
+            {role === "admin" && <button className="text-red-700 underline" onClick={() => window.confirm("Supprimer définitivement cette demande ?") && supprimer(d.id)}>Supprimer</button>}
+        </li>
+    );
+}
+
+export default function Application() {
+    const [session, setSession] = useState(() => JSON.parse(sessionStorage.getItem("artispro") || "null"));
+    const [demandes, setDemandes] = useState([]);
+    const [diag, setDiag] = useState(null);
+    const [erreur, setErreur] = useState("");
+    const [chargement, setChargement] = useState(true);
+    const [succes, setSucces] = useState("");
+    const ws = useRef(null);
+    const token = session?.token;
+    const [filtre, setFiltre] = useState("");
+    const [recherche, setRecherche] = useState("");
+    const [contact] = useState(() => Number(new URLSearchParams(window.location.search).get("contact")) || null);
+    const [vue, setVue] = useState(contact ? "messages" : "tableau");
+    const [version, setVersion] = useState(0);
+    const [page, setPage] = useState(0);
+    useEffect(() => { setPage(0); }, [filtre, recherche]);
+    const [avatar, setAvatar] = useState(null);
+    const garder = (s) => { s ? sessionStorage.setItem("artispro", JSON.stringify(s)) : sessionStorage.removeItem("artispro"); setSession(s); setErreur(""); setDemandes([]); setDiag(null); setSucces(""); setChargement(true); };
+    const echec = (e) => {
+        if (e.status === 401 && sessionStorage.getItem("artispro")) { garder(null); setErreur("Session expirée, reconnectez-vous."); }
+        else setErreur(e.message);
+    };
+    const charger = useCallback(() => token && api("/demandes", token).then(setDemandes).catch(echec).finally(() => setChargement(false)), [token]);
+
+    useEffect(() => {
+        if (!token) return;
+        const s = new WebSocket(`${API.replace("http", "ws")}/ws?token=${token}`);
+        ws.current = s;
+        charger(); // signale aussi une session expirée, que le WebSocket refuserait sans explication
+        s.onopen = () => { charger(); setVersion((v) => v + 1); };
+        s.onmessage = (e) => { const m = JSON.parse(e.data); if (m.type === "maj") charger(); else if (m.type === "message") setVersion((v) => v + 1); else setDiag(m); };
+        return () => s.close();
+    }, [token, charger]);
+
+    const faire = (p) => { setErreur(""); setSucces(""); return p.then(() => { setSucces("C’est enregistré."); return charger(); }).catch(echec); };
+
+    useEffect(() => { setAvatar(null); if (token) api("/moi", token).then((u) => setAvatar(u.avatar)).catch(() => { }); }, [token]);
+    const role = session?.user.role;
+    const vues = demandes.filter((d) => (!filtre || d.statut === filtre) && `${d.texte} ${d.ville} ${d.metier} ${d.client} ${d.artisan ?? ""}`.toLowerCase().includes(recherche.toLowerCase()));
+    const pages = Math.ceil(vues.length / 2);
+    if (page && page >= pages) setPage(Math.max(0, pages - 1));
+    const suivi = !session ? null : (
+        <section id="suivi" className="space-y-3">
+            <h2 className="text-xl font-bold">Demandes ({demandes.length})</h2>
+            <input type="search" className="champ" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher un problème, une ville, un nom" aria-label="Rechercher" />
+            {chargement ? <p className="carte text-gray-500">Chargement des demandes…</p>
+                : !vues.length && <p className="carte text-center text-gray-500">{demandes.length ? "Aucun résultat. Retirez le filtre ou la recherche." : "Aucune demande pour le moment. Elles apparaîtront ici."}</p>}
+            <ul className="space-y-3">{vues.slice(page * 2, page * 2 + 2).map((d) => <Carte key={d.id} d={d} role={role}
+                agir={(id, a, c) => faire(api(`/demandes/${id}/${a}`, token, c))}
+                supprimer={(id) => faire(api(`/demandes/${id}`, token, null, "DELETE"))} />)}</ul>
+            {pages > 1 && <nav className="flex items-center justify-center gap-3" aria-label="Pages des demandes">
+                <button className="btn2" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</button>
+                <span dir="ltr">{page + 1} / {pages}</span>
+                <button className="btn2" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Suivant</button>
+            </nav>}
+        </section>
+    );
+    const lien = "rounded-xl px-3 py-2 font-semibold hover:bg-white/10";
+
+    return (
+        <div className="min-h-screen bg-[#fafafa] text-[#0f2340] lg:grid lg:grid-cols-[15rem_1fr]">
+            <aside className="app-nav flex flex-wrap items-center gap-2 bg-[#0f2340] p-4 text-white lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-stretch">
+                <Link to="/" className="me-auto lg:me-0 lg:mb-6"><Logo fonceToujours className="h-12" /></Link>
+                {session && <>
+                    <div className="app-liens">
+                        {[["tableau", "Tableau de bord"], ["demandes", "Demandes"], ["calendrier", "Calendrier"], ["messages", "Messages"], ...(role === "admin" ? [["artisans", "Comptes"], ["stats", "Statistiques"]] : [])].map(([cle, nom]) =>
+                            <button key={cle} aria-current={vue === cle ? "page" : undefined} className={`${lien} text-start ${vue === cle ? "bg-white/15 text-[#ffa800]" : ""}`} onClick={() => setVue(cle)}>{nom}</button>)}
+                    </div>
+                    <div className="bloc-compte">
+                        <button className={`flex items-center gap-3 rounded-xl p-2 text-start hover:bg-white/10 ${vue === "compte" ? "bg-white/15" : ""}`} onClick={() => setVue("compte")}>
+                            <Avatar nom={session.user.nom} id={avatar} className="size-11" />
+                            <span className="min-w-0"><b className="block text-[#ffa800]">Mon compte</b><span data-brut className="block truncate text-sm">{session.user.nom}</span></span>
+                        </button>
+                        <button className={`${lien} w-full border border-white/30 text-sm`} onClick={() => { garder(null); window.location.assign("/"); }}>Se déconnecter</button>
+                    </div>
+                </>}
+            </aside>
+            <main className="app-main min-w-0 space-y-6 p-4 md:p-8">
+                {erreur && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-700">{erreur}</p>}
+                {succes && <p role="status" className="rounded-xl bg-green-50 p-3 text-green-800">{succes}</p>}
+                {session && <EspaceDemandes cache={vue !== "demandes"} suivi={suivi} guide={null} outils={role === "client" ? <div className="space-y-6">
+                    <Nouvelle diag={diag}
+                        analyser={(texte) => ws.current?.readyState === 1 && ws.current.send(JSON.stringify({ texte }))}
+                        creer={(d, f) => faire(api("/demandes", token, d).then(() => { f.reset(); setDiag(null); }))} />
+                </div> : null} />}
+                {!session ? <Acces onOk={garder} />
+                    : vue === "demandes" ? null
+                        : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
+                            : vue === "messages" ? <Messages key={token} api={api} token={token} version={version} initial={contact} />
+                                : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
+                                    : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
+                                        : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
+                                            : <>
+                                                <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
+                                            </>}
+            </main>
+        </div>
+    );
+}
