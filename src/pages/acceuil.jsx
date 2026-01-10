@@ -10,14 +10,16 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import { useApi } from "../components/artisans";
 import { useState } from 'react';
 import { api } from "../demo";
+import { Compte, Messages, Validation } from "../components/espace";
 function Acceuil() {
+    const session = JSON.parse(sessionStorage.getItem("artispro") || "{}");
+
+    const [user, setUser] = useState(session.user ?? session);
     const { liste: demandes = [] } = useApi("/demandes");
     const [filtre, setFiltre] = useState("");
 
-    const session = JSON.parse(sessionStorage.getItem("artispro") || "{}");
-    const user = session.user ?? session;
     const token = session.token;
-
+    const [version, setVersion] = useState(0);
     const aller = (vue) => {
         console.log(vue);
     };
@@ -31,6 +33,27 @@ function Acceuil() {
                 filtre={filtre}
                 setFiltre={setFiltre}
                 aller={aller}
+                api={api}
+                token={token}
+            />
+            {/* Mon compte */}
+            <Compte
+                api={api}
+                token={token}
+                onMaj={setUser}
+                demandes={demandes}
+            />
+
+            {/* Messagerie */}
+            <Messages
+                api={api}
+                token={token}
+                version={version}
+                initial={null}
+            />
+
+            {/* Validation des artisans (administrateur) */}
+            <Validation
                 api={api}
                 token={token}
             />
