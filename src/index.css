@@ -263,6 +263,70 @@ body {
     padding-bottom: env(safe-area-inset-bottom)
 }
 
+:root[data-theme=dark] {
+    color-scheme: dark;
+    --color-black: #e8ecf6;
+    --color-gray-50: #151c2d;
+    --color-gray-100: #202a41;
+    --color-gray-200: #2c3752;
+    --color-gray-300: #3d4a6a;
+    --color-gray-400: #8b97b3;
+    --color-gray-500: #a3adc6;
+    --color-gray-600: #b8c1d6;
+    --color-gray-700: #ced5e6;
+    --color-gray-800: #e0e5f1;
+    --color-gray-900: #eef1f8;
+    --color-blue-50: #1c2744;
+    --color-blue-100: #243257;
+    --color-amber-50: #33290f;
+    --color-amber-100: #453511;
+    --color-amber-900: #ffdf9e;
+    --color-amber-700: #ffc966;
+    --color-green-50: #11301f;
+    --color-green-100: #153d27;
+    --color-green-800: #9be7b8;
+    --color-red-50: #3a1719;
+    --color-red-100: #4a1c1f;
+    --color-red-700: #ff9d9d;
+    --color-red-800: #ffb4b4
+}
+
+:root[data-theme=dark] body {
+    background: #0e1422;
+    color: var(--color-gray-900)
+}
+
+:root[data-theme=dark] :is(.carte, .champ, .btn2, dialog, .bg-white, .sidebar) {
+    background-color: #171f32 !important;
+    color: var(--color-gray-900);
+    border-color: var(--color-gray-200)
+}
+
+:root[data-theme=dark] :is([class*="bg-[#f"]:not([class*="bg-[#ffa800]"])) {
+    background-color: #0e1422
+}
+
+:root[data-theme=dark] :is([class*="text-[#0f2340]"]:not([class*="bg-[#ffa800]"]), .text-blue-700, .text-blue-800, .text-blue-900) {
+    color: var(--color-gray-900)
+}
+
+:root[data-theme=dark] header {
+    background-color: #0e1422e6
+}
+
+:root[data-theme=dark] footer {
+    --color-black: #0a0f1c;
+    --color-gray-300: #c8d0df;
+    --color-gray-400: #8792a8;
+    --color-gray-800: #0a0f1c;
+    --color-gray-900: #070b14;
+    color: #c8d0df
+}
+
+:root[data-theme=dark] body>button.btn2 {
+    background: #202a41 !important
+}
+
 /* Palette crème, orange et bleu nuit */
 :root {
     --creme: #fbeac8;
@@ -324,8 +388,44 @@ body {
     background: #fff
 }
 
+:root[data-theme=dark] {
+    --creme: #2a2316;
+    --creme-doux: #242019;
+    --color-blue-50: #2b2314;
+    --color-blue-100: #3d2f12;
+    --color-blue-700: #ffc14d
+}
+
+:root[data-theme=dark] .avatar {
+    color: #ffd580
+}
+
+:root[data-theme=dark] #footer,
+:root[data-theme=dark] #footer :is(h3, p, a, li, span, nav) {
+    color: #e8ecf6 !important
+}
+
+:root[data-theme=dark] #footer a.bg-blue-600 {
+    color: #0f2340 !important
+}
+
 .logo {
     width: auto
+}
+
+.logo-fond,
+:root[data-theme=dark] .logo {
+    background: #fff;
+    border-radius: .9rem;
+    padding: .3rem .5rem
+}
+
+:root[data-theme=dark] .hero {
+    color: #eef1f8
+}
+
+:root[data-theme=dark] .rond {
+    background: #171f32
 }
 
 /* Harmonisation : mêmes rayons, mouvements et largeurs partout */
@@ -542,6 +642,15 @@ li {
     }
 }
 
+:root[data-theme=dark] .barre {
+    background: #0e1422e6
+}
+
+:root[data-theme=dark] :is(.jauge, .resume .pastille),
+:root[data-theme=dark] .jauge::-webkit-progress-bar {
+    background: #171f32
+}
+
 .app-main .grid>*,
 .app-main .space-y-6>* {
     min-width: 0
@@ -608,6 +717,14 @@ li {
     display: none
 }
 
+:root[data-theme=dark] .logo-clair {
+    display: none
+}
+
+:root[data-theme=dark] .logo-sombre {
+    display: block
+}
+
 .carrousel {
     display: flex;
     gap: 1.25rem;
@@ -653,6 +770,10 @@ li {
 button:disabled {
     opacity: .45;
     cursor: not-allowed
+}
+
+:root[data-theme=dark] body>button.btn2 {
+    color: #eef1f8 !important
 }
 
 .messagerie {
