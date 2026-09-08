@@ -1,4 +1,4 @@
-const locale = () => "fr-FR";
+import { locale } from "../i18n";
 import { useEffect, useState } from "react";
 import { Avatar, PhotoProfil } from "./galerie";
 import { JOURS } from "./calendrier";

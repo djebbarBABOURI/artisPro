@@ -1,5 +1,5 @@
 import { useMetiers } from "../components/metiers";
-const locale = () => "fr-FR";
+import { locale } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AuthModal from "../components/AuthModal";
 import Logo from "../components/logo";
