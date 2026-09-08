@@ -1,0 +1,1 @@
+METIERS = ("Plomberie", "Electricité", "Chauffage", "Peinture", "Menuiserie", "Maçonnerie", "Jardinage")

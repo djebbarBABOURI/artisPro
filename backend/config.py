@@ -1,0 +1,22 @@
+"""Configuration lue dans l'environnement, complétée par backend/.env."""
+import os
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from dotenv import load_dotenv
+
+DOSSIER = Path(__file__).parent
+load_dotenv(DOSSIER / ".env", encoding="utf-8-sig")  # tolère le BOM du Bloc-notes
+
+
+def url_base(url: str) -> str:
+    """postgresql://... désigne psycopg2 pour SQLAlchemy : on impose psycopg 3."""
+    return url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+
+DATABASE_URL = url_base(os.getenv("DATABASE_URL", ""))
+
+ARTISPRO_API = os.getenv("ARTISPRO_API", "http://127.0.0.1:8000")
+FUSEAU = ZoneInfo(os.getenv("ARTISPRO_TZ", "Africa/Algiers"))
+
+APP_URL = os.getenv("APP_URL", "http://localhost:5173").rstrip("/")
