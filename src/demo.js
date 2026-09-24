@@ -2,7 +2,7 @@
 // Fausses données pour construire l'interface avant le backend.
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
-const REELLES = ["/inscription", "/connexion"]; // routes déjà branchées sur le vrai serveur
+const REELLES = ["/inscription", "/connexion", "/moi"]; // routes déjà branchées sur le vrai serveur
 
 const artisans = [
     {

@@ -11,6 +11,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 
 import auth
+import comptes
 import time
 import config
 import db
@@ -67,3 +68,5 @@ def connexion(c: Connexion):
         raise HTTPException(401, "E-mail ou mot de passe incorrect")
     echecs.pop(cle, None)
     return auth.ouvrir(u)
+
+app.include_router(comptes.routeur(lambda ids: None))

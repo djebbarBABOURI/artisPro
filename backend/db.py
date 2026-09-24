@@ -48,6 +48,9 @@ class User(Base):
     metier: Mapped[str] = mapped_column(server_default="")
     ville: Mapped[str] = mapped_column(server_default="")
     cree_le: Mapped[datetime] = cree_le()
+    description: Mapped[str] = mapped_column(server_default="")
+    telephone: Mapped[str] = mapped_column(server_default="")
+    actif: Mapped[bool] = mapped_column(server_default="true")
 
 
 class SessionConnexion(Base):

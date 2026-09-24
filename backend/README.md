@@ -6,7 +6,7 @@
 - PostgreSQL
 - PowerShell
 
-## 2. Créer les bases de données
+## 2. Créer l'utilisateur et les bases de données
 
 Se connecter à PostgreSQL :
 
@@ -14,7 +14,7 @@ Se connecter à PostgreSQL :
 psql -U postgres
 ```
 
-Créer l'utilisateur et les bases :
+Créer l'utilisateur et les bases de données :
 
 ```sql
 CREATE USER artispro WITH PASSWORD 'Artispro123';
@@ -25,7 +25,7 @@ CREATE DATABASE artispro_test OWNER artispro;
 
 ## 3. Configurer l'environnement
 
-Se placer dans le backend :
+Se placer dans le dossier backend :
 
 ```powershell
 cd backend
@@ -53,10 +53,15 @@ Activer l'environnement :
 .\.venv\Scripts\Activate.ps1
 ```
 
-Installer les dépendances :
+Mettre à jour pip :
 
 ```powershell
 python -m pip install --upgrade pip
+```
+
+Installer les dépendances :
+
+```powershell
 pip install -r requirements.txt
 ```
 
@@ -68,66 +73,110 @@ Exécuter les migrations Alembic :
 python -m alembic -c alembic.ini upgrade head
 ```
 
-Vérifier les tables :
+Cette commande applique toutes les migrations disponibles, notamment celles concernant les profils utilisateurs, les artisans et la messagerie.
+
+## 6. Vérifier les migrations et les tables
+
+Afficher la version actuelle des migrations :
+
+```powershell
+python -m alembic -c alembic.ini current
+```
+
+Afficher l'historique des migrations :
+
+```powershell
+python -m alembic -c alembic.ini history
+```
+
+Se connecter à PostgreSQL :
 
 ```powershell
 psql -U artispro -d artispro
 ```
 
+Afficher les tables :
+
 ```sql
 \dt
+```
+
+Vérifier la structure des utilisateurs :
+
+```sql
+\d users
+```
+
+Vérifier la table de messagerie :
+
+```sql
+\d messages
+```
+
+Quitter PostgreSQL :
+
+```sql
 \q
 ```
 
-## 6. Vérifier la connexion
+## 7. Vérifier la connexion à PostgreSQL
+
+Exécuter :
 
 ```powershell
 python -c "import db; c = db.moteur().connect(); print('Connexion PostgreSQL OK'); c.close()"
 ```
 
-Vérifier les modèles :
+Résultat attendu :
 
-```powershell
-postgres-# \c artispro artispro
-Mot de passe pour l'utilisateur artispro :
-Vous êtes maintenant connecté à la base de données « artispro » en tant qu'utilisateur « artispro ».
-artispro-> \dt
-                Liste des relations
- SchÚma |        Nom         | Type  | PropriÚtaire
---------+--------------------+-------+--------------
- public | actions_en_attente | table | artispro
- public | alembic_version    | table | artispro
- public | avis               | table | artispro
- public | demandes           | table | artispro
- public | devis              | table | artispro
- public | rendez_vous        | table | artispro
- public | sessions           | table | artispro
- public | users              | table | artispro
-(8 lignes)
-
-
-artispro-> \r
-Le tampon de requête a été effacé.
-artispro=> \dt
-                Liste des relations
- SchÚma |        Nom         | Type  | PropriÚtaire
---------+--------------------+-------+--------------
- public | actions_en_attente | table | artispro
- public | alembic_version    | table | artispro
- public | avis               | table | artispro
- public | demandes           | table | artispro
- public | devis              | table | artispro
- public | rendez_vous        | table | artispro
- public | sessions           | table | artispro
- public | users              | table | artispro
-(8 lignes)
+```text
+Connexion PostgreSQL OK
 ```
 
+## 8. Lancer le backend
 
+Démarrer le serveur FastAPI :
 
-Désactiver l'environnement virtuel :
+```powershell
+python -m uvicorn main:app --reload
+```
+
+L'API sera accessible à l'adresse :
+
+```text
+http://127.0.0.1:8000
+```
+
+Documentation interactive :
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## 9. Désactiver l'environnement virtuel
+
+Après avoir arrêté le serveur avec `Ctrl + C` :
 
 ```powershell
 deactivate
 ```
 
+## 10. Commandes utiles
+
+Appliquer les nouvelles migrations :
+
+```powershell
+python -m alembic -c alembic.ini upgrade head
+```
+
+Annuler la dernière migration :
+
+```powershell
+python -m alembic -c alembic.ini downgrade -1
+```
+
+Vérifier la migration actuelle :
+
+```powershell
+python -m alembic -c alembic.ini current
+```
