@@ -17,6 +17,7 @@ import config
 import db
 
 ORIGINES = ["http://localhost:5173", "http://127.0.0.1:5173"]
+sockets: dict[WebSocket, int] = {}
 echecs: dict[str, list[float]] = {}  # en mémoire : suffisant pour un seul processus
 
 
@@ -29,6 +30,13 @@ async def lifespan(app):
 app = FastAPI(title="ArtisPro", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINES, allow_methods=["*"], allow_headers=["*"])
 
+async def notifier(ids, genre="message"):
+    for ws, qui in list(sockets.items()):
+        if qui in ids:
+            try:
+                await ws.send_json({"type": genre})
+            except Exception:
+                sockets.pop(ws, None)
 
 class Connexion(BaseModel):
     email: str
@@ -69,4 +77,25 @@ def connexion(c: Connexion):
     echecs.pop(cle, None)
     return auth.ouvrir(u)
 
-app.include_router(comptes.routeur(lambda ids: None))
+app.include_router(comptes.routeur(notifier))
+@app.websocket("/ws")
+async def ws_app(ws: WebSocket, token: str = ""):
+    origine = ws.headers.get("origin")
+    u = auth.par_token(token)
+
+    if (origine and origine not in ORIGINES) or not u:
+        return await ws.close(code=1008)
+
+    await ws.accept()
+    sockets[ws] = u.id
+
+    try:
+        while True:
+            texte = str((await ws.receive_json()).get("texte", ""))[:1000]
+            pass  # diagnostic ajouté avec le module ML
+
+    except WebSocketDisconnect:
+        pass
+
+    finally:
+        sockets.pop(ws, None)

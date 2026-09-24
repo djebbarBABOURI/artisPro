@@ -52,6 +52,19 @@ class User(Base):
     telephone: Mapped[str] = mapped_column(server_default="")
     actif: Mapped[bool] = mapped_column(server_default="true")
 
+class Message(Base):
+    __tablename__ = "messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    de_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    a_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    texte: Mapped[str]
+    lu: Mapped[bool] = mapped_column(server_default="false")
+    cree_le: Mapped[datetime] = cree_le()
 
 class SessionConnexion(Base):
     __tablename__ = "sessions"

@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 import auth
 import db
 
-U = db.User
+U, M = db.User, db.Message
 CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif")
 
 
@@ -30,6 +30,49 @@ class Profil(BaseModel):
 class Texte(BaseModel):
     texte: str = Field(min_length=1, max_length=1000)
 
+def contacts_de(s, u):
+    """Client : artisans validés. Artisan : ses clients. Admin : tous."""
+    ids = {
+        i
+        for paire in s.execute(
+            select(M.de_id, M.a_id).where(
+                or_(M.de_id == u.id, M.a_id == u.id)
+            )
+        )
+        for i in paire
+    }
+
+    D = db.Demande
+    # if u.role == "artisan":
+    #     ids |= set(
+    #         s.scalars(
+    #             select(D.client_id)
+    #             .outerjoin(db.Devis, db.Devis.demande_id == D.id)
+    #             .where(
+    #                 or_(
+    #                     D.artisan_id == u.id,
+    #                     db.Devis.artisan_id == u.id
+    #                 )
+    #             )
+    #         )
+    #     )
+
+    if u.role == "artisan":
+        ids |= set(
+            s.scalars(
+                select(D.client_id).where(D.artisan_id == u.id)
+            )
+        )
+    regle = [U.id.in_(ids), U.role == "admin"]
+
+    if u.role == "client":
+        regle.append((U.role == "artisan") & U.actif)
+
+    requete = select(U).where(U.id != u.id).order_by(U.nom)
+
+    return s.scalars(
+        requete if u.role == "admin" else requete.where(or_(*regle))
+    ).all()
 
 def routeur(notifier):
     r = APIRouter()
@@ -56,6 +99,74 @@ def routeur(notifier):
         return {**fiche(u), **{k: v for k, v in valeurs.items() if k != "mdp"}}
 
 
+    @r.get("/contacts")
+    def contacts(u=Depends(auth.courant)):
+        with db.session() as s:
+            non_lus = dict(
+                s.execute(
+                    select(M.de_id, func.count())
+                    .where(M.a_id == u.id, ~M.lu)
+                    .group_by(M.de_id)
+                ).all()
+            )
 
+            liste = contacts_de(s, u)
+
+            return [
+                {
+                    "id": c.id,
+                    "nom": c.nom,
+                    "role": c.role,
+                    "non_lus": non_lus.get(c.id, 0)
+                }
+                for c in liste
+            ]
+
+    def verifier(s, u, autre):
+        if autre not in {c.id for c in contacts_de(s, u)}:
+            raise HTTPException(403, "Contact non autorisé")
+
+    @r.get("/messages/{autre}")
+    def lire(autre: int, u=Depends(auth.courant)):
+        with db.session() as s, s.begin():
+            verifier(s, u, autre)
+
+            s.execute(
+                update(M)
+                .where(M.de_id == autre, M.a_id == u.id)
+                .values(lu=True)
+            )
+
+            fil = or_(
+                (M.de_id == u.id) & (M.a_id == autre),
+                (M.de_id == autre) & (M.a_id == u.id)
+            )
+
+            lignes = s.scalars(
+                select(M)
+                .where(fil)
+                .order_by(M.id.desc())
+                .limit(100)
+            ).all()
+
+            return [
+                {
+                    "id": m.id,
+                    "moi": m.de_id == u.id,
+                    "texte": m.texte,
+                    "date": m.cree_le.isoformat()
+                }
+                for m in lignes[::-1]
+            ]
+
+    @r.post("/messages/{autre}")
+    async def envoyer(autre: int, t: Texte, u=Depends(auth.courant)):
+        with db.session() as s, s.begin():
+            verifier(s, u, autre)
+            s.add(M(de_id=u.id, a_id=autre, texte=t.texte))
+
+        await notifier({u.id, autre})
+
+        return {"ok": True}
 
     return r
