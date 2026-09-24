@@ -35,6 +35,16 @@ class Base(DeclarativeBase):
 def cree_le():
     return mapped_column(server_default=func.now())
 
+ 
+class Photo(Base):
+    __tablename__ = "photos"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    artisan_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    titre: Mapped[str]
+    type: Mapped[str]
+    donnees: Mapped[bytes] = mapped_column(deferred=True)
+    cree_le: Mapped[datetime] = cree_le()
+
 
 class User(Base):
     __tablename__ = "users"
@@ -51,6 +61,7 @@ class User(Base):
     description: Mapped[str] = mapped_column(server_default="")
     telephone: Mapped[str] = mapped_column(server_default="")
     actif: Mapped[bool] = mapped_column(server_default="true")
+    dispos: Mapped[list] = mapped_column(JSONB, server_default="[]")
 
 class Message(Base):
     __tablename__ = "messages"

@@ -12,14 +12,17 @@ from sqlalchemy.exc import IntegrityError
 
 import auth
 import comptes
+import galerie
 import time
 import config
 import db
+import services
+from metiers import METIERS as LISTE_METIERS
 
 ORIGINES = ["http://localhost:5173", "http://127.0.0.1:5173"]
 sockets: dict[WebSocket, int] = {}
 echecs: dict[str, list[float]] = {}  # en mémoire : suffisant pour un seul processus
-
+METIERS = Literal[LISTE_METIERS]
 
 @asynccontextmanager
 async def lifespan(app):
@@ -28,8 +31,13 @@ async def lifespan(app):
     yield
 
 app = FastAPI(title="ArtisPro", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=ORIGINES, allow_methods=["*"], allow_headers=["*"])
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ORIGINES,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 async def notifier(ids, genre="message"):
     for ws, qui in list(sockets.items()):
         if qui in ids:
@@ -43,12 +51,34 @@ class Connexion(BaseModel):
     mdp: str = Field(min_length=8, max_length=100)
 
 
+
 class Inscription(Connexion):
     nom: str = Field(min_length=2, max_length=60)
     role: Literal["client", "artisan"]
     metier: str = ""
     ville: str = ""
 
+class Demande(BaseModel):
+    texte: str = Field(min_length=8, max_length=1000)
+    ville: str = Field(min_length=2, max_length=60)
+    metier: METIERS
+
+class Action(BaseModel):
+    prix: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
+    detail: str = Field(default="", max_length=500)
+    rdv: str = Field(default="", max_length=30)
+    devis_id: int | None = None
+    note: int | None = Field(default=None, ge=1, le=5)
+    avis: str = Field(default="", max_length=500)
+
+
+async def signaler():
+    """Prévient les pages ouvertes ; chacune recharge seulement ce qu'elle a le droit de voir."""
+    for ws in list(sockets):
+        try:
+            await ws.send_json({"type": "maj"})
+        except Exception:
+            sockets.pop(ws, None)
 
 
 
@@ -77,7 +107,84 @@ def connexion(c: Connexion):
     echecs.pop(cle, None)
     return auth.ouvrir(u)
 
+@app.get("/demandes")
+def lister(u=Depends(auth.courant)):
+    return services.lister_demandes(u)
+
+
+@app.post("/demandes")
+async def creer(d: Demande, u=Depends(auth.courant)):
+    if u.role != "client":
+        raise HTTPException(403, "Réservé aux clients")
+
+    urgence = "normal"
+
+    num = await run_in_threadpool(
+        services.creer_demande,
+        u.id,
+        d.texte,
+        d.ville,
+        d.metier,
+        urgence
+    )
+
+    await signaler()
+    return {"id": num, "urgence": urgence}
+
+
+def date_rdv(valeur: str) -> datetime:
+    try:
+        date = datetime.fromisoformat(valeur)
+    except ValueError:
+        raise HTTPException(422, "Date de rendez-vous invalide")
+    return date if date.tzinfo else date.replace(tzinfo=config.FUSEAU)
+
+
+@app.post("/demandes/{num}/{action}")
+async def agir(num: int, action: str, a: Action, u=Depends(auth.courant)):
+    regles = {  # action : (rôle, champ obligatoire, opération)
+        "devis": ("artisan", a.prix, lambda: services.envoyer_devis(num, u, a.prix, a.detail)),
+        "accepter": ("client", a.rdv, lambda: services.accepter(num, u.id, date_rdv(a.rdv), a.devis_id)),
+        "terminer": ("artisan", True, lambda: services.terminer(num, u.id)),
+        "avis": ("client", a.note, lambda: services.noter(num, u.id, a.note, a.avis)),
+    }
+
+    if action not in regles or regles[action][0] != u.role:
+        raise HTTPException(403, "Action non autorisée")
+
+    _, requis, operation = regles[action]
+
+    if not requis:
+        raise HTTPException(422, "Champ manquant")
+
+    if not await run_in_threadpool(operation):
+        raise HTTPException(409, "Cette demande n'est plus disponible")
+
+    await signaler()
+    return {"ok": True}
+
+
+@app.delete("/demandes/{num}")
+async def supprimer(num: int, u=Depends(auth.courant)):
+    if u.role != "admin":
+        raise HTTPException(403, "Réservé à l'administrateur")
+
+    await run_in_threadpool(services.supprimer_demande, num)
+
+    await signaler()
+    return {"ok": True}
+
+@app.get("/artisans")
+def artisans(metier: str = "", ville: str = ""):
+    return services.lister_artisans(metier, ville)
+
+@app.get("/avis")
+def avis():
+    return services.derniers_avis()
+
 app.include_router(comptes.routeur(notifier))
+app.include_router(galerie.router)
+
 @app.websocket("/ws")
 async def ws_app(ws: WebSocket, token: str = ""):
     origine = ws.headers.get("origin")

@@ -8,16 +8,21 @@ from sqlalchemy.exc import IntegrityError
 
 import auth
 import db
+from metiers import METIERS
 
 U, M = db.User, db.Message
-CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif")
-
+CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif", "dispos")
 
 def fiche(u):
     return {k: getattr(u, k) for k in CHAMPS}
 
+class Creneau(BaseModel):
+    jour: int = Field(ge=0, le=6)  # 0 = lundi
+    debut: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    fin: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
 
 class Profil(BaseModel):
+    dispos: list[Creneau] | None = None
     nom: str = Field(min_length=2, max_length=60)
     email: str = Field(min_length=5, max_length=100, pattern=r"^\S+@\S+\.\S+$")
     ville: str = Field(default="", max_length=60)
@@ -84,6 +89,8 @@ def routeur(notifier):
     @r.put("/moi")
     def modifier(p: Profil, u=Depends(auth.courant)):
         valeurs = p.model_dump(exclude={"ancien_mdp", "nouveau_mdp"})
+        if p.dispos is None:
+            del valeurs["dispos"]
         valeurs["email"] = p.email.lower()
         if valeurs["email"] != u.email and u.mdp != db.hacher(p.ancien_mdp, u.sel):
             raise HTTPException(422, "Saisissez votre mot de passe actuel pour changer d'e-mail")
@@ -168,5 +175,9 @@ def routeur(notifier):
         await notifier({u.id, autre})
 
         return {"ok": True}
+
+    @r.get("/metiers")
+    def metiers():
+        return list(METIERS)
 
     return r
