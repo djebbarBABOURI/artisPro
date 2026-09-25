@@ -84,6 +84,11 @@ class SessionConnexion(Base):
     cree_le: Mapped[datetime] = cree_le()
     expire_le: Mapped[datetime] = mapped_column(index=True)
 
+class Reinitialisation(Base):
+    __tablename__ = "reinitialisations"
+    jeton_hash: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expire_le: Mapped[datetime]
 
 class Demande(Base):
     __tablename__ = "demandes"
