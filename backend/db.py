@@ -61,6 +61,7 @@ class User(Base):
     description: Mapped[str] = mapped_column(server_default="")
     telephone: Mapped[str] = mapped_column(server_default="")
     actif: Mapped[bool] = mapped_column(server_default="true")
+    bloque: Mapped[bool] = mapped_column(server_default="false")
     dispos: Mapped[list] = mapped_column(JSONB, server_default="[]")
 
 class Message(Base):

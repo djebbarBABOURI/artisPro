@@ -88,10 +88,11 @@ def inscription(i: Inscription):
     try:
         with db.session() as s, s.begin():
             u = db.nouvel_utilisateur(i.nom, i.email, i.mdp, i.role, i.metier, i.ville)
+            u.actif = False  # chaque nouveau compte attend la validation de l'admin
             s.add(u)
     except IntegrityError:
         raise HTTPException(409, "Cet e-mail est déjà utilisé")
-    return connexion(i)
+    return {"attente": True}
 
 
 @app.post("/connexion")
@@ -106,6 +107,10 @@ def connexion(c: Connexion):
         echecs[cle] = recents + [time.monotonic()]
         raise HTTPException(401, "E-mail ou mot de passe incorrect")
     echecs.pop(cle, None)
+    if u.bloque:
+        raise HTTPException(403, "Votre compte est bloqué. Contactez l'administrateur.")
+    if not u.actif:
+        raise HTTPException(403, "Votre compte attend la validation de l'administrateur.")
     return auth.ouvrir(u)
 
 @app.get("/demandes")

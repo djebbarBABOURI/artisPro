@@ -7,11 +7,12 @@ from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 import auth
+import courriel
 import db
 from metiers import METIERS
 
 U, M = db.User, db.Message
-CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif", "dispos")
+CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif", "dispos", "bloque")
 
 def fiche(u):
     return {k: getattr(u, k) for k in CHAMPS}
@@ -180,4 +181,38 @@ def routeur(notifier):
     def metiers():
         return list(METIERS)
 
+
+    def admin(u=Depends(auth.courant)):
+        if u.role != "admin":
+            raise HTTPException(403, "Réservé à l'administrateur")
+
+
+    @r.get("/admin/artisans", dependencies=[Depends(admin)])
+    def artisans():
+        with db.session() as s:
+            return [fiche(u) for u in s.scalars(select(U).where(U.role != "admin").order_by(U.role, U.actif, U.nom))]
+
+
+    @r.post("/admin/artisans/{num}", dependencies=[Depends(admin)])
+    def basculer(num: int):
+        with db.session() as s, s.begin():
+            s.execute(update(U).where(U.id == num, U.role != "admin", ~U.bloque).values(actif=~U.actif))
+            u = s.get(U, num)
+            if u and u.actif:
+                courriel.envoyer(u.email, "ArtisPro : compte validé", "Votre compte est validé, vous pouvez vous connecter.")
+        return {"ok": True}
+
+
+    @r.post("/admin/bloquer/{num}", dependencies=[Depends(admin)])
+    async def bloquer(num: int):
+        with db.session() as s, s.begin():
+            u = s.get(U, num)
+            if not u or u.role == "admin":
+                raise HTTPException(404, "Compte introuvable")
+            u.bloque = not u.bloque
+            u.actif = not u.bloque
+            if u.bloque:  # déconnexion immédiate
+                s.execute(delete(db.SessionConnexion).where(db.SessionConnexion.user_id == num))
+        await notifier({num}, "maj")
+        return {"ok": True}
     return r
