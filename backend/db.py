@@ -78,6 +78,14 @@ class Message(Base):
     lu: Mapped[bool] = mapped_column(server_default="false")
     cree_le: Mapped[datetime] = cree_le()
 
+
+class Avatar(Base):
+    __tablename__ = "avatars"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
+    type: Mapped[str]
+    donnees: Mapped[bytes] = mapped_column(deferred=True)
+
 class SessionConnexion(Base):
     __tablename__ = "sessions"
     jeton_hash: Mapped[str] = mapped_column(primary_key=True)  # le jeton lui-même n'est pas stocké

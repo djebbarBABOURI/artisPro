@@ -141,8 +141,9 @@ def lister_artisans(metier="", ville="") -> list[dict]:
                  for r in s.execute(requete).mappings()]
 
     photos = galerie.photos_de([a["id"] for a in liste])
-    return [{**a, "photos": photos.get(a["id"], [])} for a in liste]
-
+    avatars = galerie.avatars_de([a["id"] for a in liste])
+    return [{**a, "photos": photos.get(a["id"], []), "avatar": avatars.get(a["id"])} for a in liste]
+    
 
 def villes_artisans() -> list[str]:
     with db.session() as s:

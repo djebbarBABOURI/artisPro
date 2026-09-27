@@ -10,7 +10,7 @@ import db
 MAX_OCTETS = 2 * 1024 * 1024
 router = APIRouter()
 F = db.Photo
-
+A = db.Avatar
 
 def type_image(d: bytes):
     """Le type vient du contenu du fichier, jamais de ce qu'annonce le navigateur."""
@@ -28,6 +28,42 @@ def photos_de(ids) -> dict:
         for p in s.scalars(select(F).where(F.artisan_id.in_(ids)).order_by(F.cree_le)):
             res.setdefault(p.artisan_id, []).append({"id": str(p.id), "titre": p.titre})
     return res
+
+def avatars_de(ids) -> dict:
+    with db.session() as s:
+        return {u: str(i) for u, i in s.execute(select(A.user_id, A.id).where(A.user_id.in_(ids)))}
+
+
+async def lire_image(request: Request):
+    donnees = b""
+    async for morceau in request.stream():
+        donnees += morceau
+        if len(donnees) > MAX_OCTETS:
+            raise HTTPException(413, "Photo trop lourde (2 Mo maximum)")
+    genre = type_image(donnees)
+    if not genre:
+        raise HTTPException(415, "Choisissez une image JPEG, PNG ou WebP")
+    return donnees, genre
+
+
+@router.post("/moi/photo")
+async def changer_avatar(request: Request, u=Depends(auth.courant)):
+    donnees, genre = await lire_image(request)
+    with db.session() as s, s.begin():
+        s.execute(delete(A).where(A.user_id == u.id))
+        a = A(user_id=u.id, type=genre, donnees=donnees)
+        s.add(a)
+        s.flush()
+        return {"avatar": str(a.id)}
+
+
+@router.get("/avatars/{num}")
+def avatar(num: uuid.UUID):
+    with db.session() as s:
+        ligne = s.execute(select(A.donnees, A.type).where(A.id == num)).first()
+    if not ligne:
+        raise HTTPException(404, "Photo introuvable")
+    return Response(ligne[0], media_type=ligne[1], headers={"X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/moi/photos")

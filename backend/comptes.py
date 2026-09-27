@@ -10,6 +10,7 @@ import auth
 import courriel
 import db
 from metiers import METIERS
+import galerie
 
 U, M = db.User, db.Message
 CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif", "dispos", "bloque")
@@ -85,7 +86,7 @@ def routeur(notifier):
 
     @r.get("/moi")
     def moi(u=Depends(auth.courant)):
-        return fiche(u)
+        return {**fiche(u), "avatar": galerie.avatars_de([u.id]).get(u.id)}
 
     @r.put("/moi")
     def modifier(p: Profil, u=Depends(auth.courant)):
@@ -120,15 +121,8 @@ def routeur(notifier):
 
             liste = contacts_de(s, u)
 
-            return [
-                {
-                    "id": c.id,
-                    "nom": c.nom,
-                    "role": c.role,
-                    "non_lus": non_lus.get(c.id, 0)
-                }
-                for c in liste
-            ]
+            avatars = galerie.avatars_de([c.id for c in liste])
+            return [{"avatar": avatars.get(c.id), "id": c.id, "nom": c.nom, "role": c.role, "non_lus": non_lus.get(c.id, 0)} for c in liste]
 
     def verifier(s, u, autre):
         if autre not in {c.id for c in contacts_de(s, u)}:
