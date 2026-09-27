@@ -175,7 +175,25 @@ def routeur(notifier):
     def metiers():
         return list(METIERS)
 
+    N = db.Note
+    @r.get("/notes")
+    def notes(u=Depends(auth.courant)):
+        with db.session() as s:
+            return {n.jour.isoformat(): n.texte for n in s.scalars(select(N).where(N.user_id == u.id))}
 
+
+    @r.put("/notes/{jour}")
+    def noter(jour: date, t: Texte, u=Depends(auth.courant)):
+        with db.session() as s, s.begin():
+            s.merge(N(user_id=u.id, jour=jour, texte=t.texte))
+        return {"ok": True}
+
+
+    @r.delete("/notes/{jour}")
+    def effacer(jour: date, u=Depends(auth.courant)):
+        with db.session() as s, s.begin():
+            s.execute(delete(N).where(N.user_id == u.id, N.jour == jour))
+        return {"ok": True}
     def admin(u=Depends(auth.courant)):
         if u.role != "admin":
             raise HTTPException(403, "Réservé à l'administrateur")

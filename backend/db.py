@@ -86,6 +86,11 @@ class Avatar(Base):
     type: Mapped[str]
     donnees: Mapped[bytes] = mapped_column(deferred=True)
 
+class Note(Base):
+    __tablename__ = "notes"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    jour: Mapped[date] = mapped_column(primary_key=True)
+    texte: Mapped[str]
 class SessionConnexion(Base):
     __tablename__ = "sessions"
     jeton_hash: Mapped[str] = mapped_column(primary_key=True)  # le jeton lui-même n'est pas stocké
