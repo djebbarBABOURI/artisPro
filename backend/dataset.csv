@@ -1,0 +1,1401 @@
+﻿texte;metier;urgence
+l'eau coule sous l'évier;Plomberie;urgent
+bonjour, l'eau coule sous l'évier;Plomberie;urgent
+chez moi l'eau coule sous l'évier;Plomberie;urgent
+fuite au robinet de la cuisine;Plomberie;urgent
+bonjour, fuite au robinet de la cuisine;Plomberie;urgent
+chez moi fuite au robinet de la cuisine;Plomberie;urgent
+les toilettes sont bouchées;Plomberie;urgent
+bonjour, les toilettes sont bouchées;Plomberie;urgent
+chez moi les toilettes sont bouchées;Plomberie;urgent
+le tuyau de la salle de bain a éclaté;Plomberie;urgent
+bonjour, le tuyau de la salle de bain a éclaté;Plomberie;urgent
+chez moi le tuyau de la salle de bain a éclaté;Plomberie;urgent
+l'évier ne se vide plus;Plomberie;urgent
+bonjour, l'évier ne se vide plus;Plomberie;urgent
+chez moi l'évier ne se vide plus;Plomberie;urgent
+inondation à cause d'une canalisation percée;Plomberie;urgent
+bonjour, inondation à cause d'une canalisation percée;Plomberie;urgent
+chez moi inondation à cause d'une canalisation percée;Plomberie;urgent
+changer le robinet du lavabo;Plomberie;normal
+bonjour, changer le robinet du lavabo;Plomberie;normal
+chez moi changer le robinet du lavabo;Plomberie;normal
+installer une douche italienne;Plomberie;normal
+bonjour, installer une douche italienne;Plomberie;normal
+chez moi installer une douche italienne;Plomberie;normal
+la chasse d'eau coule un peu;Plomberie;normal
+bonjour, la chasse d'eau coule un peu;Plomberie;normal
+chez moi la chasse d'eau coule un peu;Plomberie;normal
+poser un nouveau lavabo;Plomberie;normal
+bonjour, poser un nouveau lavabo;Plomberie;normal
+chez moi poser un nouveau lavabo;Plomberie;normal
+raccorder la machine à laver;Plomberie;normal
+bonjour, raccorder la machine à laver;Plomberie;normal
+chez moi raccorder la machine à laver;Plomberie;normal
+remplacer le siphon;Plomberie;normal
+bonjour, remplacer le siphon;Plomberie;normal
+chez moi remplacer le siphon;Plomberie;normal
+plus de courant dans toute la maison;Electricité;urgent
+bonjour, plus de courant dans toute la maison;Electricité;urgent
+chez moi plus de courant dans toute la maison;Electricité;urgent
+le disjoncteur saute sans arrêt;Electricité;urgent
+bonjour, le disjoncteur saute sans arrêt;Electricité;urgent
+chez moi le disjoncteur saute sans arrêt;Electricité;urgent
+une prise fait des étincelles;Electricité;urgent
+bonjour, une prise fait des étincelles;Electricité;urgent
+chez moi une prise fait des étincelles;Electricité;urgent
+court-circuit dans le salon;Electricité;urgent
+bonjour, court-circuit dans le salon;Electricité;urgent
+chez moi court-circuit dans le salon;Electricité;urgent
+fil électrique dénudé qui chauffe;Electricité;urgent
+bonjour, fil électrique dénudé qui chauffe;Electricité;urgent
+chez moi fil électrique dénudé qui chauffe;Electricité;urgent
+le tableau électrique sent le brûlé;Electricité;urgent
+bonjour, le tableau électrique sent le brûlé;Electricité;urgent
+chez moi le tableau électrique sent le brûlé;Electricité;urgent
+ajouter des prises dans la chambre;Electricité;normal
+bonjour, ajouter des prises dans la chambre;Electricité;normal
+chez moi ajouter des prises dans la chambre;Electricité;normal
+installer un lustre au plafond;Electricité;normal
+bonjour, installer un lustre au plafond;Electricité;normal
+chez moi installer un lustre au plafond;Electricité;normal
+mise aux normes du tableau électrique;Electricité;normal
+bonjour, mise aux normes du tableau électrique;Electricité;normal
+chez moi mise aux normes du tableau électrique;Electricité;normal
+changer un interrupteur;Electricité;normal
+bonjour, changer un interrupteur;Electricité;normal
+chez moi changer un interrupteur;Electricité;normal
+poser un éclairage extérieur;Electricité;normal
+bonjour, poser un éclairage extérieur;Electricité;normal
+chez moi poser un éclairage extérieur;Electricité;normal
+tirer un câble pour la climatisation;Electricité;normal
+bonjour, tirer un câble pour la climatisation;Electricité;normal
+chez moi tirer un câble pour la climatisation;Electricité;normal
+plus de chauffage et il fait très froid;Chauffage;urgent
+bonjour, plus de chauffage et il fait très froid;Chauffage;urgent
+chez moi plus de chauffage et il fait très froid;Chauffage;urgent
+odeur de gaz près de la chaudière;Chauffage;urgent
+bonjour, odeur de gaz près de la chaudière;Chauffage;urgent
+chez moi odeur de gaz près de la chaudière;Chauffage;urgent
+le chauffe-eau ne donne plus d'eau chaude;Chauffage;urgent
+bonjour, le chauffe-eau ne donne plus d'eau chaude;Chauffage;urgent
+chez moi le chauffe-eau ne donne plus d'eau chaude;Chauffage;urgent
+la chaudière est en panne;Chauffage;urgent
+bonjour, la chaudière est en panne;Chauffage;urgent
+chez moi la chaudière est en panne;Chauffage;urgent
+le radiateur fuit beaucoup;Chauffage;urgent
+bonjour, le radiateur fuit beaucoup;Chauffage;urgent
+chez moi le radiateur fuit beaucoup;Chauffage;urgent
+fuite de gaz au chauffage;Chauffage;urgent
+bonjour, fuite de gaz au chauffage;Chauffage;urgent
+chez moi fuite de gaz au chauffage;Chauffage;urgent
+entretien annuel de la chaudière;Chauffage;normal
+bonjour, entretien annuel de la chaudière;Chauffage;normal
+chez moi entretien annuel de la chaudière;Chauffage;normal
+installer un radiateur;Chauffage;normal
+bonjour, installer un radiateur;Chauffage;normal
+chez moi installer un radiateur;Chauffage;normal
+purger les radiateurs;Chauffage;normal
+bonjour, purger les radiateurs;Chauffage;normal
+chez moi purger les radiateurs;Chauffage;normal
+installer le chauffage central;Chauffage;normal
+bonjour, installer le chauffage central;Chauffage;normal
+chez moi installer le chauffage central;Chauffage;normal
+remplacer le chauffe-bain;Chauffage;normal
+bonjour, remplacer le chauffe-bain;Chauffage;normal
+chez moi remplacer le chauffe-bain;Chauffage;normal
+régler le thermostat;Chauffage;normal
+bonjour, régler le thermostat;Chauffage;normal
+chez moi régler le thermostat;Chauffage;normal
+la peinture du plafond tombe après une infiltration;Peinture;urgent
+bonjour, la peinture du plafond tombe après une infiltration;Peinture;urgent
+chez moi la peinture du plafond tombe après une infiltration;Peinture;urgent
+repeindre vite avant l'état des lieux de demain;Peinture;urgent
+bonjour, repeindre vite avant l'état des lieux de demain;Peinture;urgent
+chez moi repeindre vite avant l'état des lieux de demain;Peinture;urgent
+moisissures noires sur la peinture de la chambre du bébé;Peinture;urgent
+bonjour, moisissures noires sur la peinture de la chambre du bébé;Peinture;urgent
+chez moi moisissures noires sur la peinture de la chambre du bébé;Peinture;urgent
+repeindre le salon;Peinture;normal
+bonjour, repeindre le salon;Peinture;normal
+chez moi repeindre le salon;Peinture;normal
+peinture de la façade;Peinture;normal
+bonjour, peinture de la façade;Peinture;normal
+chez moi peinture de la façade;Peinture;normal
+refaire les murs en blanc;Peinture;normal
+bonjour, refaire les murs en blanc;Peinture;normal
+chez moi refaire les murs en blanc;Peinture;normal
+enduit et peinture d'un appartement;Peinture;normal
+bonjour, enduit et peinture d'un appartement;Peinture;normal
+chez moi enduit et peinture d'un appartement;Peinture;normal
+changer la couleur de la chambre;Peinture;normal
+bonjour, changer la couleur de la chambre;Peinture;normal
+chez moi changer la couleur de la chambre;Peinture;normal
+poser du papier peint;Peinture;normal
+bonjour, poser du papier peint;Peinture;normal
+chez moi poser du papier peint;Peinture;normal
+vernir et peindre les volets;Peinture;normal
+bonjour, vernir et peindre les volets;Peinture;normal
+chez moi vernir et peindre les volets;Peinture;normal
+la porte d'entrée ne ferme plus;Menuiserie;urgent
+bonjour, la porte d'entrée ne ferme plus;Menuiserie;urgent
+chez moi la porte d'entrée ne ferme plus;Menuiserie;urgent
+fenêtre cassée qui laisse entrer la pluie;Menuiserie;urgent
+bonjour, fenêtre cassée qui laisse entrer la pluie;Menuiserie;urgent
+chez moi fenêtre cassée qui laisse entrer la pluie;Menuiserie;urgent
+serrure de la porte en bois bloquée;Menuiserie;urgent
+bonjour, serrure de la porte en bois bloquée;Menuiserie;urgent
+chez moi serrure de la porte en bois bloquée;Menuiserie;urgent
+fabriquer des étagères sur mesure;Menuiserie;normal
+bonjour, fabriquer des étagères sur mesure;Menuiserie;normal
+chez moi fabriquer des étagères sur mesure;Menuiserie;normal
+monter des placards;Menuiserie;normal
+bonjour, monter des placards;Menuiserie;normal
+chez moi monter des placards;Menuiserie;normal
+cuisine en bois massif;Menuiserie;normal
+bonjour, cuisine en bois massif;Menuiserie;normal
+chez moi cuisine en bois massif;Menuiserie;normal
+réparer un tiroir;Menuiserie;normal
+bonjour, réparer un tiroir;Menuiserie;normal
+chez moi réparer un tiroir;Menuiserie;normal
+poser un parquet;Menuiserie;normal
+bonjour, poser un parquet;Menuiserie;normal
+chez moi poser un parquet;Menuiserie;normal
+raboter une porte qui frotte;Menuiserie;normal
+bonjour, raboter une porte qui frotte;Menuiserie;normal
+chez moi raboter une porte qui frotte;Menuiserie;normal
+créer un meuble pour la télé;Menuiserie;normal
+bonjour, créer un meuble pour la télé;Menuiserie;normal
+chez moi créer un meuble pour la télé;Menuiserie;normal
+grosse fissure dans le mur porteur;Maçonnerie;urgent
+bonjour, grosse fissure dans le mur porteur;Maçonnerie;urgent
+chez moi grosse fissure dans le mur porteur;Maçonnerie;urgent
+le plafond menace de s'effondrer;Maçonnerie;urgent
+bonjour, le plafond menace de s'effondrer;Maçonnerie;urgent
+chez moi le plafond menace de s'effondrer;Maçonnerie;urgent
+un muret est tombé sur le trottoir;Maçonnerie;urgent
+bonjour, un muret est tombé sur le trottoir;Maçonnerie;urgent
+chez moi un muret est tombé sur le trottoir;Maçonnerie;urgent
+construire une extension;Maçonnerie;normal
+bonjour, construire une extension;Maçonnerie;normal
+chez moi construire une extension;Maçonnerie;normal
+couler une dalle en béton;Maçonnerie;normal
+bonjour, couler une dalle en béton;Maçonnerie;normal
+chez moi couler une dalle en béton;Maçonnerie;normal
+monter un mur en briques;Maçonnerie;normal
+bonjour, monter un mur en briques;Maçonnerie;normal
+chez moi monter un mur en briques;Maçonnerie;normal
+poser du carrelage au sol;Maçonnerie;normal
+bonjour, poser du carrelage au sol;Maçonnerie;normal
+chez moi poser du carrelage au sol;Maçonnerie;normal
+refaire l'escalier en ciment;Maçonnerie;normal
+bonjour, refaire l'escalier en ciment;Maçonnerie;normal
+chez moi refaire l'escalier en ciment;Maçonnerie;normal
+agrandir la terrasse;Maçonnerie;normal
+bonjour, agrandir la terrasse;Maçonnerie;normal
+chez moi agrandir la terrasse;Maçonnerie;normal
+ouvrir une cloison;Maçonnerie;normal
+bonjour, ouvrir une cloison;Maçonnerie;normal
+chez moi ouvrir une cloison;Maçonnerie;normal
+un arbre est tombé sur la clôture;Jardinage;urgent
+bonjour, un arbre est tombé sur la clôture;Jardinage;urgent
+chez moi un arbre est tombé sur la clôture;Jardinage;urgent
+branche cassée qui menace le toit;Jardinage;urgent
+bonjour, branche cassée qui menace le toit;Jardinage;urgent
+chez moi branche cassée qui menace le toit;Jardinage;urgent
+l'arrosage automatique inonde le jardin;Jardinage;urgent
+bonjour, l'arrosage automatique inonde le jardin;Jardinage;urgent
+chez moi l'arrosage automatique inonde le jardin;Jardinage;urgent
+tondre la pelouse;Jardinage;normal
+bonjour, tondre la pelouse;Jardinage;normal
+chez moi tondre la pelouse;Jardinage;normal
+tailler les haies;Jardinage;normal
+bonjour, tailler les haies;Jardinage;normal
+chez moi tailler les haies;Jardinage;normal
+planter des arbustes;Jardinage;normal
+bonjour, planter des arbustes;Jardinage;normal
+chez moi planter des arbustes;Jardinage;normal
+entretenir le jardin;Jardinage;normal
+bonjour, entretenir le jardin;Jardinage;normal
+chez moi entretenir le jardin;Jardinage;normal
+élaguer les oliviers;Jardinage;normal
+bonjour, élaguer les oliviers;Jardinage;normal
+chez moi élaguer les oliviers;Jardinage;normal
+désherber la cour;Jardinage;normal
+bonjour, désherber la cour;Jardinage;normal
+chez moi désherber la cour;Jardinage;normal
+aménager un espace vert;Jardinage;normal
+bonjour, aménager un espace vert;Jardinage;normal
+chez moi aménager un espace vert;Jardinage;normal
+fuite d'eau sous le lavabo;Plomberie;urgent
+le robinet goutte;Plomberie;urgent
+mon wc fuit;Plomberie;urgent
+canalisation bouchée;Plomberie;urgent
+la douche ne s'évacue pas;Plomberie;urgent
+dégât des eaux depuis la salle de bain;Plomberie;urgent
+tuyau percé qui coule;Plomberie;urgent
+pas d'eau au robinet;Plomberie;urgent
+installer un robinet mitigeur;Plomberie;normal
+remplacer la cuvette des toilettes;Plomberie;normal
+poser une baignoire;Plomberie;normal
+déboucher l'évier;Plomberie;normal
+changer les tuyaux d'eau;Plomberie;normal
+installer un lave-vaisselle;Plomberie;normal
+la lumière ne marche plus;Electricité;urgent
+coupure de courant dans la cuisine;Electricité;urgent
+la prise ne fonctionne pas;Electricité;urgent
+les plombs sautent;Electricité;urgent
+l'ampoule grille tout le temps;Electricité;urgent
+j'ai pris une décharge en touchant l'interrupteur;Electricité;urgent
+panne électrique;Electricité;urgent
+le compteur disjoncte;Electricité;urgent
+brancher un luminaire;Electricité;normal
+refaire l'installation électrique;Electricité;normal
+ajouter un interrupteur;Electricité;normal
+installer des spots led;Electricité;normal
+installer une sonnette;Electricité;normal
+brancher la plaque de cuisson électrique;Electricité;normal
+le radiateur reste froid;Chauffage;urgent
+la chaudière ne s'allume pas;Chauffage;urgent
+pas d'eau chaude ce matin;Chauffage;urgent
+le chauffage ne démarre plus;Chauffage;urgent
+la veilleuse du chauffe-eau s'éteint;Chauffage;urgent
+la chaudière fait un bruit anormal;Chauffage;urgent
+changer la chaudière;Chauffage;normal
+réviser le chauffe-eau à gaz;Chauffage;normal
+installer un radiateur électrique mural;Chauffage;normal
+entretenir le chauffage avant l'hiver;Chauffage;normal
+poser un chauffe-bain neuf;Chauffage;normal
+désembouer les radiateurs;Chauffage;normal
+la peinture s'écaille;Peinture;urgent
+des taches d'humidité sur le mur peint;Peinture;urgent
+la peinture cloque dans la salle de bain;Peinture;urgent
+peindre la chambre des enfants;Peinture;normal
+repeindre la cuisine;Peinture;normal
+peindre le plafond;Peinture;normal
+appliquer une couche de vernis sur le portail;Peinture;normal
+refaire la peinture de la cage d'escalier;Peinture;normal
+peindre les murs du bureau;Peinture;normal
+la porte de la chambre est coincée;Menuiserie;urgent
+la fenêtre ne ferme pas;Menuiserie;urgent
+la serrure est cassée;Menuiserie;urgent
+le volet en bois est arraché;Menuiserie;urgent
+la charnière du placard a lâché;Menuiserie;urgent
+fabriquer une bibliothèque en bois;Menuiserie;normal
+installer une porte intérieure;Menuiserie;normal
+poser des fenêtres en bois;Menuiserie;normal
+réparer une chaise;Menuiserie;normal
+monter un meuble de cuisine;Menuiserie;normal
+faire un dressing sur mesure;Menuiserie;normal
+un mur se fissure;Maçonnerie;urgent
+des briques tombent de la façade;Maçonnerie;urgent
+le sol s'affaisse;Maçonnerie;urgent
+le balcon en béton s'effrite;Maçonnerie;urgent
+des morceaux de ciment tombent du plafond;Maçonnerie;urgent
+construire un mur de clôture;Maçonnerie;normal
+refaire le carrelage;Maçonnerie;normal
+faire une chape;Maçonnerie;normal
+ajouter une pièce à la maison;Maçonnerie;normal
+enduire un mur en ciment;Maçonnerie;normal
+démolir une cloison;Maçonnerie;normal
+un arbre menace de tomber;Jardinage;urgent
+des branches touchent les fils;Jardinage;urgent
+le jardin est envahi par les mauvaises herbes;Jardinage;urgent
+mes haies sont trop hautes;Jardinage;normal
+couper le gazon;Jardinage;normal
+planter des fleurs;Jardinage;normal
+tailler les arbres fruitiers;Jardinage;normal
+installer un arrosage goutte à goutte;Jardinage;normal
+traiter les plantes malades;Jardinage;normal
+semer une pelouse;Jardinage;normal
+la porte coupe-feu en bois ne ferme plus dans la crèche, je cherche un artisan;Menuiserie;urgent
+salut, glissement de terrain contre le mur de la maison;Maçonnerie;urgent
+svp poncer et vitrifier le parquet;Menuiserie;normal
+poser des pierres de parement;Maçonnerie;normal
+impossible de fermer l'arrivée d'eau;Plomberie;urgent
+rafraichir les murs de l entree;Peinture;normal
+la baignoire ne se vide plus du tout;Plomberie;urgent
+le siphon est fendu et tout se répand dans le meuble;Plomberie;urgent
+électrifier l'abri de jardin;Electricité;normal
+salut, retirer le lierre sur le muret;Jardinage;normal
+le brûleur ne s'allume plus et la maison est froide, qui peut s'en occuper ?;Chauffage;urgent
+grosse fuite derrière le mur de la douche;Plomberie;urgent
+la fenêtre ne ferme plus et il gèle dehors, je cherche un artisan;Menuiserie;urgent
+un arbre fendu au-dessus de la terrasse, qui peut s'en occuper ?;Jardinage;urgent
+installer un thermostat connecté au tableau, c'est possible ?;Electricité;normal
+fissure en escalier qui s'ouvre après un séisme;Maçonnerie;urgent
+peindre les volets en bleu cet été, vous pouvez venir ?;Peinture;normal
+poser un plan de travail en chêne svp;Menuiserie;normal
+repeindre aujourd'hui avant la visite des acheteurs, qui peut s'en occuper ?;Peinture;urgent
+bonjour monsieur, créer une évacuation pour le sèche-linge;Plomberie;normal
+bonsoir, vérifier l'anode du chauffe-eau;Chauffage;normal
+les racines soulèvent la canalisation et ça déborde;Jardinage;urgent
+des fils dénudés à portée de mon enfant;Electricité;urgent
+programmer une visite de contrôle en septembre;Chauffage;normal
+salut, étude pour un chauffage au bois;Chauffage;normal
+installer un minuteur dans l escalier;Electricité;normal
+peindre une chambre d'amis, merci d'avance;Peinture;normal
+les branches appuient sur le câble électrique;Jardinage;urgent
+elaguer le cerisier apres la recolte;Jardinage;normal
+bonsoir, le velux ne ferme plus et il pleut dedans;Menuiserie;urgent
+monter une cloison en parpaings, qui peut s'en occuper ?;Maçonnerie;normal
+devis pour repeindre tout l'appartement;Peinture;normal
+retirer le lierre sur le muret;Jardinage;normal
+installer des bordures dans les massifs;Jardinage;normal
+installer un délesteur;Electricité;normal
+le grand chêne a une fissure au tronc et il y a du vent ce soir;Jardinage;urgent
+refaire les joints de la douche;Plomberie;normal
+appliquer un béton ciré décoratif au mur merci;Peinture;normal
+devis pour construire un garage;Maçonnerie;normal
+bonsoir, une souche instable va basculer dans la piscine;Jardinage;urgent
+remplacer un convecteur par un radiateur a inertie;Chauffage;normal
+installer des volets en bois neufs;Menuiserie;normal
+la cave est inondée par un tuyau crevé;Plomberie;urgent
+état des lieux dans deux jours et un mur entier à refaire;Peinture;urgent
+local à repeindre d'ici demain pour l'inspection, vous pouvez venir ?;Peinture;urgent
+bonsoir, rendez-vous pour moderniser les sanitaires;Plomberie;normal
+bonjour monsieur, des chenilles processionnaires près de l'aire de jeux;Jardinage;urgent
+installer une vmc électrique, c'est possible ?;Electricité;normal
+bonjour, installer un plancher chauffant;Chauffage;normal
+le plancher chauffant ne marche plus en plein hiver;Chauffage;urgent
+bonsoir, tous les radiateurs sont glacés ce soir;Chauffage;urgent
+salut, les ronces bloquent la sortie de secours;Jardinage;urgent
+les ronces bloquent la sortie de secours;Jardinage;urgent
+fabriquer une jardinière maçonnée merci;Maçonnerie;normal
+salut, le cyprès s'incline de plus en plus depuis l'orage;Jardinage;urgent
+installer une fontaine dans la cour, qui peut s'en occuper ?;Plomberie;normal
+couler les fondations d'un abri;Maçonnerie;normal
+changer le robinet de la baignoire la semaine prochaine;Plomberie;normal
+traces de fumee partout apres un debut d incendie;Peinture;urgent
+svp odeur de moisi et peinture noire derrière le lit;Peinture;urgent
+le radiateur électrique sent le brûlé, je cherche un artisan;Chauffage;urgent
+svp la peinture au plomb s'effrite dans la chambre de mon fils;Peinture;urgent
+salut, fertiliser le gazon;Jardinage;normal
+je voudrais remplacer mon évier svp;Plomberie;normal
+salut, boucher une ancienne ouverture;Maçonnerie;normal
+le conduit d'évacuation de la chaudière s'est détaché, c'est possible ?;Chauffage;urgent
+installer un wc japonais;Plomberie;normal
+changer les tiroirs de la commode;Menuiserie;normal
+le plancher en béton s'affaisse sous le poids;Maçonnerie;urgent
+rénover une façade en pierre;Maçonnerie;normal
+installer un interphone, je cherche un artisan;Electricité;normal
+bonsoir, construire une terrasse en bois;Menuiserie;normal
+tirer une ligne pour le garage, merci d'avance;Electricité;normal
+repeindre en urgence la salle avant le mariage de samedi;Peinture;urgent
+poser des dalles sur la terrasse;Maçonnerie;normal
+les wc ne s'évacuent plus et c'est notre seul toilette, c'est possible ?;Plomberie;urgent
+le groupe de sécurité du cumulus coule à flots;Plomberie;urgent
+le gaz reste allumé sans flamme au chauffe-eau, vous pouvez venir ?;Chauffage;urgent
+retouches à faire avant la réception de ce soir;Peinture;urgent
+repeindre la salle à manger en beige;Peinture;normal
+fabriquer des jardinières en bois;Menuiserie;normal
+ramasser les feuilles mortes;Jardinage;normal
+la clé s'est cassée dans la serrure et la porte reste ouverte;Menuiserie;urgent
+la cheminée en briques menace de tomber;Maçonnerie;urgent
+la chaudière perd toute sa pression;Chauffage;urgent
+traiter la mousse dans le gazon, qui peut s'en occuper ?;Jardinage;normal
+je suis enfermé dans la salle de bain, la porte est bloquée;Menuiserie;urgent
+une branche a cassé une vitre, c'est possible ?;Jardinage;urgent
+cambriolage cette nuit et le cadre de porte est éclaté;Menuiserie;urgent
+le peintre a abandonné le chantier et les locataires arrivent demain svp;Peinture;urgent
+bonjour monsieur, eau bouillante qui sort de la soupape;Chauffage;urgent
+poser du carrelage dans le garage;Maçonnerie;normal
+une grosse branche bloque l'accès au garage, merci d'avance;Jardinage;urgent
+fabriquer des jardinières en bois, qui peut s'en occuper ?;Menuiserie;normal
+le cyprès s'incline de plus en plus depuis l'orage;Jardinage;urgent
+salut, le lit mezzanine craque et une latte porteuse a rompu;Menuiserie;urgent
+le radiateur électrique sent le brûlé;Chauffage;urgent
+passer à un compteur triphasé;Electricité;normal
+poser un filtre anticalcaire;Plomberie;normal
+végétation sèche à dégager avant l'arrivée du feu, merci d'avance;Jardinage;urgent
+finir la peinture avant le retour de la maternite apres-demain;Peinture;urgent
+salut, l'interrupteur a fondu;Electricité;urgent
+poser une porte avec oculus;Menuiserie;normal
+fabriquer une tête de lit, je cherche un artisan;Menuiserie;normal
+fabriquer une tête de lit;Menuiserie;normal
+le mur porteur s'effrite depuis les travaux du voisin;Maçonnerie;urgent
+cambriolage cette nuit et le cadre de porte est éclaté, c'est possible ?;Menuiserie;urgent
+isoler et doubler un mur intérieur en briques;Maçonnerie;normal
+fabriquer des rangements pour la chambre d'enfant;Menuiserie;normal
+le mur suinte et la peinture se décolle entièrement;Peinture;urgent
+changer le ballon d eau chaude avant l ete;Chauffage;normal
+ça sent le gaz quand le chauffage démarre;Chauffage;urgent
+le mur de soutènement est en train de céder;Maçonnerie;urgent
+réaliser un ragréage avant le parquet;Maçonnerie;normal
+installer un visiophone, qui peut s'en occuper ?;Electricité;normal
+bonjour, créer une allée en gravier;Jardinage;normal
+repeindre les fenêtres extérieures;Peinture;normal
+installer des volets en bois neufs, merci d'avance;Menuiserie;normal
+la porte vitrée est sortie de ses charnières;Menuiserie;urgent
+un radiateur a éclaté;Chauffage;urgent
+des branches frappent les fenêtres et risquent de les casser;Jardinage;urgent
+la moisissure revient et gagne la chambre du nourrisson;Peinture;urgent
+construire un local poubelle;Maçonnerie;normal
+bonjour, habiller les murs de lambris;Menuiserie;normal
+une nappe d'eau s'étend sous le frigo à cause de l'arrivée d'eau;Plomberie;urgent
+passer du fioul au gaz;Chauffage;normal
+la fenêtre de l'étage risque de tomber, qui peut s'en occuper ?;Menuiserie;urgent
+essaim dans l'arbre juste devant la porte;Jardinage;urgent
+le volet bloque la seule fenêtre de la chambre;Menuiserie;urgent
+créer un jardin japonais;Jardinage;normal
+le differentiel refuse de se reenclencher;Electricité;urgent
+installer un insert dans la cheminée;Chauffage;normal
+peindre le sol du sous-sol, vous pouvez venir ?;Peinture;normal
+vérifier l'anode du chauffe-eau;Chauffage;normal
+le câble d'alimentation dehors a été arraché par le vent;Electricité;urgent
+contrat d'entretien pour ma chaudière à gaz;Chauffage;normal
+poser une prise extérieure étanche merci;Electricité;normal
+la porte de la cave est arrachée et n'importe qui peut entrer;Menuiserie;urgent
+l'escalier en béton extérieur s'est effondré;Maçonnerie;urgent
+changer le mecanisme de la chasse d eau;Plomberie;normal
+installer un portillon en bois merci;Menuiserie;normal
+tout saute dès qu'il pleut;Electricité;urgent
+svp fabriquer un meuble sous vasque;Menuiserie;normal
+le plafonnier est tombé et les fils sont à nu;Electricité;urgent
+bonjour monsieur, déplacer un radiateur dans la chambre;Chauffage;normal
+la marche d'entrée s'est brisée et quelqu'un est tombé;Maçonnerie;urgent
+la serrure tourne dans le vide et je suis dehors;Menuiserie;urgent
+traiter la mousse dans le gazon;Jardinage;normal
+bonjour, court-circuit après une infiltration;Electricité;urgent
+un linteau s'est cassé au-dessus de la porte;Maçonnerie;urgent
+entretien de la pompe à chaleur, merci d'avance;Chauffage;normal
+installer des detecteurs de mouvement;Electricité;normal
+conseil sur le choix des couleurs, qui peut s'en occuper ?;Peinture;normal
+le brûleur ne s'allume plus et la maison est froide;Chauffage;urgent
+mes toilettes débordent;Plomberie;urgent
+estimation pour la plomberie d'une extension;Plomberie;normal
+la chaudière affiche un code erreur et s'est arrêtée;Chauffage;urgent
+la baie vitrée coulissante est sortie de son rail et reste ouverte;Menuiserie;urgent
+installer un interrupteur connecté;Electricité;normal
+bonsoir, le plancher en béton s'affaisse sous le poids;Maçonnerie;urgent
+bonjour, un radiateur a éclaté;Chauffage;urgent
+le flexible sous l'évier a lâché;Plomberie;urgent
+prévoir la plomberie d'une nouvelle cuisine;Plomberie;normal
+le parquet s'est soulevé et bloque la porte d'entrée, qui peut s'en occuper ?;Menuiserie;urgent
+murs trempes et peinture fichue depuis l orage;Peinture;urgent
+le seuil du balcon s'effondre merci;Maçonnerie;urgent
+le pilier du portail va tomber sur le passage svp;Maçonnerie;urgent
+detartrer le cumulus;Chauffage;normal
+la vitre de la porte est brisée et la maison est ouverte, vous pouvez venir ?;Menuiserie;urgent
+la pergola en bois s'écroule;Menuiserie;urgent
+ma grand-mère est sans chauffage depuis hier;Chauffage;urgent
+repeindre en urgence la salle avant le mariage de samedi, qui peut s'en occuper ?;Peinture;urgent
+installer un délesteur, je cherche un artisan;Electricité;normal
+le mur gonfle et risque de s'écrouler, je cherche un artisan;Maçonnerie;urgent
+la suie a noirci la cuisine et on ne peut plus l'utiliser, qui peut s'en occuper ?;Peinture;urgent
+changer les purgeurs des radiateurs;Chauffage;normal
+la climatisation réversible ne chauffe plus et nous avons un malade, vous pouvez venir ?;Chauffage;urgent
+le terrain doit etre nettoye aujourd hui avant un mariage demain;Jardinage;urgent
+bonjour monsieur, concevoir une bibliothèque autour de la cheminée;Menuiserie;normal
+remplacer quelques carreaux fêlés, merci d'avance;Maçonnerie;normal
+repeindre les boiseries;Peinture;normal
+bonjour monsieur, planter des bulbes pour le printemps;Jardinage;normal
+mettre la terre dans la maison;Electricité;normal
+poser des rubans led sous les meubles;Electricité;normal
+arbre déraciné en travers de l'allée;Jardinage;urgent
+rendre l'appartement vendredi avec les murs encore abîmés svp;Peinture;urgent
+bonsoir, les ronces bloquent la sortie de secours;Jardinage;urgent
+bonsoir, peindre la buanderie;Peinture;normal
+poser un papier peint panoramique, c'est possible ?;Peinture;normal
+la peinture du sol du garage professionnel n est pas prise et on livre demain;Peinture;urgent
+installer un adoucisseur d'eau;Plomberie;normal
+remplacer les portes de placard;Menuiserie;normal
+une rallonge a pris feu et la prise murale est abîmée;Electricité;urgent
+le mur gonfle et risque de s'écrouler;Maçonnerie;urgent
+raccorder un évier d'été sur la terrasse;Plomberie;normal
+les wc ne s'évacuent plus et c'est notre seul toilette;Plomberie;urgent
+bonjour, ramasser les feuilles mortes;Jardinage;normal
+la chaudière s'est mise en sécurité svp;Chauffage;urgent
+appliquer un enduit decoratif dans le salon;Peinture;normal
+bonjour, raccorder un évier d'été sur la terrasse;Plomberie;normal
+la vanne du radiateur a casse et ca gicle;Chauffage;urgent
+la vitre de la porte est brisée et la maison est ouverte;Menuiserie;urgent
+vidanger le circuit de chauffage au printemps;Chauffage;normal
+tags injurieux sur la façade à recouvrir aujourd'hui;Peinture;urgent
+les portes ne ferment plus car la maison s'affaisse d'un coup;Maçonnerie;urgent
+devis pour refaire la plomberie de la salle de bain;Plomberie;normal
+le mitigeur reste ouvert et je ne peux plus l'arrêter;Plomberie;urgent
+bonjour monsieur, l'escalier en béton extérieur s'est effondré;Maçonnerie;urgent
+il y a de l'eau partout dans la salle de bain;Plomberie;urgent
+la peinture de la crèche s'écaille à hauteur d'enfant;Peinture;urgent
+remplacer la télécommande du thermostat, je cherche un artisan;Chauffage;normal
+installer une fontaine dans la cour;Plomberie;normal
+le robinet extérieur a éclaté avec le gel;Plomberie;urgent
+monter un muret dans le jardin, c'est possible ?;Maçonnerie;normal
+le mur de la cave laisse passer la terre;Maçonnerie;urgent
+la pompe d'arrosage ne s'arrête plus et le terrain est noyé;Jardinage;urgent
+remplacer un convecteur par un radiateur à inertie;Chauffage;normal
+le mur de la cave laisse passer la terre, c'est possible ?;Maçonnerie;urgent
+recoller le placage d'un buffet;Menuiserie;normal
+la douche donne des picotements électriques;Electricité;urgent
+refaire les peintures avant de mettre en location dans quelques mois;Peinture;normal
+poncer et vitrifier le parquet;Menuiserie;normal
+conseil pour réduire ma facture de chauffage;Chauffage;normal
+poser un radiateur dans la salle de bain;Chauffage;normal
+bonjour monsieur, le plafond est taché et cloqué après un dégât des eaux;Peinture;urgent
+le pilier du portail va tomber sur le passage;Maçonnerie;urgent
+le chauffage reste bloqué à fond et on étouffe;Chauffage;urgent
+la fenêtre ne ferme plus et il gèle dehors;Menuiserie;urgent
+le portail électrique bloqué a fait sauter toute l'installation;Electricité;urgent
+poser un sèche-serviettes à eau dans la salle de bain neuve, je cherche un artisan;Plomberie;normal
+installer un adoucisseur d'eau, merci d'avance;Plomberie;normal
+bonjour monsieur, déplacer l'arrivée d'eau de la cuisine;Plomberie;normal
+decoller le vieux papier peint;Peinture;normal
+la tête de cheminée est descellée après la tempête;Maçonnerie;urgent
+un palmier mort risque de tomber sur le voisin;Jardinage;urgent
+la cave est inondee par un tuyau creve;Plomberie;urgent
+coupure d'eau dans tout l'appartement;Plomberie;urgent
+la peinture du plafond s'est décollée d'un coup cette nuit, merci d'avance;Peinture;urgent
+des chenilles processionnaires près de l'aire de jeux;Jardinage;urgent
+installer un bidet;Plomberie;normal
+les plantes toxiques sont à retirer vite car mon bébé en a mangé;Jardinage;urgent
+installer des toilettes au sous-sol;Plomberie;normal
+des briques tombent dans la chambre merci;Maçonnerie;urgent
+svp plus de chauffage avec un nouveau-né à la maison;Chauffage;urgent
+estimation pour rénover une vieille grange, je cherche un artisan;Maçonnerie;normal
+peindre les meubles de la cuisine;Peinture;normal
+la porte d entree a ete forcee et ne tient plus;Menuiserie;urgent
+ajouter un point d eau dans le garage;Plomberie;normal
+svp des pierres tombent du mur sur la rue;Maçonnerie;urgent
+peindre une chambre d'amis;Peinture;normal
+j'entends des crépitements dans le mur;Electricité;urgent
+état des lieux dans deux jours et un mur entier à refaire, je cherche un artisan;Peinture;urgent
+installer une prise réseau dans le bureau, vous pouvez venir ?;Electricité;normal
+la poutre en bois craque et se fend;Menuiserie;urgent
+nettoyer le bassin du jardin svp;Jardinage;normal
+végétaliser le balcon;Jardinage;normal
+le bac de douche est fissuré et ça inonde en dessous, je cherche un artisan;Plomberie;urgent
+ca sent le gaz quand le chauffage demarre;Chauffage;urgent
+la vanne du radiateur a cassé et ça gicle;Chauffage;urgent
+odeur d'égout très forte et évacuation bouchée;Plomberie;urgent
+bonjour monsieur, la borne de recharge a fumé;Electricité;urgent
+déplacer une prise derrière la télé;Electricité;normal
+l eau a coule sur le tableau electrique;Electricité;urgent
+l'arrosage a cassé et jaillit sans s'arrêter, qui peut s'en occuper ?;Jardinage;urgent
+bonsoir, construire un abri à vélos en bois;Menuiserie;normal
+installer un portillon en bois;Menuiserie;normal
+réparer une petite fissure superficielle sur l'enduit;Maçonnerie;normal
+appliquer de la peinture anti-humidite dans la cave par precaution;Peinture;normal
+bonjour monsieur, la dalle du balcon est fendue et bouge;Maçonnerie;urgent
+refaire les joints de la douche merci;Plomberie;normal
+des cloques pleines d'eau sous la peinture du salon, je cherche un artisan;Peinture;urgent
+la pergola en bois s'écroule, merci d'avance;Menuiserie;urgent
+le tuyau du chauffage est percé;Chauffage;urgent
+svp un tronc fendu menace la véranda;Jardinage;urgent
+bonjour monsieur, lasurer la terrasse en bois;Peinture;normal
+l'eau traverse le plancher;Plomberie;urgent
+le garde-corps en bois du balcon bouge dangereusement;Menuiserie;urgent
+les portes ne ferment plus car la maison s affaisse d un coup;Maçonnerie;urgent
+poser un récupérateur d'eau avec raccordement;Plomberie;normal
+ajuster les portes de la cuisine;Menuiserie;normal
+chantier à terminer avant lundi matin sinon pénalités;Peinture;urgent
+changer le joint d'un robinet qui goutte à peine;Plomberie;normal
+construire un barbecue en briques, qui peut s'en occuper ?;Maçonnerie;normal
+svp motoriser les volets roulants;Electricité;normal
+bonjour monsieur, l'eau traverse le plancher;Plomberie;urgent
+court-circuit après une infiltration;Electricité;urgent
+la multiprise encastrée lance des flammes, merci d'avance;Electricité;urgent
+vite, des taches brunes se répandent au plafond;Peinture;urgent
+équilibrer le réseau de radiateurs;Chauffage;normal
+le tuyau du chauffage est percé merci;Chauffage;urgent
+il fait 10 degrés dans la maison;Chauffage;urgent
+raccorder le chauffage à l'extension;Chauffage;normal
+bonsoir, le thermostat est mort et le chauffage ne part plus;Chauffage;urgent
+bonjour, les racines soulèvent la canalisation et ça déborde;Jardinage;urgent
+appliquer de la peinture anti-humidité dans la cave par précaution;Peinture;normal
+installer un robinet extérieur pour le jardin;Plomberie;normal
+de la fumée sort du compteur électrique;Electricité;urgent
+le pilier du portail va tomber sur le passage, c'est possible ?;Maçonnerie;urgent
+rempoter les grandes plantes;Jardinage;normal
+l'alarme incendie sonne à cause d'un câble qui chauffe;Electricité;urgent
+la chaudière s'est mise en sécurité;Chauffage;urgent
+eau bouillante qui sort de la soupape;Chauffage;urgent
+flamme orange et suie sur la chaudière à gaz, qui peut s'en occuper ?;Chauffage;urgent
+la borne de recharge a fumé;Electricité;urgent
+tailler la vigne en hiver svp;Jardinage;normal
+un eucalyptus craque et penche vers la chambre;Jardinage;urgent
+des briques tombent dans la chambre;Maçonnerie;urgent
+ça sent le plastique brûlé près d'une prise;Electricité;urgent
+surtension et plusieurs appareils ont grillé, je cherche un artisan;Electricité;urgent
+l'auvent en béton se décroche, je cherche un artisan;Maçonnerie;urgent
+surtension et plusieurs appareils ont grillé;Electricité;urgent
+un camion a percuté le mur de la maison;Maçonnerie;urgent
+salut, la chaudière s'éteint toutes les dix minutes;Chauffage;urgent
+faire un diagnostic électrique avant la vente;Electricité;normal
+svp repeindre la clôture;Peinture;normal
+installer une sonde extérieure;Chauffage;normal
+fabriquer un meuble sous vasque;Menuiserie;normal
+programmer le chauffage pour la nuit, c'est possible ?;Chauffage;normal
+svp poser un filtre anticalcaire;Plomberie;normal
+la porte coulissante est tombée sur le côté, qui peut s'en occuper ?;Menuiserie;urgent
+bonsoir, nettoyer le poêle à granulés;Chauffage;normal
+devis pour une borne de recharge de voiture;Electricité;normal
+recoller le placage d'un buffet, c'est possible ?;Menuiserie;normal
+bonsoir, une rallonge a pris feu et la prise murale est abîmée;Electricité;urgent
+svp poser un réducteur de pression;Plomberie;normal
+repeindre les plinthes et les portes merci;Peinture;normal
+remplacer une colonne d'évacuation ancienne;Plomberie;normal
+créer un potager;Jardinage;normal
+conseil pour choisir des plantes résistantes à la sécheresse, vous pouvez venir ?;Jardinage;normal
+raccorder la motorisation du portail;Electricité;normal
+les pierres de la façade se détachent au-dessus de l'entrée;Maçonnerie;urgent
+salut, l'enduit et la peinture tombent dans l'escalier commun;Peinture;urgent
+le parquet s'est soulevé et bloque la porte d'entrée;Menuiserie;urgent
+installer un programmateur d'arrosage;Jardinage;normal
+le mur mitoyen s'écroule chez le voisin;Maçonnerie;urgent
+appliquer un béton ciré décoratif au mur;Peinture;normal
+poser un sèche-serviettes à eau dans la salle de bain neuve;Plomberie;normal
+bonjour monsieur, câbler une nouvelle pièce;Electricité;normal
+bonjour, broussailles en feu éteintes, il faut dégager tout de suite;Jardinage;urgent
+rabattre la glycine;Jardinage;normal
+monter des bacs surélevés, je cherche un artisan;Jardinage;normal
+il faut repeindre la porte vandalisée avant ce soir, c'est possible ?;Peinture;urgent
+salut, le courant saute toutes les cinq minutes depuis ce soir;Electricité;urgent
+la fenêtre ne ferme plus et il gèle dehors, qui peut s'en occuper ?;Menuiserie;urgent
+peinture à la chaux pour une maison ancienne;Peinture;normal
+bonsoir, repeindre le commerce avant l'ouverture demain;Peinture;urgent
+monter un muret dans le jardin;Maçonnerie;normal
+agrandir le garage;Maçonnerie;normal
+le conduit d'évacuation de la chaudière s'est détaché;Chauffage;urgent
+installer un escalier en bois;Menuiserie;normal
+svp moisissures qui envahissent les murs et ma fille est asthmatique;Peinture;urgent
+poser une verriere d atelier;Menuiserie;normal
+la multiprise encastrée lance des flammes;Electricité;urgent
+construire une piscine maçonnée;Maçonnerie;normal
+ça gicle sous le lavabo;Plomberie;urgent
+poser une chatière dans la porte;Menuiserie;normal
+décoller le vieux papier peint;Peinture;normal
+un eucalyptus craque et penche vers la chambre merci;Jardinage;urgent
+ajouter un éclairage dans le jardin, qui peut s'en occuper ?;Electricité;normal
+faire un diagnostic électrique avant la vente, merci d'avance;Electricité;normal
+ajouter un va-et-vient dans le couloir;Electricité;normal
+svp des étincelles quand j'allume la lumière;Electricité;urgent
+détartrer le cumulus;Chauffage;normal
+une canalisation a gelé puis éclaté, merci d'avance;Plomberie;urgent
+bonjour, grosse fuite derrière le mur de la douche;Plomberie;urgent
+bonjour, devis pour une cheminée en pierre;Maçonnerie;normal
+monter un conduit maçonné;Maçonnerie;normal
+svp plus d'eau chaude pour toute la famille;Chauffage;urgent
+brancher un four encastrable;Electricité;normal
+l'interrupteur donne des décharges;Electricité;urgent
+fuite importante au compteur d'eau;Plomberie;urgent
+la porte du local commercial ne se verrouille plus;Menuiserie;urgent
+poser une pelouse synthétique, qui peut s'en occuper ?;Jardinage;normal
+réaliser un coffrage pour cacher des tuyaux merci;Menuiserie;normal
+le congélateur est coupé car la ligne a lâché;Electricité;urgent
+installer un insert dans la cheminee;Chauffage;normal
+mise en service d'une chaudière neuve;Chauffage;normal
+ajouter des étagères dans la buanderie;Menuiserie;normal
+bonsoir, contrat d'entretien pour ma chaudière à gaz;Chauffage;normal
+végétation sèche à dégager avant l'arrivée du feu;Jardinage;urgent
+installer un broyeur pour wc;Plomberie;normal
+la pergola en bois s'écroule, vous pouvez venir ?;Menuiserie;urgent
+rejointoyer un mur ancien;Maçonnerie;normal
+creer une porte entre le salon et la cuisine;Maçonnerie;normal
+panne totale de la pompe à chaleur merci;Chauffage;urgent
+devis pour refaire la plomberie de la salle de bain, merci d'avance;Plomberie;normal
+le disjoncteur général ne tient plus;Electricité;urgent
+plus d'eau chaude pour toute la famille;Chauffage;urgent
+salut, chute de grosses branches sur le chemin des enfants;Jardinage;urgent
+bonjour monsieur, la façade se fissure rapidement depuis ce matin;Maçonnerie;urgent
+le plancher est troué dans la chambre;Menuiserie;urgent
+svp tirer une ligne pour le garage;Electricité;normal
+le chauffage reste bloqué à fond et on étouffe, je cherche un artisan;Chauffage;urgent
+changer le flotteur des toilettes;Plomberie;normal
+bonjour, le plafonnier est tombé et les fils sont à nu;Electricité;urgent
+svp l'olivier est tombé sur le mur du voisin;Jardinage;urgent
+poser des prises usb dans la cuisine svp;Electricité;normal
+construire une terrasse en bois;Menuiserie;normal
+bonjour monsieur, remplacer un meuble vasque et sa robinetterie;Plomberie;normal
+les pierres de la facade se detachent au-dessus de l entree;Maçonnerie;urgent
+des termites ont fragilisé une poutre qui s'affaisse;Menuiserie;urgent
+changer le pommeau et la colonne de douche, je cherche un artisan;Plomberie;normal
+le poêle à granulés refoule de la fumée dans le salon;Chauffage;urgent
+repeindre la salle a manger en beige;Peinture;normal
+des étincelles quand j'allume la lumière;Electricité;urgent
+remplacer le brûleur à titre préventif;Chauffage;normal
+la peinture du plafond s'est décollée d'un coup cette nuit;Peinture;urgent
+maux de tête quand la chaudière tourne;Chauffage;urgent
+bonjour monsieur, un bloc de la corniche s'est détaché;Maçonnerie;urgent
+dessiner un plan d'aménagement paysager;Jardinage;normal
+le terrain doit être nettoyé aujourd'hui avant un mariage demain;Jardinage;urgent
+je reçois des châtaignes en touchant le lave-linge;Electricité;urgent
+créer une porte entre le salon et la cuisine;Maçonnerie;normal
+bonjour, remplacer les anciennes canalisations en plomb;Plomberie;normal
+l'escalier est instable et une personne âgée doit l'utiliser;Menuiserie;urgent
+bonjour monsieur, le siphon est fendu et tout se répand dans le meuble;Plomberie;urgent
+ma facture explose et j'entends l'eau couler dans le mur;Plomberie;urgent
+toute la cuisine n'a plus d'électricité et le frigo est arrêté;Electricité;urgent
+installer un poêle à bois;Chauffage;normal
+remplacer l'ancien tableau à fusibles;Electricité;normal
+tags injurieux sur la facade a recouvrir aujourd hui;Peinture;urgent
+une partie du pignon s'est effondrée dans la nuit;Maçonnerie;urgent
+hiverner les agrumes merci;Jardinage;normal
+le terrain doit être nettoyé aujourd'hui avant un mariage demain, vous pouvez venir ?;Jardinage;urgent
+bonsoir, le joint a sauté et la salle de bain est trempée;Plomberie;urgent
+poser des robinets thermostatiques;Chauffage;normal
+la fenêtre de l'étage risque de tomber;Menuiserie;urgent
+construire un abri à vélos en bois;Menuiserie;normal
+une étagère lourde se décroche du mur au-dessus du lit;Menuiserie;urgent
+bonjour, installer un interrupteur connecté;Electricité;normal
+la pression de la chaudiere monte dans le rouge;Chauffage;urgent
+bonsoir, plus de lumière dans la cage d'escalier de l'immeuble;Electricité;urgent
+cambriolage cette nuit et le cadre de porte est éclaté svp;Menuiserie;urgent
+la voûte de la cave s'effrite et tombe, c'est possible ?;Maçonnerie;urgent
+installer un broyeur pour wc, vous pouvez venir ?;Plomberie;normal
+la peinture du plafond tombe par plaques sur le lit;Peinture;urgent
+les fondations bougent après les fortes pluies;Maçonnerie;urgent
+grosse aureole humide qui grandit sur la peinture;Peinture;urgent
+le robinet est cassé et l'eau gicle;Plomberie;urgent
+l'alarme incendie sonne à cause d'un câble qui chauffe svp;Electricité;urgent
+installer un adoucisseur sur le circuit de la chaudiere;Chauffage;normal
+le circulateur est bloque et plus rien ne chauffe;Chauffage;urgent
+svp poser des robinets thermostatiques;Chauffage;normal
+la fenêtre s'est déboîtée en l'ouvrant;Menuiserie;urgent
+le flexible sous l evier a lache;Plomberie;urgent
+détonation au démarrage de la chaudière;Chauffage;urgent
+déplacer l'arrivée d'eau de la cuisine;Plomberie;normal
+le voisin du dessous a de l'eau au plafond à cause de mes tuyaux;Plomberie;urgent
+un arbre fendu au-dessus de la terrasse;Jardinage;urgent
+mise en service d'une chaudière neuve svp;Chauffage;normal
+nettoyer le bassin du jardin;Jardinage;normal
+la peinture au plomb s effrite dans la chambre de mon fils;Peinture;urgent
+le chauffe-eau à gaz fait une grosse flamme anormale;Chauffage;urgent
+remplacer l'ancien tableau à fusibles svp;Electricité;normal
+arbre déraciné en travers de l'allée, merci d'avance;Jardinage;urgent
+la porte palière ne verrouille plus et je pars ce soir, vous pouvez venir ?;Menuiserie;urgent
+débroussailler un terrain avant de construire l'an prochain;Jardinage;normal
+svp la haie est tombée sur le trottoir et bloque le passage;Jardinage;urgent
+salut, créer une mezzanine;Menuiserie;normal
+poser une chatière dans la porte svp;Menuiserie;normal
+la suie a noirci la cuisine et on ne peut plus l'utiliser;Peinture;urgent
+remplacer les prises abîmées par le temps svp;Electricité;normal
+la peinture s'écaille et tombe dans la cuisine du restaurant avant un contrôle;Peinture;urgent
+un trou s'est ouvert dans le sol de la cuisine, c'est possible ?;Maçonnerie;urgent
+installer une sonde extérieure, merci d'avance;Chauffage;normal
+grosse auréole humide qui grandit sur la peinture;Peinture;urgent
+changer un vieux robinet qui est entartré;Plomberie;normal
+remplacer une colonne d'évacuation ancienne, c'est possible ?;Plomberie;normal
+le tout-à-l'égout refoule dans la cour;Plomberie;urgent
+bonsoir, poser un ventilateur de plafond;Electricité;normal
+le plafond jaunit et dégouline après une fuite;Peinture;urgent
+les racines soulèvent la canalisation et ça déborde svp;Jardinage;urgent
+etat des lieux dans deux jours et un mur entier a refaire;Peinture;urgent
+réparer une petite fissure superficielle sur l'enduit svp;Maçonnerie;normal
+la prise de la salle de bain est mouillée et crépite;Electricité;urgent
+démonter un radiateur pour les travaux le mois prochain;Chauffage;normal
+tous les radiateurs sont glacés ce soir;Chauffage;urgent
+rogner une souche;Jardinage;normal
+bonsoir, poser un radiateur dans la salle de bain;Chauffage;normal
+remplacer les prises abîmées par le temps;Electricité;normal
+svp ça gicle sous le lavabo;Plomberie;urgent
+détartrer la tuyauterie;Plomberie;normal
+ma grand-mère est sans chauffage depuis hier, c'est possible ?;Chauffage;urgent
+la chasse d'eau coule en continu à gros débit;Plomberie;urgent
+poser une pelouse synthétique;Jardinage;normal
+l'eau ne s'arrête plus de couler dans les toilettes;Plomberie;urgent
+installer une prise réseau dans le bureau;Electricité;normal
+poser des plinthes;Menuiserie;normal
+restaurer un meuble ancien;Menuiserie;normal
+repeindre les boiseries, vous pouvez venir ?;Peinture;normal
+bonjour monsieur, le plafond en plâtre et ciment se bombe;Maçonnerie;urgent
+bonsoir, le voisin du dessous a de l'eau au plafond à cause de mes tuyaux;Plomberie;urgent
+le mur suinte et la peinture se décolle entièrement merci;Peinture;urgent
+une souche instable va basculer dans la piscine;Jardinage;urgent
+abattre un petit arbre sec au fond du jardin un de ces jours, qui peut s'en occuper ?;Jardinage;normal
+salut, remplacer les vieux radiateurs en fonte;Chauffage;normal
+le thermostat est mort et le chauffage ne part plus;Chauffage;urgent
+bonjour monsieur, le tuyau d'arrosage mural a cassé et je ne peux pas couper l'eau;Plomberie;urgent
+le saule s est fendu en deux cette nuit;Jardinage;urgent
+mettre une couche de finition sur les portes;Peinture;normal
+la pompe à chaleur est arrêtée en plein gel, c'est possible ?;Chauffage;urgent
+les fondations bougent apres les fortes pluies;Maçonnerie;urgent
+le parapet de la terrasse s'est descellé merci;Maçonnerie;urgent
+monter un lit en kit;Menuiserie;normal
+fertiliser le gazon;Jardinage;normal
+bonjour, repeindre les bureaux pendant les vacances;Peinture;normal
+peindre la véranda;Peinture;normal
+le sapin est sur le point de tomber sur la route svp;Jardinage;urgent
+murs trempés et peinture fichue depuis l'orage;Peinture;urgent
+le compteur fait un bruit de grésillement svp;Electricité;urgent
+les gonds de la porte d'entrée ont cassé;Menuiserie;urgent
+la voûte de la cave s'effrite et tombe;Maçonnerie;urgent
+l'auvent en béton se décroche, qui peut s'en occuper ?;Maçonnerie;urgent
+le chauffe-eau à gaz fait une grosse flamme anormale, c'est possible ?;Chauffage;urgent
+remplacer les néons du garage par des led;Electricité;normal
+un cable arrache pend dans le couloir;Electricité;urgent
+enfant coincé derrière une porte gonflée par l'humidité;Menuiserie;urgent
+la porte coulissante est tombée sur le côté;Menuiserie;urgent
+je voudrais remplacer mon évier;Plomberie;normal
+bonjour monsieur, aménager le sous-sol avec une dalle;Maçonnerie;normal
+un fil sort du sol du jardin et il est sous tension;Electricité;urgent
+installer un poêle à bois, qui peut s'en occuper ?;Chauffage;normal
+bonjour monsieur, le mur de clôture penche dangereusement vers l'école;Maçonnerie;urgent
+bonjour monsieur, retouches à faire avant la réception de ce soir;Peinture;urgent
+svp créer un rangement sous l'escalier;Menuiserie;normal
+la porte de la cave est arrachée et n'importe qui peut entrer svp;Menuiserie;urgent
+un raccord a cassé sous la baignoire;Plomberie;urgent
+l'eau monte dans l'évier et ne redescend pas;Plomberie;urgent
+devis pour une pompe a chaleur;Chauffage;normal
+poser un parquet flottant dans le salon;Menuiserie;normal
+installer un composteur svp;Jardinage;normal
+chantier à terminer avant lundi matin sinon pénalités svp;Peinture;urgent
+le papier peint se décolle à cause d'une infiltration merci;Peinture;urgent
+créer un plan de travail en béton;Maçonnerie;normal
+une partie du pignon s est effondree dans la nuit;Maçonnerie;urgent
+installer des bordures dans les massifs, merci d'avance;Jardinage;normal
+le mur de clôture penche dangereusement vers l'école;Maçonnerie;urgent
+installer un claustra merci;Menuiserie;normal
+créer un plan de travail en béton, c'est possible ?;Maçonnerie;normal
+plus de lumière dans la cage d'escalier de l'immeuble;Electricité;urgent
+de l'eau sort de la plinthe de la cuisine, merci d'avance;Plomberie;urgent
+installer un thermostat connecté au tableau;Electricité;normal
+l'arbre du jardin écrase la clôture de l'école;Jardinage;urgent
+le placard haut de la cuisine est en train de tomber;Menuiserie;urgent
+créer une terrasse en béton désactivé;Maçonnerie;normal
+la fenêtre s'est déboîtée en l'ouvrant, merci d'avance;Menuiserie;urgent
+changer le pommeau et la colonne de douche;Plomberie;normal
+l'escalier est instable et une personne âgée doit l'utiliser, merci d'avance;Menuiserie;urgent
+faire une rampe d'accès pour fauteuil roulant svp;Maçonnerie;normal
+la haie est tombée sur le trottoir et bloque le passage;Jardinage;urgent
+une marche de l'escalier en bois a cédé;Menuiserie;urgent
+repeindre les plinthes et les portes;Peinture;normal
+débroussailler un terrain avant de construire l'an prochain, je cherche un artisan;Jardinage;normal
+le compteur fait un bruit de grésillement;Electricité;urgent
+svp le cumulus fuit par le bas et ne chauffe plus;Chauffage;urgent
+l'interrupteur a fondu;Electricité;urgent
+fabriquer un banc avec coffre;Menuiserie;normal
+finir les murs avant l'arrivée des déménageurs ce soir merci;Peinture;urgent
+planter des arbres fruitiers merci;Jardinage;normal
+devis pour une cheminée en pierre;Maçonnerie;normal
+refaire la dalle de la cour au printemps;Maçonnerie;normal
+vite, des taches brunes se répandent au plafond svp;Peinture;urgent
+tirer une ligne pour le garage;Electricité;normal
+changer les poignées de portes;Menuiserie;normal
+élaguer le cerisier après la récolte;Jardinage;normal
+les pierres de la façade se détachent au-dessus de l'entrée, merci d'avance;Maçonnerie;urgent
+le portail électrique bloqué a fait sauter toute l'installation, vous pouvez venir ?;Electricité;urgent
+salut, la marche d'entrée s'est brisée et quelqu'un est tombé;Maçonnerie;urgent
+svp surélever la maison;Maçonnerie;normal
+la tempête a couché un arbre devant ma porte;Jardinage;urgent
+estimation pour peindre une maison neuve;Peinture;normal
+une grosse branche bloque l'accès au garage;Jardinage;urgent
+une branche a cassé une vitre;Jardinage;urgent
+les branches appuient sur le câble électrique, je cherche un artisan;Jardinage;urgent
+planter une haie de lauriers;Jardinage;normal
+construire un barbecue en briques;Maçonnerie;normal
+bonjour, enfant coincé derrière une porte gonflée par l'humidité;Menuiserie;urgent
+le détecteur de monoxyde de carbone sonne près de la chaudière;Chauffage;urgent
+le volet roulant en bois est tombé et la fenêtre cassée reste à découvert;Menuiserie;urgent
+refaire le seuil de la porte;Maçonnerie;normal
+flamme orange et suie sur la chaudière à gaz;Chauffage;urgent
+la façade taguée doit être propre avant l'inauguration de demain;Peinture;urgent
+poser un robinet thermostatique pour la douche;Plomberie;normal
+bonjour, un battant de fenêtre pend au-dessus de la rue;Menuiserie;urgent
+bonsoir, la peinture de la crèche s'écaille à hauteur d'enfant;Peinture;urgent
+un palmier mort risque de tomber sur le voisin, qui peut s'en occuper ?;Jardinage;urgent
+poser un appui de fenêtre;Maçonnerie;normal
+bonsoir, la fosse sous la terrasse s'est affaissée;Maçonnerie;urgent
+ajouter des étagères dans la buanderie merci;Menuiserie;normal
+bonjour monsieur, le plancher chauffant ne marche plus en plein hiver;Chauffage;urgent
+peindre les volets en bleu cet été;Peinture;normal
+finir la peinture avant le retour de la maternité après-demain;Peinture;urgent
+entretien de la pompe à chaleur;Chauffage;normal
+bonjour, déplacer une prise derrière la télé;Electricité;normal
+le ballon thermodynamique ne chauffe plus du tout;Chauffage;urgent
+rafraîchir les murs de l'entrée;Peinture;normal
+essaim dans l arbre juste devant la porte;Jardinage;urgent
+bonsoir, poser des dalles sur la terrasse;Maçonnerie;normal
+toute la cuisine n'a plus d'électricité et le frigo est arrêté, merci d'avance;Electricité;urgent
+la porte palière ne verrouille plus et je pars ce soir;Menuiserie;urgent
+pailler les massifs;Jardinage;normal
+le mur mitoyen s'écroule chez le voisin, vous pouvez venir ?;Maçonnerie;urgent
+bonsoir, la prise de la plaque de cuisson a chauffé et noirci;Electricité;urgent
+bonsoir, de la fumée sort du compteur électrique;Electricité;urgent
+le tuyau d'arrosage mural a cassé et je ne peux pas couper l'eau;Plomberie;urgent
+hiverner les agrumes;Jardinage;normal
+bonjour, la chaudière à fioul ne démarre plus et il gèle;Chauffage;urgent
+ca sent le plastique brule pres d une prise;Electricité;urgent
+bonsoir, nid de frelons dans la haie près des enfants;Jardinage;urgent
+un bloc de la corniche s'est détaché;Maçonnerie;urgent
+agrandir le garage, c'est possible ?;Maçonnerie;normal
+peinture à la chaux pour une maison ancienne, vous pouvez venir ?;Peinture;normal
+le câble d'alimentation dehors a été arraché par le vent, merci d'avance;Electricité;urgent
+remplacer une fenêtre simple vitrage pendant les vacances, je cherche un artisan;Menuiserie;normal
+la machine à laver inonde la cuisine à cause du raccord svp;Plomberie;urgent
+la dalle du balcon est fendue et bouge;Maçonnerie;urgent
+svp brancher un sèche-linge;Electricité;normal
+bonsoir, le tuyau d'évacuation s'est déboîté et tout coule par terre;Plomberie;urgent
+salut, le congélateur est coupé car la ligne a lâché;Electricité;urgent
+conseil sur le choix des couleurs;Peinture;normal
+remplacer un meuble vasque et sa robinetterie;Plomberie;normal
+poser une climatisation réversible;Chauffage;normal
+conseil pour choisir des plantes résistantes à la sécheresse;Jardinage;normal
+la pompe d arrosage ne s arrete plus et le terrain est noye;Jardinage;urgent
+fabriquer une jardinière maçonnée;Maçonnerie;normal
+le disjoncteur général ne tient plus, qui peut s'en occuper ?;Electricité;urgent
+poser des spots dans la salle de bain;Electricité;normal
+tailler le figuier;Jardinage;normal
+isoler les tuyaux de chauffage;Chauffage;normal
+bonjour, construire un local poubelle;Maçonnerie;normal
+vernir l'escalier en bois;Peinture;normal
+bonjour, le vent a arraché la porte-fenêtre;Menuiserie;urgent
+un battant de fenêtre pend au-dessus de la rue;Menuiserie;urgent
+bonsoir, poser une climatisation réversible;Chauffage;normal
+le bassin déborde et inonde la maison, c'est possible ?;Jardinage;urgent
+poser des volets interieurs;Menuiserie;normal
+poser une verrière d'atelier;Menuiserie;normal
+poser un wc suspendu svp;Plomberie;normal
+le velux ne ferme plus et il pleut dedans;Menuiserie;urgent
+installer une vmc électrique;Electricité;normal
+une fissure s'élargit de jour en jour au plafond;Maçonnerie;urgent
+le papier peint se décolle à cause d'une infiltration;Peinture;urgent
+créer un rangement sous l'escalier;Menuiserie;normal
+le différentiel refuse de se réenclencher;Electricité;urgent
+programmer le chauffage pour la nuit;Chauffage;normal
+surélever la maison;Maçonnerie;normal
+odeur de brûlé venant du tableau;Electricité;urgent
+bonjour, remplacer une porte de garage en bois au printemps;Menuiserie;normal
+isoler les tuyaux de chauffage, qui peut s'en occuper ?;Chauffage;normal
+bonjour monsieur, le placard haut de la cuisine est en train de tomber;Menuiserie;urgent
+des cloques pleines d'eau sous la peinture du salon, c'est possible ?;Peinture;urgent
+rabattre la glycine, je cherche un artisan;Jardinage;normal
+bonjour monsieur, installer un garde-corps intérieur;Menuiserie;normal
+coupure d eau dans tout l appartement;Plomberie;urgent
+construire des marches dans le jardin merci;Maçonnerie;normal
+changer la couleur de la façade;Peinture;normal
+boucher une ancienne ouverture;Maçonnerie;normal
+le portillon en bois de la piscine ne ferme plus;Menuiserie;urgent
+construire un pilier pour le portail;Maçonnerie;normal
+salut, peindre le muret du jardin;Peinture;normal
+repeindre la clôture;Peinture;normal
+le ballon d'eau fuit et inonde le garage, qui peut s'en occuper ?;Plomberie;urgent
+poser une applique dans l entree;Electricité;normal
+panne totale de la pompe à chaleur;Chauffage;urgent
+l'arrosage a cassé et jaillit sans s'arrêter;Jardinage;urgent
+svp un linteau s'est cassé au-dessus de la porte;Maçonnerie;urgent
+le papier peint se decolle a cause d une infiltration;Peinture;urgent
+bonjour, estimation pour la plomberie d'une extension;Plomberie;normal
+entretien de la résidence secondaire cet été, merci d'avance;Jardinage;normal
+changer les douilles du lustre;Electricité;normal
+la vigne a arraché la gouttière qui pend;Jardinage;urgent
+tailler la vigne en hiver;Jardinage;normal
+refaire les massifs de fleurs;Jardinage;normal
+le gaz reste allumé sans flamme au chauffe-eau;Chauffage;urgent
+bonsoir, enduire et lisser les murs avant peinture;Peinture;normal
+svp la porte du garage en bois est tombée;Menuiserie;urgent
+bonsoir, refaire le seuil de la porte;Maçonnerie;normal
+bonjour, la peinture s'écaille et tombe dans la cuisine du restaurant avant un contrôle;Peinture;urgent
+construire un mur de séparation;Maçonnerie;normal
+le tout-a-l egout refoule dans la cour;Plomberie;urgent
+salut, des fils dénudés à portée de mon enfant;Electricité;urgent
+remplacer une porte de garage en bois au printemps;Menuiserie;normal
+ajouter un circuit pour le lave-vaisselle;Electricité;normal
+ajouter un radiateur dans la véranda merci;Chauffage;normal
+devis pour chauffer les combles aménagés;Chauffage;normal
+bonjour, l'eau monte dans l'évier et ne redescend pas;Plomberie;urgent
+installer un visiophone;Electricité;normal
+une nappe d'eau s'étend sous le frigo à cause de l'arrivée d'eau, c'est possible ?;Plomberie;urgent
+restaurer un meuble ancien, vous pouvez venir ?;Menuiserie;normal
+scarifier la pelouse au printemps, vous pouvez venir ?;Jardinage;normal
+le plafond en plâtre et ciment se bombe;Maçonnerie;urgent
+tailler le figuier merci;Jardinage;normal
+bonsoir, changer la couleur de la façade;Peinture;normal
+créer une évacuation pour le sèche-linge;Plomberie;normal
+le robinet extérieur a éclaté avec le gel, je cherche un artisan;Plomberie;urgent
+bonjour, la prise est noircie et chaude;Electricité;urgent
+câbler une nouvelle pièce;Electricité;normal
+les toilettes refoulent quand je lance la machine;Plomberie;urgent
+les carreaux se soulèvent et le sol craque fortement, vous pouvez venir ?;Maçonnerie;urgent
+svp installer un chauffe-eau solaire;Chauffage;normal
+la porte du local commercial ne se verrouille plus, qui peut s'en occuper ?;Menuiserie;urgent
+fabriquer un banc avec coffre, c'est possible ?;Menuiserie;normal
+svp refaire les joints en pierre;Maçonnerie;normal
+svp je reçois des châtaignes en touchant le lave-linge;Electricité;urgent
+tailler les rosiers;Jardinage;normal
+les lumières clignotent dans toute la maison;Electricité;urgent
+scarifier la pelouse au printemps;Jardinage;normal
+exposition ce week-end et les cloisons ne sont pas peintes;Peinture;urgent
+la façade se fissure rapidement depuis ce matin;Maçonnerie;urgent
+prévoir l'électricité de la nouvelle cuisine;Electricité;normal
+le peuplier menace les lignes telephoniques;Jardinage;urgent
+peindre les radiateurs;Peinture;normal
+bonsoir, ramonage du conduit de la chaudière;Chauffage;normal
+peindre la buanderie;Peinture;normal
+bonjour monsieur, des termites ont fragilisé une poutre qui s'affaisse;Menuiserie;urgent
+traces de fumée partout après un début d'incendie;Peinture;urgent
+bonjour, faire une allée en pavés;Maçonnerie;normal
+le robinet d'arrêt fuit fortement;Plomberie;urgent
+ressemer les zones dégarnies;Jardinage;normal
+poser une prise extérieure étanche;Electricité;normal
+changer le flotteur des toilettes svp;Plomberie;normal
+poser du gazon en rouleau;Jardinage;normal
+changer le ballon d'eau chaude avant l'été;Chauffage;normal
+le fer du béton est à nu et des morceaux tombent;Maçonnerie;urgent
+plus de courant et une personne sous assistance respiratoire ici;Electricité;urgent
+salut, le fer du béton est à nu et des morceaux tombent;Maçonnerie;urgent
+maux de tête quand la chaudière tourne, merci d'avance;Chauffage;urgent
+la tempête a couché un arbre devant ma porte, c'est possible ?;Jardinage;urgent
+svp le grand chêne a une fissure au tronc et il y a du vent ce soir;Jardinage;urgent
+peindre le garage;Peinture;normal
+bonjour, le volet bloque la seule fenêtre de la chambre;Menuiserie;urgent
+installer une pergola en bois;Menuiserie;normal
+changer le mécanisme de la chasse d'eau;Plomberie;normal
+ramonage du conduit de la chaudière;Chauffage;normal
+installer un chauffe-eau solaire;Chauffage;normal
+l'enduit et la peinture tombent dans l'escalier commun;Peinture;urgent
+poser une chaudière à condensation;Chauffage;normal
+installer un adoucisseur sur le circuit de la chaudière;Chauffage;normal
+bonjour, remplacer le brûleur à titre préventif;Chauffage;normal
+un tronc fendu menace la véranda;Jardinage;urgent
+ouvrir une fenêtre dans un mur, vous pouvez venir ?;Maçonnerie;normal
+bonjour, installer des toilettes au sous-sol;Plomberie;normal
+la moitié de l'appartement est dans le noir;Electricité;urgent
+bonjour monsieur, installer un sèche-serviettes électrique;Chauffage;normal
+bonsoir, installer un variateur de lumière;Electricité;normal
+une canalisation a gelé puis éclaté;Plomberie;urgent
+des branches sont tombées sur la voiture;Jardinage;urgent
+un raccord a cassé sous la baignoire merci;Plomberie;urgent
+bonsoir, le mitigeur reste ouvert et je ne peux plus l'arrêter;Plomberie;urgent
+faire un mur d'accent en vert;Peinture;normal
+fuite au plafond venant de la salle de bain du dessus, je cherche un artisan;Plomberie;urgent
+habiller les murs de lambris;Menuiserie;normal
+la chaudière fuit et l'eau coule par terre merci;Chauffage;urgent
+bonjour, changer les purgeurs des radiateurs;Chauffage;normal
+ma facture explose et j'entends l'eau couler dans le mur, qui peut s'en occuper ?;Plomberie;urgent
+raccorder un frigo américain;Plomberie;normal
+peindre les radiateurs, merci d'avance;Peinture;normal
+refaire les joints en pierre;Maçonnerie;normal
+le bac de douche est fissuré et ça inonde en dessous;Plomberie;urgent
+poser des panneaux solaires et les raccorder;Electricité;normal
+devis pour une pompe à chaleur;Chauffage;normal
+la canalisation principale est bouchée et tout remonte;Plomberie;urgent
+fissure en escalier qui s'ouvre après un séisme merci;Maçonnerie;urgent
+givre à l'intérieur car la chaudière est arrêtée;Chauffage;urgent
+salut, évacuer les déchets verts;Jardinage;normal
+repeindre le commerce avant l'ouverture demain;Peinture;urgent
+peindre le muret du jardin;Peinture;normal
+bonjour, impossible de fermer l'arrivée d'eau;Plomberie;urgent
+la poutre en béton est fendue;Maçonnerie;urgent
+des cloques pleines d'eau sous la peinture du salon;Peinture;urgent
+salut, un pilier en béton est éclaté;Maçonnerie;urgent
+bonjour monsieur, salpêtre qui ronge le mur de la chambre;Peinture;urgent
+svp installer une douche à l'étage;Plomberie;normal
+odeur de moisi et peinture noire derrière le lit;Peinture;urgent
+bonsoir, l'eau ne s'arrête plus de couler dans les toilettes;Plomberie;urgent
+la peinture au plomb s'effrite dans la chambre de mon fils;Peinture;urgent
+la moisissure revient et gagne la chambre du nourrisson, vous pouvez venir ?;Peinture;urgent
+poser un wc suspendu;Plomberie;normal
+l enduit et la peinture tombent dans l escalier commun;Peinture;urgent
+salut, vernir l'escalier en bois;Peinture;normal
+le saule s'est fendu en deux cette nuit;Jardinage;urgent
+j'entends des crépitements dans le mur svp;Electricité;urgent
+construire un mur de séparation, qui peut s'en occuper ?;Maçonnerie;normal
+salut, installer un double vasque;Plomberie;normal
+svp un arbre est tombé sur la toiture de l'abri;Jardinage;urgent
+bonjour, il faut repeindre la porte vandalisée avant ce soir;Peinture;urgent
+monter un conduit maçonné, vous pouvez venir ?;Maçonnerie;normal
+les fusibles fondent à chaque fois;Electricité;urgent
+la prise de la plaque de cuisson a chauffé et noirci;Electricité;urgent
+peindre les poutres du plafond;Peinture;normal
+un camion a percuté le mur de la maison svp;Maçonnerie;urgent
+salut, odeur de brûlé venant du tableau;Electricité;urgent
+la peinture du plafond tombe par plaques sur le lit, je cherche un artisan;Peinture;urgent
+installer une clôture végétale;Jardinage;normal
+le plancher de l'étage menace de céder, je cherche un artisan;Maçonnerie;urgent
+installer un robinet extérieur pour le jardin svp;Plomberie;normal
+lasurer la terrasse en bois;Peinture;normal
+faire contrôler la pression de l'eau;Plomberie;normal
+détonation au démarrage de la chaudière, vous pouvez venir ?;Chauffage;urgent
+la poutre en beton est fendue;Maçonnerie;urgent
+poser une toile de verre et la peindre;Peinture;normal
+l'olivier est tombé sur le mur du voisin;Jardinage;urgent
+chantier a terminer avant lundi matin sinon penalites;Peinture;urgent
+installer un lave-mains dans les toilettes;Plomberie;normal
+peindre les poutres du plafond, qui peut s'en occuper ?;Peinture;normal
+glissement de terrain contre le mur de la maison;Maçonnerie;urgent
+bonjour, le velux ne ferme plus et il pleut dedans;Menuiserie;urgent
+installer un interphone;Electricité;normal
+l'auvent en béton se décroche;Maçonnerie;urgent
+salut, l'interrupteur donne des décharges;Electricité;urgent
+impossible d'ouvrir la porte d'entrée pour sortir, je cherche un artisan;Menuiserie;urgent
+peindre le portail en fer;Peinture;normal
+poser de la faïence dans la salle de bain;Maçonnerie;normal
+rendre l'appartement vendredi avec les murs encore abîmés;Peinture;urgent
+repeindre les bureaux pendant les vacances;Peinture;normal
+fabriquer une table à manger;Menuiserie;normal
+raccorder le chauffage à l'extension, merci d'avance;Chauffage;normal
+remplacer la télécommande du thermostat;Chauffage;normal
+le lit mezzanine craque et une latte porteuse a rompu;Menuiserie;urgent
+la vigne a arraché la gouttière qui pend svp;Jardinage;urgent
+svp enduire la façade à la chaux;Maçonnerie;normal
+une gaine est percée après un coup de perceuse;Electricité;urgent
+il faut repeindre la porte vandalisée avant ce soir;Peinture;urgent
+changer le joint d'un robinet qui goutte à peine, qui peut s'en occuper ?;Plomberie;normal
+aménager une rocaille merci;Jardinage;normal
+installer une caméra de surveillance;Electricité;normal
+la trappe du grenier pend et menace de tomber;Menuiserie;urgent
+nettoyer le poêle à granulés;Chauffage;normal
+installer des bordures en béton;Maçonnerie;normal
+monter une cloison en parpaings;Maçonnerie;normal
+installer un lave-mains dans les toilettes merci;Plomberie;normal
+réaliser un coffrage pour cacher des tuyaux;Menuiserie;normal
+la pression de la chaudière monte dans le rouge;Chauffage;urgent
+un trou s'est ouvert dans le sol de la cuisine;Maçonnerie;urgent
+installer une porte coulissante à galandage;Menuiserie;normal
+svp les murs sont couverts de champignons après une inondation;Peinture;urgent
+devis pour des fenêtres sur mesure;Menuiserie;normal
+ouvrir une fenêtre dans un mur;Maçonnerie;normal
+le boîtier de dérivation fume;Electricité;urgent
+de la fumée sort de la chaudière;Chauffage;urgent
+le peintre a abandonné le chantier et les locataires arrivent demain;Peinture;urgent
+bonsoir, prévoir la plomberie d'une nouvelle cuisine;Plomberie;normal
+une étagère lourde se décroche du mur au-dessus du lit, qui peut s'en occuper ?;Menuiserie;urgent
+plus une goutte d'eau dans la maison, qui peut s'en occuper ?;Plomberie;urgent
+construire des marches dans le jardin;Maçonnerie;normal
+remplacer une fenêtre simple vitrage pendant les vacances;Menuiserie;normal
+douche glacée depuis ce matin, rien ne chauffe, c'est possible ?;Chauffage;urgent
+le volet roulant en bois est tombé et la fenêtre cassée reste à découvert, qui peut s'en occuper ?;Menuiserie;urgent
+faire une rampe d'accès pour fauteuil roulant;Maçonnerie;normal
+fuite au plafond venant de la salle de bain du dessus;Plomberie;urgent
+ravalement de facade au printemps;Peinture;normal
+le mimosa est couché sur le portail et on ne peut plus sortir;Jardinage;urgent
+mettre une couche de finition sur les portes, c'est possible ?;Peinture;normal
+la pompe à chaleur est arrêtée en plein gel;Chauffage;urgent
+plus de chauffage avec un nouveau-né à la maison;Chauffage;urgent
+raccorder la motorisation du portail svp;Electricité;normal
+créer un jardin japonais merci;Jardinage;normal
+finir les murs avant l'arrivée des déménageurs ce soir;Peinture;urgent
+poser des goulottes pour cacher les fils;Electricité;normal
+installer un sèche-serviettes électrique;Chauffage;normal
+remplacer les neons du garage par des led;Electricité;normal
+plus une goutte d'eau dans la maison;Plomberie;urgent
+brancher un sèche-linge;Electricité;normal
+le cumulus fuit par le bas et ne chauffe plus;Chauffage;urgent
+broussailles en feu éteintes, il faut dégager tout de suite;Jardinage;urgent
+poser un récupérateur d'eau avec raccordement merci;Plomberie;normal
+la prise est noircie et chaude;Electricité;urgent
+rendez-vous pour moderniser les sanitaires;Plomberie;normal
+des branches frappent les fenêtres et risquent de les casser svp;Jardinage;urgent
+installer une chaudière à granulés;Chauffage;normal
+changer la bonde de la baignoire;Plomberie;normal
+douche glacée depuis ce matin, rien ne chauffe;Chauffage;urgent
+bonjour monsieur, le plafond jaunit et dégouline après une fuite;Peinture;urgent
+vidanger le circuit de chauffage au printemps, qui peut s'en occuper ?;Chauffage;normal
+la cheminee en briques menace de tomber;Maçonnerie;urgent
+déplacer un radiateur dans la chambre;Chauffage;normal
+bonsoir, la vitre de la porte est brisée et la maison est ouverte;Menuiserie;urgent
+aménager le sous-sol avec une dalle;Maçonnerie;normal
+la porte coupe-feu en bois ne ferme plus dans la crèche;Menuiserie;urgent
+le bassin déborde et inonde la maison;Jardinage;urgent
+nid de frelons dans la haie près des enfants;Jardinage;urgent
+une partie du toit en béton s'est écroulée;Maçonnerie;urgent
+je suis enferme dans la salle de bain, la porte est bloquee;Menuiserie;urgent
+bonjour, couler les fondations d'un abri;Maçonnerie;normal
+installer un programmateur d'arrosage, vous pouvez venir ?;Jardinage;normal
+le plancher de l'étage menace de céder;Maçonnerie;urgent
+salut, de la fumée sort de la chaudière;Chauffage;urgent
+dessiner un plan d'aménagement paysager, vous pouvez venir ?;Jardinage;normal
+la machine à laver inonde la cuisine à cause du raccord;Plomberie;urgent
+construire une piscine maçonnée svp;Maçonnerie;normal
+concevoir une bibliothèque autour de la cheminée;Menuiserie;normal
+poser des prises usb dans la cuisine;Electricité;normal
+la baie vitrée coulissante est sortie de son rail et reste ouverte merci;Menuiserie;urgent
+la rouille attaque le garde-corps et la commission passe demain;Peinture;urgent
+bonsoir, changer les tiroirs de la commode;Menuiserie;normal
+arc électrique dans le tableau;Electricité;urgent
+la mairie exige le débroussaillage avant demain;Jardinage;urgent
+bonjour monsieur, changer la bonde de la baignoire;Plomberie;normal
+bonjour, la tête de cheminée est descellée après la tempête;Maçonnerie;urgent
+la moitié de l'appartement est dans le noir, merci d'avance;Electricité;urgent
+ajouter un circuit pour le lave-vaisselle, merci d'avance;Electricité;normal
+la peinture fraîche s'est renversée partout dans l'entrée;Peinture;urgent
+salut, graffiti sur la vitrine du magasin à effacer vite;Peinture;urgent
+enduire la façade à la chaux;Maçonnerie;normal
+salut, raccorder un frigo américain;Plomberie;normal
+salut, la façade taguée doit être propre avant l'inauguration de demain;Peinture;urgent
+bonsoir, local à repeindre d'ici demain pour l'inspection;Peinture;urgent
+branche suspendue au-dessus de l'entrée, vous pouvez venir ?;Jardinage;urgent
+bonsoir, le plancher du palier s'enfonce;Menuiserie;urgent
+local à repeindre d'ici demain pour l'inspection;Peinture;urgent
+salut, installer une alarme;Electricité;normal
+bonsoir, le vase d'expansion a lâché et ça inonde;Chauffage;urgent
+remplacer la baignoire par une douche;Plomberie;normal
+le plancher du palier s'enfonce;Menuiserie;urgent
+bonjour monsieur, appliquer une peinture magnétique dans le bureau;Peinture;normal
+la chaudière s'éteint toutes les dix minutes;Chauffage;urgent
+de l'eau sort de la plinthe de la cuisine;Plomberie;urgent
+chute de grosses branches sur le chemin des enfants;Jardinage;urgent
+faire une allée en pavés;Maçonnerie;normal
+poser des panneaux solaires et les raccorder, qui peut s'en occuper ?;Electricité;normal
+remplacer quelques carreaux fêlés;Maçonnerie;normal
+poser un parquet flottant dans le salon, c'est possible ?;Menuiserie;normal
+les fusibles fondent a chaque fois;Electricité;urgent
+la peinture fraiche s est renversee partout dans l entree;Peinture;urgent
+le seuil du balcon s'effondre;Maçonnerie;urgent
+étude pour un chauffage au bois;Chauffage;normal
+bonsoir, un pilier en béton est éclaté;Maçonnerie;urgent
+le tuyau d'évacuation s'est déboîté et tout coule par terre;Plomberie;urgent
+un câble arraché pend dans le couloir;Electricité;urgent
+rempoter les grandes plantes, je cherche un artisan;Jardinage;normal
+monter des bacs surélevés;Jardinage;normal
+svp conseil pour réduire ma facture de chauffage;Chauffage;normal
+l'eau a coulé sur le tableau électrique;Electricité;urgent
+abattre un petit arbre sec au fond du jardin un de ces jours;Jardinage;normal
+estimation pour rénover une vieille grange;Maçonnerie;normal
+devis pour des fenêtres sur mesure, qui peut s'en occuper ?;Menuiserie;normal
+remplacer les portes de placard, c'est possible ?;Menuiserie;normal
+peindre une fresque dans la chambre d'enfant;Peinture;normal
+installer une alarme;Electricité;normal
+créer une allée en gravier;Jardinage;normal
+bonjour monsieur, la poutre en bois craque et se fend;Menuiserie;urgent
+installer une douche à l'étage;Plomberie;normal
+les carreaux se soulèvent et le sol craque fortement;Maçonnerie;urgent
+poser de la faïence dans la salle de bain, merci d'avance;Maçonnerie;normal
+mes toilettes debordent;Plomberie;urgent
+salut, la serrure tourne dans le vide et je suis dehors;Menuiserie;urgent
+bonsoir, poser des spots dans la salle de bain;Electricité;normal
+le vase d'expansion a lâché et ça inonde;Chauffage;urgent
+la mairie exige le débroussaillage avant demain merci;Jardinage;urgent
+le parapet de la terrasse s'est descellé;Maçonnerie;urgent
+la douche donne des picotements electriques;Electricité;urgent
+la porte vitrée est sortie de ses charnières, c'est possible ?;Menuiserie;urgent
+repeindre aujourd'hui avant la visite des acheteurs;Peinture;urgent
+les murs sont couverts de champignons après une inondation;Peinture;urgent
+poser un appui de fenêtre merci;Maçonnerie;normal
+isoler et doubler un mur intérieur en briques merci;Maçonnerie;normal
+une marche de l'escalier en bois a cédé, je cherche un artisan;Menuiserie;urgent
+equilibrer le reseau de radiateurs;Chauffage;normal
+le courant saute toutes les cinq minutes depuis ce soir;Electricité;urgent
+un arbre est tombé sur la toiture de l'abri;Jardinage;urgent
+peindre le sol du sous-sol;Peinture;normal
+le joint a sauté et la salle de bain est trempée;Plomberie;urgent
+l'arbre du jardin écrase la clôture de l'école merci;Jardinage;urgent
+la fosse sous la terrasse s'est affaissée;Maçonnerie;urgent
+bonjour, la trappe du grenier pend et menace de tomber;Menuiserie;urgent
+un arbre penche vers la maison après le vent;Jardinage;urgent
+la peinture du sol du garage professionnel n'est pas prise et on livre demain;Peinture;urgent
+poser des volets intérieurs;Menuiserie;normal
+le circulateur est bloqué et plus rien ne chauffe;Chauffage;urgent
+bonjour monsieur, devis pour chauffer les combles aménagés;Chauffage;normal
+ajouter un point d'eau dans le garage;Plomberie;normal
+svp la chasse d'eau coule en continu à gros débit;Plomberie;urgent
+ajouter un éclairage dans le jardin;Electricité;normal
+svp le garde-corps en bois du balcon bouge dangereusement;Menuiserie;urgent
+installer un minuteur dans l'escalier;Electricité;normal
+créer un potager, qui peut s'en occuper ?;Jardinage;normal
+bonsoir, poser du carrelage dans le garage;Maçonnerie;normal
+bonjour, la rampe d'escalier s'est arrachée;Menuiserie;urgent
+bonjour monsieur, le groupe de sécurité du cumulus coule à flots;Plomberie;urgent
+motoriser les volets roulants;Electricité;normal
+poser une applique dans l'entrée;Electricité;normal
+estimation pour peindre une maison neuve, vous pouvez venir ?;Peinture;normal
+bonjour, fabriquer des rangements pour la chambre d'enfant;Menuiserie;normal
+salut, poser du gazon en rouleau;Jardinage;normal
+installer un double vasque;Plomberie;normal
+salut, changer le robinet de la baignoire la semaine prochaine;Plomberie;normal
+installer une caméra de surveillance, je cherche un artisan;Electricité;normal
+installer un claustra;Menuiserie;normal
+poser un papier peint panoramique;Peinture;normal
+branche suspendue au-dessus de l'entrée;Jardinage;urgent
+électrifier l'abri de jardin, merci d'avance;Electricité;normal
+traiter et peindre les avant-toits;Peinture;normal
+une partie du toit en béton s'est écroulée, je cherche un artisan;Maçonnerie;urgent
+le boîtier de dérivation fume, qui peut s'en occuper ?;Electricité;urgent
+svp plus de courant et une personne sous assistance respiratoire ici;Electricité;urgent
+salpêtre qui ronge le mur de la chambre;Peinture;urgent
+svp fabriquer un bureau intégré;Menuiserie;normal
+poser un ventilateur de plafond;Electricité;normal
+salut, ressemer les zones dégarnies;Jardinage;normal
+moisissures qui envahissent les murs et ma fille est asthmatique;Peinture;urgent
+le peuplier menace les lignes téléphoniques;Jardinage;urgent
+évacuer les déchets verts;Jardinage;normal
+remplacer les anciennes canalisations en plomb;Plomberie;normal
+créer une mezzanine;Menuiserie;normal
+salut, le peuplier menace les lignes téléphoniques;Jardinage;urgent
+arroser les plantes pendant mes vacances;Jardinage;normal
+salut, la baignoire ne se vide plus du tout;Plomberie;urgent
+bonjour monsieur, prévoir l'électricité de la nouvelle cuisine;Electricité;normal
+svp changer un vieux robinet qui est entartré;Plomberie;normal
+svp une fissure s'élargit de jour en jour au plafond;Maçonnerie;urgent
+des pierres tombent du mur sur la rue;Maçonnerie;urgent
+la haie est tombee sur le trottoir et bloque le passage;Jardinage;urgent
+givre à l'intérieur car la chaudière est arrêtée, merci d'avance;Chauffage;urgent
+le mur porteur s effrite depuis les travaux du voisin;Maçonnerie;urgent
+remplacer les vieux radiateurs en fonte;Chauffage;normal
+rogner une souche, je cherche un artisan;Jardinage;normal
+devis pour construire un garage svp;Maçonnerie;normal
+installer un thermostat programmable;Chauffage;normal
+appliquer une peinture magnétique dans le bureau;Peinture;normal
+le garde-corps en bois du balcon bouge dangereusement, qui peut s'en occuper ?;Menuiserie;urgent
+bonsoir, peindre le garage;Peinture;normal
+installer un wc japonais, merci d'avance;Plomberie;normal
+passer à un compteur triphasé merci;Electricité;normal
+appliquer un enduit décoratif dans le salon;Peinture;normal
+poser un plan de travail en chêne;Menuiserie;normal
+bonsoir, un pin mort lâche des branches sur le passage;Jardinage;urgent
+la porte du garage en bois est tombée;Menuiserie;urgent
+bonjour monsieur, des branches sont tombées sur la voiture;Jardinage;urgent
+planter des bulbes pour le printemps;Jardinage;normal
+peindre une fresque dans la chambre d'enfant, merci d'avance;Peinture;normal
+faire un mur d accent en vert;Peinture;normal
+le plafond est taché et cloqué après un dégât des eaux;Peinture;urgent
+devis pour repeindre tout l'appartement, vous pouvez venir ?;Peinture;normal
+refaire la peinture du couloir;Peinture;normal
+exposition ce week-end et les cloisons ne sont pas peintes, c'est possible ?;Peinture;urgent
+ajouter un radiateur dans la véranda;Chauffage;normal
+le mimosa est couche sur le portail et on ne peut plus sortir;Jardinage;urgent
+ravalement de façade au printemps;Peinture;normal
+installer un garde-corps intérieur;Menuiserie;normal
+fabriquer un bureau intégré;Menuiserie;normal
+le sapin est sur le point de tomber sur la route;Jardinage;urgent
+il fait 10 degrés dans la maison, qui peut s'en occuper ?;Chauffage;urgent
+installer un composteur;Jardinage;normal
+salut, installer une pergola en bois;Menuiserie;normal
+branche suspendue au-dessus de l'entrée svp;Jardinage;urgent
+bonjour monsieur, le portillon en bois de la piscine ne ferme plus;Menuiserie;urgent
+poser une chaudière à condensation, merci d'avance;Chauffage;normal
+devis pour une borne de recharge de voiture, je cherche un artisan;Electricité;normal
+faire controler la pression de l eau;Plomberie;normal
+un pin mort lâche des branches sur le passage;Jardinage;urgent
+planter des arbres fruitiers;Jardinage;normal
+bonsoir, le mur de soutènement est en train de céder;Maçonnerie;urgent
+démonter un radiateur pour les travaux le mois prochain, merci d'avance;Chauffage;normal
+salut, trou béant dans le mur après un accident;Maçonnerie;urgent
+la chaudière fuit et l'eau coule par terre;Chauffage;urgent
+bonjour monsieur, une partie du pignon s'est effondrée dans la nuit;Maçonnerie;urgent
+impossible d'ouvrir la porte d'entrée pour sortir;Menuiserie;urgent
+bonsoir, réaliser un ragréage avant le parquet;Maçonnerie;normal
+le ballon d'eau fuit et inonde le garage;Plomberie;urgent
+installer un plancher chauffant;Chauffage;normal
+installer des détecteurs de mouvement;Electricité;normal
+bonjour monsieur, odeur d'égout très forte et évacuation bouchée;Plomberie;urgent
+finir la peinture avant le retour de la maternité après-demain svp;Peinture;urgent
+la climatisation réversible ne chauffe plus et nous avons un malade;Chauffage;urgent
+un pilier en béton est éclaté;Maçonnerie;urgent
+la chaudière affiche un code erreur et s'est arrêtée, vous pouvez venir ?;Chauffage;urgent
+un arbre penche vers la maison apres le vent;Jardinage;urgent
+poser un réducteur de pression;Plomberie;normal
+graffiti sur la vitrine du magasin à effacer vite;Peinture;urgent
+enduire et lisser les murs avant peinture;Peinture;normal
+des branches frappent les fenêtres et risquent de les casser, je cherche un artisan;Jardinage;urgent
+le robinet d'arrêt fuit fortement, c'est possible ?;Plomberie;urgent
+la rampe d'escalier s'est arrachée;Menuiserie;urgent
+l'escalier en béton extérieur s'est effondré, qui peut s'en occuper ?;Maçonnerie;urgent
+installer un variateur de lumière;Electricité;normal
+bonsoir, le plancher est troué dans la chambre;Menuiserie;urgent
+svp poser des plinthes;Menuiserie;normal
+les eaux usées remontent dans la douche;Plomberie;urgent
+salut, une grosse branche bloque l'accès au garage;Jardinage;urgent
+le vent a arraché la porte-fenêtre;Menuiserie;urgent
+les plantes toxiques sont à retirer vite car mon bébé en a mangé, je cherche un artisan;Jardinage;urgent
+entretien de la résidence secondaire cet été;Jardinage;normal
+devis pour l'entretien mensuel du jardin;Jardinage;normal
+la clé s'est cassée dans la serrure et la porte reste ouverte, merci d'avance;Menuiserie;urgent
+bonjour monsieur, peindre la véranda;Peinture;normal
+trou béant dans le mur après un accident;Maçonnerie;urgent
+la chaudière à fioul ne démarre plus et il gèle;Chauffage;urgent
+la porte d'entrée a été forcée et ne tient plus;Menuiserie;urgent
+svp les gonds de la porte d'entrée ont cassé;Menuiserie;urgent
+salut, mettre la terre dans la maison;Electricité;normal
+aménager une rocaille;Jardinage;normal
