@@ -180,3 +180,40 @@ Vérifier la migration actuelle :
 ```powershell
 python -m alembic -c alembic.ini current
 ```
+
+
+## 11. Résultats et conclusions : Évaluation du modèle ML
+
+### Résultats obtenus
+
+Le modèle a été évalué sur un dataset de 1 400 descriptions, avec une validation croisée en 5 groupes (StratifiedGroupKFold).
+
+Indicateur	Classification métier	Classification urgence
+Accuracy	94 %	97 %
+Precision (macro)	94 %	97 %
+Recall (macro)	93 %	97 %
+F1-score (macro)	94 %	97 %
+
+F1-score par métier :
+
+Métier	F1-score
+Chauffage	96 %
+Électricité	93 %
+Jardinage	92 %
+Maçonnerie	90 %
+Menuiserie	94 %
+Peinture	94 %
+Plomberie	96 %
+
+Classification de l'urgence :
+
+Niveau	F1-score
+Normal	97 %
+Urgent	97 %
+
+### Conclusions
+Le modèle identifie correctement les métiers avec une précision globale de 94 %.
+La détection du niveau d'urgence atteint une accuracy de 97 %.
+Les meilleures performances métier sont obtenues pour le chauffage et la plomberie (96 % de F1-score).
+La maçonnerie présente les performances les plus faibles (90 % de F1-score), laissant une marge d'amélioration.
+La validation croisée par groupes permet de limiter les fuites de données entre les variantes d'une même description.

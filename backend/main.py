@@ -18,6 +18,7 @@ import config
 import db
 import services
 import courriel
+from ml import diagnostiquer
 from metiers import METIERS as LISTE_METIERS
 
 ORIGINES = ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -207,8 +208,7 @@ async def ws_app(ws: WebSocket, token: str = ""):
     try:
         while True:
             texte = str((await ws.receive_json()).get("texte", ""))[:1000]
-            pass  # diagnostic ajouté avec le module ML
-
+            await ws.send_json({"type": "diagnostic", **diagnostiquer(texte)})
     except WebSocketDisconnect:
         pass
 
