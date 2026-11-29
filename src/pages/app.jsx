@@ -9,6 +9,8 @@ import { Compte, Messages, Validation } from "../components/espace";
 import Calendrier from "../components/calendrier";
 import { Avatar, Realisations, Statistiques } from "../components/galerie";
 import Tableau from "../components/tableau";
+import { Guide, Reservation } from "../components/extras";
+import Assistant from "../components/chat/Assistant";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const champ = "champ";
@@ -174,8 +176,9 @@ export default function Application() {
             <main className="app-main min-w-0 space-y-6 p-4 md:p-8">
                 {erreur && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-700">{erreur}</p>}
                 {succes && <p role="status" className="rounded-xl bg-green-50 p-3 text-green-800">{succes}</p>}
-                {session && <EspaceDemandes cache={vue !== "demandes"} suivi={suivi} guide={null} outils={role === "client" ? <div className="space-y-6">
-                    <Nouvelle diag={diag}
+                {session && <EspaceDemandes cache={vue !== "demandes"} suivi={suivi} guide={role === "client" ? <Guide /> : null} outils={role === "client" ? <div className="space-y-6">
+                    <div id="assistant"><Assistant key={token} token={token} urlApi={API} api={api} /></div>
+                    <Reservation api={api} token={token} ville={session.user.ville} onCree={() => faire(Promise.resolve())} />                    <Nouvelle diag={diag}
                         analyser={(texte) => ws.current?.readyState === 1 && ws.current.send(JSON.stringify({ texte }))}
                         creer={(d, f) => faire(api("/demandes", token, d).then(() => { f.reset(); setDiag(null); }))} />
                 </div> : null} />}
