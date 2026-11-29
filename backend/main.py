@@ -11,8 +11,10 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 
 import auth
+import chat
 import comptes
 import galerie
+import regles
 import time
 import config
 import db
@@ -40,6 +42,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(chat.routeur(ORIGINES))
 async def notifier(ids, genre="message"):
     for ws, qui in list(sockets.items()):
         if qui in ids:
@@ -123,8 +126,7 @@ def lister(u=Depends(auth.courant)):
 async def creer(d: Demande, u=Depends(auth.courant)):
     if u.role != "client":
         raise HTTPException(403, "Réservé aux clients")
-
-    urgence = "normal"
+    urgence = diagnostiquer(d.texte)["urgence"] or "normal"  # ml.py renvoie None sous 8 caractères utiles
 
     num = await run_in_threadpool(
         services.creer_demande,
@@ -184,6 +186,11 @@ async def supprimer(num: int, u=Depends(auth.courant)):
 @app.get("/artisans")
 def artisans(metier: str = "", ville: str = ""):
     return services.lister_artisans(metier, ville)
+
+@app.get("/assistant/prompts")
+def prompts():
+    return [{"nom": n, "titre": t, "texte": x} for n, (t, x) in regles.PROMPTS.items()]
+
 
 @app.get("/avis")
 def avis():
