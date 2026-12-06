@@ -22,3 +22,11 @@ ARTISPRO_API = os.getenv("ARTISPRO_API", "http://127.0.0.1:8000")
 FUSEAU = ZoneInfo(os.getenv("ARTISPRO_TZ", "Africa/Algiers"))
 
 APP_URL = os.getenv("APP_URL", "http://localhost:5173").rstrip("/")
+
+
+# Configuration SMTP
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_FROM = os.getenv("SMTP_FROM", "")
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
