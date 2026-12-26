@@ -2,12 +2,12 @@ import { useMetiers } from "../components/metiers";
 import { locale } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AuthModal from "../components/AuthModal";
-import Logo from "../components/logo";
-import { Link, useNavigate } from "react-router-dom";
+import MenuLateral from "../components/menuLateral";
+import { useNavigate } from "react-router-dom";
 import EspaceDemandes from "../components/demandes";
 import { Compte, Messages, Validation } from "../components/espace";
 import Calendrier from "../components/calendrier";
-import { Avatar, Realisations, Statistiques } from "../components/galerie";
+import { Realisations, Statistiques } from "../components/galerie";
 import Tableau from "../components/tableau";
 import { Guide, Reservation } from "../components/extras";
 import Assistant from "../components/chat/Assistant";
@@ -18,6 +18,7 @@ const champ = "champ";
 const bouton = "btn";
 const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée" };
 const lire = (f) => Object.fromEntries(new FormData(f));
+const grandEcran = () => window.matchMedia("(min-width: 1024px)").matches;
 
 async function api(chemin, token, corps, method = corps ? "POST" : "GET") {
     const r = await fetch(API + chemin, {
@@ -114,6 +115,13 @@ export default function Application() {
     const [contact] = useState(() => Number(new URLSearchParams(window.location.search).get("contact")) || null);
     const [vue, setVue] = useState(contact ? "messages" : "tableau");
     const [version, setVersion] = useState(0);
+    // Ouvert par défaut sur ordinateur (choix mémorisé), fermé sur mobile
+    const [menuOuvert, setMenuOuvert] = useState(() => grandEcran() && localStorage.getItem("menu") !== "ferme");
+    const basculerMenu = () => {
+        if (grandEcran()) localStorage.setItem("menu", menuOuvert ? "ferme" : "ouvert");
+        setMenuOuvert(!menuOuvert);
+    };
+    const choisirVue = (cle) => { setVue(cle); if (!grandEcran()) setMenuOuvert(false); };
     const [page, setPage] = useState(0);
     useEffect(() => { setPage(0); }, [filtre, recherche]);
     const [avatar, setAvatar] = useState(null);
@@ -157,32 +165,18 @@ export default function Application() {
             </nav>}
         </section>
     );
-    const lien = "rounded-xl px-3 py-2 font-semibold hover:bg-white/10";
 
     return (
-        <div className="min-h-screen bg-[#fafafa] text-[#0f2340] lg:grid lg:grid-cols-[15rem_1fr]">
-            <aside className="app-nav flex flex-wrap items-center gap-2 bg-[#0f2340] p-4 text-white lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-stretch">
-                <Link to="/" className="me-auto lg:me-0 lg:mb-6"><Logo fonceToujours className="h-12" /></Link>
-                {session && <>
-                    <div className="app-liens">
-                        {[["tableau", "Tableau de bord"], ["demandes", "Demandes"], ["calendrier", "Calendrier"], ["messages", "Messages"], ...(role === "admin" ? [["artisans", "Comptes"], ["stats", "Statistiques"]] : [])].map(([cle, nom]) =>
-                            <button key={cle} aria-current={vue === cle ? "page" : undefined} className={`${lien} text-start ${vue === cle ? "bg-white/15 text-[#ffa800]" : ""}`} onClick={() => setVue(cle)}>{nom}</button>)}
-                    </div>
-                    <div className="bloc-compte">
-                        <button className={`flex items-center gap-3 rounded-xl p-2 text-start hover:bg-white/10 ${vue === "compte" ? "bg-white/15" : ""}`} onClick={() => setVue("compte")}>
-                            <Avatar nom={session.user.nom} id={avatar} className="size-11" />
-                            <span className="min-w-0"><b className="block text-[#ffa800]">Mon compte</b><span data-brut className="block truncate text-sm">{session.user.nom}</span></span>
-                        </button>
-                        <button className={`${lien} w-full border border-white/30 text-sm`} onClick={deconnecter}>Se déconnecter</button>
-                    </div>
-                </>}
-            </aside>
+        <div className={`coque min-h-screen bg-[#fafafa] text-[#0f2340] ${session && !menuOuvert ? "coque-reduite" : ""}`}>
+            <MenuLateral session={session} avatar={avatar} vue={vue} ouvert={menuOuvert}
+                basculer={basculerMenu} choisir={choisirVue} deconnecter={deconnecter} />
             <main className="app-main min-w-0 space-y-6 p-4 md:p-8">
                 {erreur && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-700">{erreur}</p>}
                 {succes && <p role="status" className="rounded-xl bg-green-50 p-3 text-green-800">{succes}</p>}
                 {session && <EspaceDemandes cache={vue !== "demandes"} suivi={suivi} guide={role === "client" ? <Guide /> : null} outils={role === "client" ? <div className="space-y-6">
                     <div id="assistant"><Assistant key={token} token={token} urlApi={API} api={api} /></div>
-                    <Reservation api={api} token={token} ville={session.user.ville} onCree={() => faire(Promise.resolve())} />                    <Nouvelle diag={diag}
+                    <Reservation api={api} token={token} ville={session.user.ville} onCree={() => faire(Promise.resolve())} />
+                    <Nouvelle diag={diag}
                         analyser={(texte) => ws.current?.readyState === 1 && ws.current.send(JSON.stringify({ texte }))}
                         creer={(d, f) => faire(api("/demandes", token, d).then(() => { f.reset(); setDiag(null); }))} />
                 </div> : null} />}

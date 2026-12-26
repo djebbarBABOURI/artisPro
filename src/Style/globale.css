@@ -1,0 +1,199 @@
+/* ===== Menu de l'application ===== */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: .75rem;
+    background: #0f2340;
+    color: #fff;
+}
+
+.menu-tete,
+.menu-compte {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.menu-liens {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.menu-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border-radius: .75rem;
+    font-weight: 600;
+    text-align: start;
+}
+
+.menu-btn svg,
+.menu-btn img,
+.menu-btn .avatar {
+    flex-shrink: 0;
+}
+
+.menu-btn:hover {
+    background: #ffffff1a;
+}
+
+.menu-btn.actif {
+    background: #ffffff26;
+    color: #ffa800;
+}
+
+.menu-btn .anneau {
+    box-shadow: none;
+}
+
+.menu-sortie {
+    border: 1px solid #ffffff4d;
+    justify-content: center;
+}
+
+.logo-court {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+}
+
+/* ===== Ordinateur ===== */
+@media (min-width: 1024px) {
+    .coque {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        transition: grid-template-columns .2s;
+    }
+
+    .coque.coque-reduite {
+        grid-template-columns: 5rem minmax(0, 1fr);
+    }
+
+    .menu {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .menu-compte {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: auto;
+    }
+
+    /* menu fermé : icônes seules */
+    .menu-reduit .menu-tete {
+        flex-direction: column;
+    }
+
+    .menu-reduit .menu-btn {
+        justify-content: center;
+        padding-inline: .25rem;
+    }
+
+    .menu-reduit .logo-court {
+        display: block;
+    }
+
+    .menu-reduit .logo-long {
+        display: none;
+    }
+
+    .menu-reduit .menu-texte {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+/* ===== Mobile et tablette ===== */
+@media (max-width: 1023px) {
+    .menu {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 30;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "tete compte" "liens liens";
+        gap: .5rem;
+    }
+
+    .menu-tete {
+        grid-area: tete;
+    }
+
+    .menu-compte {
+        grid-area: compte;
+    }
+
+    .menu-liens {
+        grid-area: liens;
+    }
+
+    /* menu fermé : une rangée d'icônes */
+    .menu-reduit .menu-liens {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .menu-reduit .menu-liens .menu-texte,
+    .menu-compte .menu-texte {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .menu-compte .menu-btn {
+        justify-content: center;
+        padding: .25rem;
+    }
+}
+
+/* ===== Accueil sur mobile : boutons en icônes ===== */
+@media (max-width: 639px) {
+
+    .btn.icone-mobile,
+    .btn2.icone-mobile {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        padding: 0;
+    }
+}
+
+
+/* ===== En-tête sur petits écrans : tout sur une seule ligne ===== */
+@media (max-width: 639px) {
+    header.barre {
+        flex-wrap: nowrap;
+        gap: .25rem;
+        padding-inline: .75rem;
+    }
+
+    header.barre nav {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: .375rem;
+    }
+
+    header.barre img {
+        width: clamp(6.5rem, 34vw, 8rem);
+        height: auto;
+    }
+}
