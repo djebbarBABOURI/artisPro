@@ -11,6 +11,7 @@ import { Avatar, Realisations, Statistiques } from "../components/galerie";
 import Tableau from "../components/tableau";
 import { Guide, Reservation } from "../components/extras";
 import Assistant from "../components/chat/Assistant";
+import Pagine from "../components/pages";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const champ = "champ";

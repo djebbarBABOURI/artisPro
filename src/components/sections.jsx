@@ -1,6 +1,7 @@
 import { MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApi } from "./artisans";
+import Pagine, { useParPage } from "./pages";
 
 const ETAPES = [["Décrire", "Expliquez votre panne en quelques mots"], ["Comparer", "Recevez les devis des artisans"], ["Réserver", "Choisissez un créneau qui vous convient"], ["Noter", "Donnez votre avis après le travail"]];
 
@@ -18,13 +19,15 @@ export function Methode() {
 
 export function Villes() {
     const { liste } = useApi("/artisans");
+    const parPage = useParPage(3, 4, 6);
     const villes = [...new Set(liste.map((a) => a.ville))].sort();
     if (!villes.length) return null;
     return (
         <section className="hero px-4 py-16">
             <div className="mx-auto max-w-6xl">
                 <h2 className="mb-8 text-center text-3xl font-bold">Où nous trouver ?</h2>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{villes.map((v) => {
+                <Pagine items={villes} parPage={parPage}>{(visibles) => <ul className="grid gap-4 py-2 sm:grid-cols-2 lg:grid-cols-3">{visibles.map((v) => {
+
                     const ici = liste.filter((a) => a.ville === v);
                     return (
                         <li key={v}><Link className="carte survol flex h-full items-start gap-4" to={`/artisans?region=${encodeURIComponent(v)}`}>
@@ -34,6 +37,7 @@ export function Villes() {
                             <span aria-hidden="true">→</span>
                         </Link></li>);
                 })}</ul>
+                }</Pagine>
             </div>
         </section>
     );

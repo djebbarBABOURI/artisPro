@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Avatar, Vignettes } from "./galerie";
 import { JOURS } from "./calendrier";
+import Pagine, { useParPage } from "./pages";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -64,25 +65,17 @@ export function Fiche({ a }) {
 
 export default function Artisans() {
     const { liste, message } = useApi("/artisans");
-    const piste = useRef(null);
-    const glisser = (sens) => {
-        const p = piste.current, rtl = document.documentElement.dir === "rtl" ? -1 : 1;
-        const fin = Math.abs(p.scrollLeft) + p.clientWidth >= p.scrollWidth - 5;
-        if (sens > 0 && fin) p.scrollTo({ left: 0, behavior: "smooth" });
-        else p.scrollBy({ left: sens * rtl * p.clientWidth * 0.9, behavior: "smooth" });
-    };
+    const parPage = useParPage(1, 2, 3);
     return (
-        <section className="mx-auto max-w-6xl px-4 py-16" aria-roledescription="carousel" aria-label="Nos artisans">
+        <section className="mx-auto max-w-6xl px-4 py-16" aria-label="Nos artisans">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-                <h2 className="text-4xl font-bold">Nos artisans</h2>
-                <div className="flex gap-2">
-                    <button className="btn2" aria-label="Artisans précédents" onClick={() => glisser(-1)}>‹</button>
-                    <button className="btn2" aria-label="Artisans suivants" onClick={() => glisser(1)}>›</button>
-                    <Link to="/artisans" className="btn2">Voir tous les artisans</Link>
-                </div>
+                <h2 className="text-3xl font-bold md:text-4xl">Nos artisans</h2>
+                <Link to="/artisans" className="btn2 grid place-items-center">Voir tous les artisans</Link>
             </div>
             {message && <p>{message}</p>}
-            <ul ref={piste} tabIndex="0" className="carrousel">{liste.map((a) => <Fiche key={a.id} a={a} />)}</ul>
+            <Pagine items={liste} parPage={parPage}>
+                {(visibles) => <ul className="grid gap-5 py-2 sm:grid-cols-2 lg:grid-cols-3">{visibles.map((a) => <Fiche key={a.id} a={a} />)}</ul>}
+            </Pagine>
         </section>
     );
 }

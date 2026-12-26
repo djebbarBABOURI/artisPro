@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import NavBar from "../components/navbar";
 import { Fiche, useApi } from "../components/artisans";
-
+import Pagine, { useParPage } from "../components/pages";
 
 function Groupe({ titre, options, choix, changer, nom = (o) => o }) {
     return (
@@ -32,9 +32,7 @@ export default function Recherche() {
     const vus = liste.filter((a) => (!metiers.length || metiers.includes(a.metier)) && (!villes.length || villes.includes(a.ville))
         && (a.note ?? 0) >= min && a.nom.toLowerCase().includes(texte.toLowerCase()));
     const toutesVilles = [...new Set([...liste.map((a) => a.ville), ...villes])].sort();
-    const [page, setPage] = useState(0);
-    const pages = Math.max(1, Math.ceil(vus.length / 9));
-    const courante = Math.min(page, pages - 1);
+    const parPage = useParPage(4, 6, 6);
     const effacer = () => { setMetiers([]); setVilles([]); setNotes([]); setTexte(""); };
     return (
         <>
@@ -50,8 +48,9 @@ export default function Recherche() {
                     <h1 className="text-3xl font-bold">Trouver un artisan</h1>
                     <input type="search" className="champ" placeholder="Nom de l’artisan" aria-label="Nom de l’artisan" value={texte} onChange={(e) => setTexte(e.target.value)} />
                     <p role="status">{message || <><b>{vus.length}</b> artisan(s)</>}</p>
-                    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{vus.slice(courante * 9, courante * 9 + 9).map((a) => <Fiche key={a.id} a={a} />)}</ul>
-                    <Pages page={courante} total={pages} changer={setPage} />
+                    <Pagine key={`${metiers}|${villes}|${notes}|${texte}`} items={vus} parPage={parPage}>
+                        {(visibles) => <ul className="grid gap-5 py-2 sm:grid-cols-2 xl:grid-cols-3">{visibles.map((a) => <Fiche key={a.id} a={a} />)}</ul>}
+                    </Pagine>
                 </section>
             </main>
         </>

@@ -2,6 +2,7 @@ import { locale } from "../i18n";
 import { useEffect, useState } from "react";
 import { Avatar, PhotoProfil } from "./galerie";
 import { JOURS } from "./calendrier";
+import Pagine from "./pages";
 
 export function Compte({ api, token, onMaj, demandes = [] }) {
     const [p, setP] = useState(null);
@@ -103,15 +104,17 @@ export function Validation({ api, token }) {
         <section className="space-y-3">
             <h1 className="text-2xl font-bold">Comptes</h1>
             {erreur && <p role="alert">{erreur}</p>}
-            <ul className="space-y-2">{liste.map((a) => (
+            <Pagine items={liste} parPage={8}>{(visibles) => <ul className="space-y-2">{visibles.map((a) => (
+
                 <li key={a.id} className="carte flex flex-wrap items-center gap-2">
                     <span data-brut className="me-auto"><b>{a.nom}</b> · {a.email}</span>
                     <span>{a.role}</span>
                     <span className={`pastille ${a.bloque ? "bg-red-100 text-red-800" : a.actif ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>{a.bloque ? "Bloqué" : a.actif ? "Actif" : "En attente"}</span>
                     {!a.actif && !a.bloque && <button className="btn" onClick={() => agir(`/admin/artisans/${a.id}`)}>Valider</button>}
                     <button className="btn2" onClick={() => agir(`/admin/bloquer/${a.id}`)}>{a.bloque ? "Débloquer" : "Bloquer"}</button>
-                </li>))}
-            </ul>
+                </li>
+            ))}</ul>}
+            </Pagine>
         </section>
     );
 }

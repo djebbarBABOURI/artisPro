@@ -1,6 +1,7 @@
 import { locale } from "../i18n";
 import { useEffect, useState } from "react";
 import Pages from "./pages";
+import Pagine from "./pages";
 
 export const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
@@ -45,9 +46,13 @@ export default function Calendrier({ demandes = [], api, token }) {
                     <button type="button" className="btn2" onClick={() => setJour(null)}>Fermer</button></div>
             </form>}
             {erreur && <p role="alert">{erreur}</p>}
-            <ul className="space-y-2">{rdvs.slice(page * 10, page * 10 + 10).map((d) => <li key={d.id} className="carte">{d.rdv.replace("T", " à ")} : {d.metier}, {d.ville}. {d.client} et {d.artisan}</li>)}</ul>
+            {/* <ul className="space-y-2">{rdvs.slice(page * 10, page * 10 + 10).map((d) => <li key={d.id} className="carte">{d.rdv.replace("T", " à ")} : {d.metier}, {d.ville}. {d.client} et {d.artisan}</li>)}</ul>
             <Pages page={page} total={Math.ceil(rdvs.length / 10)} changer={setPage} />
             {!rdvs.length && <p>Aucun rendez-vous ce mois-ci.</p>}
+             */}
+            <Pagine key={cle} items={rdvs} parPage={5}>
+                {(visibles) => <ul className="space-y-2">{visibles.map((d) => <li key={d.id} className="carte">{d.rdv.replace("T", " à ")} : {d.metier}, {d.ville}. {d.client} et {d.artisan}</li>)}</ul>}
+            </Pagine>
         </section>
     );
 }

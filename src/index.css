@@ -725,18 +725,49 @@ li {
     display: block
 }
 
-.carrousel {
-    display: flex;
-    gap: 1.25rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: .5rem .25rem 1.5rem;
-    scrollbar-width: thin
+.lateral {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem
 }
 
-.carrousel>li {
-    flex: 0 0 min(85%, 20rem);
-    scroll-snap-align: start
+.lateral>.fleche {
+    position: sticky;
+    top: 45vh;
+    bottom: 45vh;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 16px #0f23401a
+}
+
+.lateral>.fleche:hover:not(:disabled) {
+    background: #ffa800;
+    border-color: #ffa800;
+    color: #0f2340
+}
+
+:root[data-theme=dark] .lateral>.fleche:not(:hover) {
+    background: #171f32
+}
+
+[dir=rtl] .fleche svg {
+    scale: -1 1
+}
+
+@media (max-width:640px) {
+    .lateral {
+        gap: .25rem
+    }
+
+    .lateral>.fleche {
+        width: 2rem
+    }
 }
 
 .bloc-compte {

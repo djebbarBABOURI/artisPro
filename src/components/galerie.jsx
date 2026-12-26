@@ -4,12 +4,12 @@ const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export function Vignettes({ photos = [], retirer }) {
     return (
-        <ul className="grid grid-cols-4 gap-2">{photos.map((p) => (
+        <Pagine items={photos} parPage={8}>{(visibles) => <ul className="grid grid-cols-4 gap-2">{visibles.map((p) => (
             <li key={p.id}>
                 <a href={`${API}/photos/${p.id}`} target="_blank" rel="noreferrer"><img src={`${API}/photos/${p.id}`} alt={p.titre || "Réalisation"} title={p.titre} loading="lazy" className="aspect-square w-full rounded-lg object-cover" /></a>
                 {retirer && <button className="text-sm text-red-700 underline" onClick={() => retirer(p.id)}>Supprimer</button>}
-            </li>))}
-        </ul>
+            </li>
+        ))}</ul>}</Pagine>
     );
 }
 

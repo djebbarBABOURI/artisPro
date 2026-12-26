@@ -30,9 +30,10 @@ export function Reservation({ api, token, ville = "", onCree }) {
                 <button className="btn">Rechercher</button>
             </form>
             {liste && !liste.length && <p>Aucun artisan trouvé.</p>}
-            <ul className="space-y-2">{liste?.map((a) => <li key={a.id} className="creme flex items-center justify-between gap-2 rounded-xl p-2">
-                <span><b data-brut>{a.nom}</b> · <span>{a.ville}</span></span><button className="btn2" onClick={() => { setChoisi(a); setInfo(""); }}>Réserver</button></li>)}
-            </ul>
+            {liste?.length > 0 && <Pagine key={`${liste.length}-${liste[0].id}`} items={liste} parPage={4}>{(visibles) => <ul className="space-y-2">{visibles.map((a) =>
+                <li key={a.id} className="creme flex items-center justify-between gap-2 rounded-xl p-2">
+                    <span><b data-brut>{a.nom}</b> · <span>{a.ville}</span></span><button className="btn2" onClick={() => { setChoisi(a); setInfo(""); }}>Réserver</button></li>
+            )}</ul>}</Pagine>}
             {choisi && <form className="space-y-2 rounded-2xl border-2 border-[#ffa800] p-3" onSubmit={valider}>
                 <p className="font-bold"><span>Vérifiez avant d’envoyer à</span> <span data-brut>{choisi.nom}</span></p>
                 <textarea className="champ" name="texte" minLength="8" required aria-label="Votre besoin" placeholder="Votre besoin" />
