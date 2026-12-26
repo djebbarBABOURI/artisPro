@@ -3,7 +3,7 @@ import { locale } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AuthModal from "../components/AuthModal";
 import Logo from "../components/logo";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import EspaceDemandes from "../components/demandes";
 import { Compte, Messages, Validation } from "../components/espace";
 import Calendrier from "../components/calendrier";
@@ -105,6 +105,9 @@ export default function Application() {
     const [succes, setSucces] = useState("");
     const ws = useRef(null);
     const token = session?.token;
+    const navigate = useNavigate();
+    const deconnecter = () => { sessionStorage.removeItem("artispro"); navigate("/", { replace: true }); window.scrollTo(0, 0); };
+
     const [filtre, setFiltre] = useState("");
     const [recherche, setRecherche] = useState("");
     const [contact] = useState(() => Number(new URLSearchParams(window.location.search).get("contact")) || null);
@@ -169,7 +172,7 @@ export default function Application() {
                             <Avatar nom={session.user.nom} id={avatar} className="size-11" />
                             <span className="min-w-0"><b className="block text-[#ffa800]">Mon compte</b><span data-brut className="block truncate text-sm">{session.user.nom}</span></span>
                         </button>
-                        <button className={`${lien} w-full border border-white/30 text-sm`} onClick={() => { garder(null); window.location.assign("/"); }}>Se déconnecter</button>
+                        <button className={`${lien} w-full border border-white/30 text-sm`} onClick={deconnecter}>Se déconnecter</button>
                     </div>
                 </>}
             </aside>
