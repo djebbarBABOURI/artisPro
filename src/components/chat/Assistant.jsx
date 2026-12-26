@@ -124,7 +124,7 @@ export default function Assistant({ token, urlApi, api }) {
     };
 
     return (
-        <section aria-label="Assistant" className="space-y-3 rounded-lg border bg-white p-4">
+        <section aria-label="Assistant" className="space-y-3 rounded-lg border bg-white p-4 sans-barre">
             <h2 className="text-lg font-semibold">Assistant ArtisPro</h2>
             {probleme && <p role="alert" className="rounded-md bg-amber-50 p-2 text-sm text-amber-900">{probleme} <button type="button" className="underline" onClick={verifier}>Vérifier à nouveau</button></p>}
             <div ref={fil} className="max-h-96 space-y-2 overflow-y-auto" aria-live="polite">

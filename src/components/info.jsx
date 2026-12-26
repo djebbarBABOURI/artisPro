@@ -5,14 +5,13 @@ function Info() {
     return (
         <section className="py-12 md:py-20" id="about-section">
             <div className="container mx-auto px-4">
-                <div className="mb-12 text-start">
-                    <p className="text-blue-600 pl-6 font-bold">Tout ce qu'il vous faut en un seul lieu !</p>
-                    <h1 className="text-2xl pl-6 md:text-3xl font-bold mt-1">
-                        Des outils puissants pour trouver les meilleurs artisans.
-                    </h1>
+                <div className="mx-auto mb-10 max-w-5xl text-start">
+                    <p className="font-bold text-blue-700">Tous vos besoins réunis au même endroit</p>
+                    <h2 className="mt-1 text-2xl font-bold md:text-3xl">
+                        Tous les services et artisans dont vous avez besoin, au même endroit.
+                    </h2>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
+                <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
                     <FeatureCard
                         icon={
                             <svg

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import Pagine from "./pages";
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export function Vignettes({ photos = [], retirer }) {

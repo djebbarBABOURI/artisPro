@@ -60,24 +60,25 @@ function Header() {
     return (
         <div>
             <Navbar />
-            <section className="hero px-4 pb-24 pt-14 text-center">
+            <section id="home-section" className="hero px-4 pb-20 pt-10 text-center md:pb-24 md:pt-14">
                 <p className="pastille mb-4 bg-white">La plateforme qui relie clients et artisans</p>
                 <h1 className="mx-auto max-w-3xl text-4xl font-bold md:text-5xl">Votre artisan de confiance à portée de clic !</h1>
                 <p className="mx-auto mt-4 max-w-xl text-lg">Trouvez des artisans qualifiés pour tous vos travaux et recrutez des professionnels en un clic !!</p>
             </section>
             <div className="carte relative z-10 mx-4 -mt-12 max-w-4xl md:mx-auto">
-                <div className="creme grid gap-3 rounded-2xl p-3 md:grid-cols-[1fr_1fr_1fr_auto]">
+                <div className="creme grid gap-3 rounded-2xl p-3 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto]">
                     {champs.map(([titre, valeur, changer, liste]) => (
                         <label key={titre} className="px-2 text-xs font-bold uppercase text-gray-500">{titre}
                             <select className="block w-full bg-transparent py-1 text-base font-semibold normal-case text-black" value={valeur} onChange={(e) => changer(e.target.value)}>
                                 {liste.map((o) => <option key={o.value} value={o.value}>{o.value ? o.label : "Selectionner"}</option>)}
                             </select>
                         </label>))}
-                    <button onClick={handleSearch} className="btn flex items-center justify-center gap-2"><Search className="h-4 w-4" />Trouver un artisan</button>
+                    <button onClick={handleSearch} className="btn flex items-center justify-center gap-2 sm:col-span-3 lg:col-span-1">
+                        <Search className="h-4 w-4" />Trouver un artisan</button>
                 </div>
             </div>
-            <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-16 md:grid-cols-2">
-                <img src={photo} alt="Artisan au travail" className="h-96 w-full rounded-3xl object-cover" />
+            <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 md:grid-cols-2 md:gap-10 md:pt-16">
+                <img src={photo} alt="Artisan au travail" className="h-56 w-full rounded-3xl object-cover sm:h-72 md:h-96" />
                 <Apercu />
             </section>
         </div>
@@ -88,7 +89,7 @@ export default Header
 function Apercu() {
     const { liste, message } = useApi("/artisans");
     return (
-        <ul className="w-full max-w-sm space-y-3">
+        <ul className="mx-auto w-full max-w-sm space-y-3">
             {message && <li className="carte">{message}</li>}
             {liste.slice(0, 3).map((a, i) => (
                 <li key={a.id} className={`carte survol flex items-center gap-3 ${i === 1 ? "lg:translate-x-6" : ""}`}>

@@ -10,7 +10,7 @@ export default function Navbar() {
     return (
         <header className="barre sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-white/90 px-4 py-3 backdrop-blur md:px-10">
             <Link to="/"><Logo /></Link>
-            <nav className="flex items-center gap-2 text-sm">
+            <nav className="ms-auto flex flex-wrap items-center justify-end gap-2 text-sm">
                 <Link to="/artisans" className="px-2 font-semibold hover:text-blue-600">Artisans</Link>
                 {connecte ? <Link to="/app" className="btn">Mon espace</Link> : <>
                     <button className="btn2" onClick={() => setMode("connexion")}>Connexion</button>

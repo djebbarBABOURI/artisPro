@@ -34,15 +34,22 @@ export default function Recherche() {
     const toutesVilles = [...new Set([...liste.map((a) => a.ville), ...villes])].sort();
     const parPage = useParPage(4, 6, 6);
     const effacer = () => { setMetiers([]); setVilles([]); setNotes([]); setTexte(""); };
+    const [filtresOuverts, setFiltresOuverts] = useState(false);
     return (
         <>
             <NavBar />
-            <main className="mx-auto grid max-w-7xl items-start gap-6 p-4 lg:grid-cols-[16rem_1fr]">
-                <aside className="carte space-y-4 lg:sticky lg:top-4">
-                    <div className="flex items-center justify-between"><h2 className="text-xl font-bold">Filtres</h2><button className="text-sm underline" onClick={effacer}>Effacer</button></div>
-                    <Groupe titre="Région" options={toutesVilles} choix={villes} changer={setVilles} />
-                    <Groupe titre="Catégorie" options={METIERS} choix={metiers} changer={setMetiers} />
-                    <Groupe titre="Note minimale" options={[5, 4, 3]} choix={notes} changer={setNotes} nom={(n) => (n === 5 ? "5 étoiles" : `${n}+ étoiles`)} />
+            <main className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 p-4 lg:grid-cols-[16rem_1fr]">
+                <aside className="carte space-y-4 lg:sticky lg:top-24">
+                    <div className="flex items-center justify-between gap-2">
+                        <h2 className="me-auto text-xl font-bold">Filtres</h2>
+                        <button className="text-sm underline" onClick={effacer}>Effacer</button>
+                        <button className="btn2 lg:hidden" aria-expanded={filtresOuverts} aria-controls="filtres" onClick={() => setFiltresOuverts(!filtresOuverts)}>{filtresOuverts ? "Masquer" : "Afficher"}</button>
+                    </div>
+                    <div id="filtres" className={`gap-4 sm:grid-cols-3 lg:block lg:space-y-4 ${filtresOuverts ? "grid" : "hidden"}`}>
+                        <Groupe titre="Région" options={toutesVilles} choix={villes} changer={setVilles} />
+                        <Groupe titre="Catégorie" options={METIERS} choix={metiers} changer={setMetiers} />
+                        <Groupe titre="Note minimale" options={[5, 4, 3]} choix={notes} changer={setNotes} nom={(n) => (n === 5 ? "5 étoiles" : `${n}+ étoiles`)} />
+                    </div>
                 </aside>
                 <section className="space-y-4">
                     <h1 className="text-3xl font-bold">Trouver un artisan</h1>

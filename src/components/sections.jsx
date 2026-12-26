@@ -31,10 +31,10 @@ export function Villes() {
                     const ici = liste.filter((a) => a.ville === v);
                     return (
                         <li key={v}><Link className="carte survol flex h-full items-start gap-4" to={`/artisans?region=${encodeURIComponent(v)}`}>
-                            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#ffa800] text-[#0f2340]"><MapPin /></span>
-                            <span className="me-auto"><b className="block text-lg">{v}</b><span className="text-sm">{ici.length} artisan(s)</span>
-                                <span className="mt-2 flex flex-wrap gap-1">{[...new Set(ici.map((a) => a.metier))].map((m) => <span key={m} className="pastille creme">{m}</span>)}</span></span>
-                            <span aria-hidden="true">→</span>
+                            <span className="grid size-10 shrink-0 place-items-center sm:size-12 rounded-2xl bg-[#ffa800] text-[#0f2340]"><MapPin /></span>
+                            <span className="min-w-0 flex-1"><b className="block text-lg">{v}</b><span className="text-sm">{ici.length} artisan(s)</span>
+                                <span className="mt-2 flex flex-wrap gap-1">{[...new Set(ici.map((a) => a.metier))].map((m) => <span key={m} className="pastille creme whitespace-nowrap">{m}</span>)}</span></span>
+                            <span aria-hidden="true" className="max-sm:hidden">→</span>
                         </Link></li>);
                 })}</ul>
                 }</Pagine>
