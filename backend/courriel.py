@@ -15,6 +15,7 @@ from sqlalchemy import delete, func, select, update
 import auth
 import config
 import db
+import services
 
 journal = logging.getLogger("artispro.courriel")
 R = db.Reinitialisation
@@ -42,6 +43,8 @@ def envoyer(destinataire, sujet, texte):
 
     threading.Thread(target=partir, daemon=True).start()
 
+def informer(email, num, fr, ar):
+    envoyer(email, f"ArtisPro : {fr}", f"{fr} (demande n° {num}).\n{ar}\n\n{config.APP_URL}/app")
 
 def prevenir(num, action):
     """Aucun texte libre dans les e-mails : seulement le numéro de la demande et le lien."""
@@ -57,7 +60,10 @@ def prevenir(num, action):
         d = s.get(db.Demande, num)
         u = d and s.get(db.User, getattr(d, champ))
     if u:
-        envoyer(u.email, f"ArtisPro : {fr}", f"{fr} (demande n° {num}).\n{ar}\n\n{config.APP_URL}/app")
+        informer(u.email, num, fr, ar)
+    if action == "accepter":
+        for email in services.artisans_non_retenus(num):
+            informer(email, num, "Cette demande a été prise par un autre artisan", "حصل حرفي آخر على هذا الطلب")
 
 
 class Oubli(BaseModel):

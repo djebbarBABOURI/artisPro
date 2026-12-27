@@ -4,10 +4,11 @@ import { locale } from "../i18n";
 
 const STATUTS = [["nouvelle", "En attente d’un devis", Clock, "#4c6fd1"], ["devis", "Devis reçu", FileText, "#ffa800"], ["acceptee", "Rendez-vous fixé", CalendarDays, "#ff7a00"], ["terminee", "Terminée", CheckCircle2, "#1f9d63"]];
 
-export default function Tableau({ demandes = [], user, filtre, setFiltre, aller, api, token }) {
+export default function Tableau({ demandes: toutes = [], user, filtre, setFiltre, aller, api, token }) {
     const role = user?.role;
     const [attente, setAttente] = useState(0);
     useEffect(() => { if (role === "admin") api("/admin/artisans", token).then((l) => setAttente(l.filter((a) => !a.actif && !a.bloque).length)).catch(() => { }); }, [role, token]);
+    const demandes = toutes.filter((d) => d.statut !== "prise"); // prises par un autre
     const compte = (s) => demandes.filter((d) => d.statut === s).length;
     const notes = demandes.filter((d) => d.note);
     const total = demandes.filter((d) => d.statut === "terminee").reduce((s, d) => s + (d.prix ?? 0), 0);

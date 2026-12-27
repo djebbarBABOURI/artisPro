@@ -313,5 +313,7 @@
     "Voir": "عرض",
     "Notifications": "الإشعارات",
     "Aucune nouvelle notification.": "لا توجد إشعارات جديدة.",
-    "Nouveau message de": "رسالة جديدة من"
+    "Nouveau message de": "رسالة جديدة من",
+    "Déjà prise": "تم أخذه",
+    "Un autre artisan a été choisi pour cette demande.": "تم اختيار حرفي آخر لهذا الطلب."
 }

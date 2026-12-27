@@ -312,5 +312,7 @@
     "Voir": "View",
     "Notifications": "Notifications",
     "Aucune nouvelle notification.": "No new notifications.",
-    "Nouveau message de": "New message from"
+    "Nouveau message de": "New message from",
+    "Déjà prise": "Already taken",
+    "Un autre artisan a été choisi pour cette demande.": "Another tradesperson was chosen for this request."
 }

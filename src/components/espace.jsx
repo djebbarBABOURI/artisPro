@@ -119,7 +119,8 @@ export function Validation({ api, token }) {
     );
 }
 
-function Resume({ p, demandes }) {
+function Resume({ p, demandes: toutes }) {
+    const demandes = toutes.filter((d) => d.statut !== "prise");
     const champs = [["Nom", p.nom], ["Ville", p.ville], ["Téléphone", p.telephone], ["Photo de profil", p.avatar],
     ...(p.role === "artisan" ? [["Description", p.description], ["Disponibilités", p.dispos?.length]] : [])];
     const manque = champs.filter(([, v]) => !v).map(([nom]) => nom);

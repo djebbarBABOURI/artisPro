@@ -10,7 +10,7 @@ from sqlalchemy.orm import aliased
 import config
 import db
 import galerie
-
+DELAI_PRISE = timedelta(days=30)
 def creer_demande(client_id, texte, ville, metier, urgence) -> int:
     with db.session() as s, s.begin():
         d = db.Demande(client_id=client_id, texte=texte, ville=ville, metier=metier, urgence=urgence)
@@ -32,7 +32,12 @@ def lister_demandes(u: db.User) -> list[dict]:
     if u.role == "client":
         requete = requete.where(D.client_id == u.id)
     elif u.role == "artisan":
-        requete = requete.where((D.artisan_id == u.id) | (D.statut.in_(("nouvelle", "devis")) & (D.metier == u.metier) & u.actif))
+        ouvertes = D.statut.in_(("nouvelle", "devis")) & (D.metier == u.metier) & u.actif
+        # prises par un autre : toujours visibles si j'ai envoyé un devis, sinon pendant DELAI_PRISE
+        repondu = select(db.Devis.demande_id).where(db.Devis.artisan_id == u.id)
+        recente = (db.RendezVous.cree_le > func.now() - DELAI_PRISE) & (D.metier == u.metier) & u.actif
+        prises = D.statut.in_(("acceptee", "terminee")) & (D.id.in_(repondu) | recente)
+        requete = requete.where((D.artisan_id == u.id) | ouvertes | prises)
     elif u.role != "admin":
         return []
     with db.session() as s:
@@ -52,8 +57,19 @@ def lister_demandes(u: db.User) -> list[dict]:
         ligne["offres"] = siennes if u.role != "artisan" and ligne["statut"] == "devis" else []
         if ligne["rdv"] is not None:  # même format que le champ datetime-local du front
             ligne["rdv"] = ligne["rdv"].astimezone(config.FUSEAU).strftime("%Y-%m-%dT%H:%M")
+
+        if u.role == "artisan" and ligne["statut"] in ("acceptee", "terminee") and ligne["artisan_id"] != u.id:
+            # rien sur le client, le gagnant, le rendez-vous ni l'avis
+            ligne.update(statut="prise", client_id=None, client=None, artisan_id=None, artisan=None,
+                         rdv=None, note=None, avis=None)
     return lignes
 
+def artisans_non_retenus(num) -> list[str]:
+    """E-mails des artisans actifs qui ont envoyé un devis sans être choisis."""
+    D, V, U = db.Demande, db.Devis, db.User
+    with db.session() as s:
+        return list(s.scalars(select(U.email).join(V, V.artisan_id == U.id).join(D, D.id == V.demande_id)
+                              .where(D.id == num, U.id != D.artisan_id, U.actif)))
 
 def _changer(s, num, *conditions, **valeurs) -> bool:
     """UPDATE conditionnel : PostgreSQL verrouille la ligne, un seul concurrent gagne."""

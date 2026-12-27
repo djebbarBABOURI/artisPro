@@ -17,7 +17,7 @@ import Notifications, { useNotifications } from "../components/notifications";
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const champ = "champ";
 const bouton = "btn";
-const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée" };
+const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée", prise: "Déjà prise" };
 const lire = (f) => Object.fromEntries(new FormData(f));
 const grandEcran = () => window.matchMedia("(min-width: 1024px)").matches;
 
@@ -73,7 +73,9 @@ function Carte({ d, role, agir, supprimer }) {
         <li className="carte space-y-2">
             <p className={d.urgence === "urgent" ? "font-semibold text-red-700" : "font-semibold"}>{d.metier}, {d.urgence}. {STATUT[d.statut]}</p>
             <p data-brut className="break-words">{d.texte}</p>
-            <p className="text-sm text-gray-600">Client : {d.client}, {d.ville}{d.artisan && `. Artisan : ${d.artisan}`}</p>
+            {d.statut === "prise"
+                ? <><p className="text-sm text-gray-600">{d.ville}</p><p className="rounded-xl bg-gray-100 p-2 text-sm">Un autre artisan a été choisi pour cette demande.</p></>
+                : <p className="text-sm text-gray-600">Client : {d.client}, {d.ville}{d.artisan && `. Artisan : ${d.artisan}`}</p>}
             {d.prix && <p>Devis : {d.prix} DA. {d.detail}</p>}
             {d.rdv && <p>Rendez-vous : {d.rdv.replace("T", " à ")}</p>}
             {d.note && <p>Avis : {d.note}/5. {d.avis}</p>}
