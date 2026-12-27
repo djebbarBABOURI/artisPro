@@ -197,3 +197,21 @@
         height: auto;
     }
 }
+
+/* ===== Choix de la langue ===== */
+select.choix-langue {
+    position: fixed;
+    bottom: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 50;
+    width: 7rem;
+    padding: .4rem .5rem;
+}
+
+@media (max-width: 640px) {
+    select.choix-langue {
+        width: 5.25rem;
+        font-size: .8rem;
+        padding-inline: .25rem;
+    }
+}

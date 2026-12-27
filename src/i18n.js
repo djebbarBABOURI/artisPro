@@ -1,13 +1,21 @@
-import AR from "./locales/ar.json";
+import ar from "./locales/ar.json";
+import en from "./locales/en.json";
 
-const dico = new Map(Object.entries(AR));
-const arabe = localStorage.getItem("langue") === "ar";
-export const locale = () => (arabe ? "ar-DZ" : "fr-FR");
+const LANGUES = {
+    fr: { nom: "Français", locale: "fr-FR", dir: "ltr", textes: {} },
+    ar: { nom: "العربية", locale: "ar-DZ", dir: "rtl", textes: ar, sur: "من" },
+    en: { nom: "English", locale: "en-GB", dir: "ltr", textes: en, sur: "out of" },
+};
+const choix = localStorage.getItem("langue");
+const langue = Object.hasOwn(LANGUES, choix) ? choix : "fr";
+const { textes, sur, dir, locale: region } = LANGUES[langue];
+const dico = new Map(Object.entries(textes));
+export const locale = () => region;
 
 function tr(texte) {
     const cle = texte.trim().replace(/\s+/g, " ");
     if (dico.has(cle)) return texte.replace(texte.trim(), () => dico.get(cle));
-    return texte.replace(/★ ([\d.]+) sur 5/, "★ $1 من 5");
+    return texte.replace(/★ ([\d.]+) sur 5/, `★ $1 ${sur} 5`);
 }
 
 const ATTRIBUTS = ["placeholder", "aria-label", "title", "alt"];
@@ -30,15 +38,16 @@ function traduire(n) {
 }
 
 export function demarrerLangue() {
-    const bouton = document.createElement("button");
-    bouton.textContent = arabe ? "Français" : "العربية";
-    bouton.className = "btn2";
-    bouton.style.cssText = "position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:50;background:#fff;color:#14213d";
-    bouton.onclick = () => { localStorage.setItem("langue", arabe ? "fr" : "ar"); location.reload(); };
-    document.body.append(bouton);
-    if (!arabe) return;
-    document.documentElement.lang = "ar";
-    document.documentElement.dir = "rtl";
+    const liste = document.createElement("select");
+    liste.className = "btn2 choix-langue";
+    liste.setAttribute("aria-label", "Langue");
+    liste.dataset.brut = ""; // les noms de langues ne sont jamais traduits
+    for (const [code, { nom }] of Object.entries(LANGUES)) liste.add(new Option(nom, code, false, code === langue));
+    liste.onchange = () => { localStorage.setItem("langue", liste.value); location.reload(); };
+    document.body.append(liste);
+    document.documentElement.lang = langue;
+    document.documentElement.dir = dir;
+    if (langue === "fr") return;
     const confirmer = window.confirm.bind(window);
     window.confirm = (m) => confirmer(tr(m));
     new MutationObserver((liste) => liste.forEach((m) => (m.type === "childList" ? m.addedNodes.forEach(traduire) : traduire(m.target))))
