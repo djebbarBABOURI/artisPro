@@ -12,6 +12,7 @@ import Tableau from "../components/tableau";
 import { Guide, Reservation } from "../components/extras";
 import Assistant from "../components/chat/Assistant";
 import Pagine from "../components/pages";
+import Notifications, { useNotifications } from "../components/notifications";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const champ = "champ";
@@ -121,7 +122,10 @@ export default function Application() {
         if (grandEcran()) localStorage.setItem("menu", menuOuvert ? "ferme" : "ouvert");
         setMenuOuvert(!menuOuvert);
     };
-    const choisirVue = (cle) => { setVue(cle); if (!grandEcran()) setMenuOuvert(false); };
+    const [contactChoisi, setContactChoisi] = useState(contact);
+    const choisirVue = (cle) => { setVue(cle); setContactChoisi(null); if (!grandEcran()) setMenuOuvert(false); };
+    const notifs = useNotifications({ session, api, version, demandes, vue });
+    const ouvrirMessage = (id) => { choisirVue("messages"); setContactChoisi(id); };
     const [page, setPage] = useState(0);
     useEffect(() => { setPage(0); }, [filtre, recherche]);
     const [avatar, setAvatar] = useState(null);
@@ -169,7 +173,7 @@ export default function Application() {
     return (
         <div className={`coque min-h-screen bg-[#fafafa] text-[#0f2340] ${session && !menuOuvert ? "coque-reduite" : ""}`}>
             <MenuLateral session={session} avatar={avatar} vue={vue} ouvert={menuOuvert}
-                basculer={basculerMenu} choisir={choisirVue} deconnecter={deconnecter} />
+                basculer={basculerMenu} choisir={choisirVue} deconnecter={deconnecter} compteurs={notifs.compteurs} />
             <main className="app-main min-w-0 space-y-6 p-4 md:p-8">
                 {erreur && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-700">{erreur}</p>}
                 {succes && <p role="status" className="rounded-xl bg-green-50 p-3 text-green-800">{succes}</p>}
@@ -183,13 +187,14 @@ export default function Application() {
                 {!session ? <Acces onOk={garder} />
                     : vue === "demandes" ? null
                         : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
-                            : vue === "messages" ? <Messages key={token} api={api} token={token} version={version} initial={contact} />
-                                : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
-                                    : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
-                                        : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
-                                            : <>
-                                                <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
-                                            </>}
+                            : vue === "messages" ? <Messages key={`${token}-${contactChoisi}`} api={api} token={token} version={version} initial={contactChoisi} onContacts={notifs.setContacts} />
+                                : vue === "notifications" ? <Notifications nouvelles={notifs.nouvelles} nonLus={notifs.nonLus} statuts={STATUT} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} />
+                                    : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
+                                        : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
+                                            : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
+                                                : <>
+                                                    <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
+                                                </>}
             </main>
         </div>
     );

@@ -45,7 +45,7 @@ export function Compte({ api, token, onMaj, demandes = [] }) {
     );
 }
 
-export function Messages({ api, token, version, initial }) {
+export function Messages({ api, token, version, initial, onContacts }) {
     const [contacts, setContacts] = useState([]);
     const [actif, setActif] = useState(initial);
     const [fil, setFil] = useState([]);
@@ -55,7 +55,7 @@ export function Messages({ api, token, version, initial }) {
         let annule = false;
         setErreur("");
         (actif ? api(`/messages/${actif}`, token) : Promise.resolve([]))
-            .then((m) => { if (annule) return; setFil(m); return api("/contacts", token).then(setContacts); })
+            .then((m) => { if (annule) return; setFil(m); return api("/contacts", token).then((c) => { setContacts(c); onContacts?.(c); }); })
             .catch(echec);
         return () => { annule = true; };
     }, [actif, version, token]);
