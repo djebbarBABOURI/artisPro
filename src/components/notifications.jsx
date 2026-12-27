@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { ClipboardList, MessageCircle } from "lucide-react";
 
-// Change quand la demande évolue : statut, nouveau devis, prix ou rendez-vous
-const signature = (d) => `${d.statut}|${d.offres?.length ?? 0}|${d.prix ?? ""}|${d.rdv ?? ""}`;
+// Change quand la demande évolue : statut, nouveau devis, prix, rendez-vous ou avis
+const signature = (d) => `${d.statut}|${d.offres?.length ?? 0}|${d.prix ?? ""}|${d.rdv ?? ""}${d.note ? `|${d.note}` : ""}`;
 const lireVus = (cle) => JSON.parse(localStorage.getItem(cle) || "{}");
 
 export function useNotifications({ session, api, version, demandes, vue }) {
@@ -39,8 +39,14 @@ export function useNotifications({ session, api, version, demandes, vue }) {
 }
 
 const ligne = "carte flex w-full items-center gap-3 text-start";
+// Titre de la notification selon le destinataire
+function titre(d, role, statuts) {
+    if (role === "artisan" && d.note) return <><b>Nouvel avis reçu</b> · <span dir="ltr">{d.note}/5</span></>;
+    if (role === "client" && d.statut === "terminee" && !d.note) return <b>Travail terminé : donnez votre avis</b>;
+    return <><b>{d.metier}</b> · <span>{statuts[d.statut]}</span></>;
+}
 
-export default function Notifications({ nouvelles, nonLus, statuts, ouvrirDemandes, ouvrirMessage }) {
+export default function Notifications({ nouvelles, nonLus, statuts, role, ouvrirDemandes, ouvrirMessage }) {
     return (
         <section className="mx-auto w-full max-w-2xl space-y-3">
             <h1 className="text-2xl font-bold">Notifications</h1>
@@ -56,7 +62,7 @@ export default function Notifications({ nouvelles, nonLus, statuts, ouvrirDemand
                     <button type="button" className={ligne} onClick={ouvrirDemandes}>
                         <ClipboardList className="size-5 shrink-0 text-[#ffa800]" aria-hidden="true" />
                         <span className="min-w-0">
-                            <span className="block"><b>{d.metier}</b> · <span>{statuts[d.statut]}</span></span>
+                            <span className="block">{titre(d, role, statuts)}</span>
                             <span data-brut className="block truncate text-sm text-gray-500">{d.texte}</span>
                         </span>
                     </button></li>)}

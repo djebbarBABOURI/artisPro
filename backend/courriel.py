@@ -52,6 +52,7 @@ def prevenir(num, action):
         "devis": ("client_id", "Vous avez reçu un devis", "وصلك عرض سعر"),
         "accepter": ("artisan_id", "Un client a accepté votre devis et fixé un rendez-vous", "قبل زبون عرضك وحدد موعدا"),
         "terminer": ("client_id", "Travail terminé : donnez votre avis", "انتهى العمل: قيّم الحرفي"),
+        "avis": ("artisan_id", "Un client a publié un avis sur votre travail", "نشر زبون تقييما لعملك"),
     }
     if action not in messages:
         return
