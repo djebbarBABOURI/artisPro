@@ -1,7 +1,7 @@
 import { useMetiers } from "./metiers";
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
-
+import { LogIn, UserPlus, X } from "lucide-react";
+import TexteIcone from "./texteIcone";
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export default function AuthModal({ mode, setMode, onOk }) {
@@ -75,7 +75,9 @@ export default function AuthModal({ mode, setMode, onOk }) {
                     <label className="flex gap-2 text-sm"><input type="checkbox" checked={voir} onChange={(e) => setVoir(e.target.checked)} />Afficher le mot de passe</label>
                     {erreurs.global && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{erreurs.global}</p>}
                     {etat === "ok" && <p role="status" className="rounded-xl bg-green-50 p-3 text-sm text-green-800">{nouveau ? "Compte créé." : "Connexion réussie."}</p>}
-                    <button className="btn w-full" disabled={!!etat}>{etat === "envoi" ? "Patientez…" : nouveau ? "Créer le compte" : "Se connecter"}</button>
+                    <button className="btn w-full" disabled={!!etat} title={nouveau ? "Créer le compte" : "Se connecter"}>
+                        {etat === "envoi" ? "Patientez…" : <TexteIcone icone={nouveau ? UserPlus : LogIn}>{nouveau ? "Créer le compte" : "Se connecter"}</TexteIcone>}
+                    </button>
                 </form>
                 {!nouveau && <a href="/mot-de-passe" className="mt-3 block text-center text-sm underline">Mot de passe oublié ?</a>}
                 <button type="button" className="mt-4 w-full text-sm font-semibold text-blue-700" onClick={() => setMode(nouveau ? "connexion" : "inscription")}>

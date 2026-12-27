@@ -215,3 +215,103 @@ select.choix-langue {
         padding-inline: .25rem;
     }
 }
+
+/* ===== Accueil : photo, cartes d'avis et bulles ===== */
+.photo-cadre {
+    position: relative;
+    isolation: isolate;
+}
+
+.photo-cadre::before {
+    content: "";
+    position: absolute;
+    inset: 1rem -.5rem -.75rem;
+    z-index: -1;
+    border-radius: 2rem;
+    background: var(--creme);
+    rotate: -2deg;
+}
+
+.scene {
+    position: relative;
+    isolation: isolate;
+}
+
+.arrive {
+    position: relative;
+    animation: apparaitre .5s ease backwards;
+}
+
+/* étoiles à cheval sur le bord haut de la carte */
+.etoiles {
+    position: absolute;
+    top: -.8rem;
+    inset-inline-end: 1rem;
+    display: flex;
+    gap: .15rem;
+    padding: .25rem .6rem;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 999px;
+    box-shadow: 0 6px 14px #0f23401f;
+}
+
+.bulle {
+    position: relative;
+    padding: .6rem .85rem;
+    border-radius: 1rem;
+}
+
+.bulle::before {
+    content: "";
+    position: absolute;
+    top: -.35rem;
+    inset-inline-start: 1.4rem;
+    width: .75rem;
+    height: .75rem;
+    background: inherit;
+    rotate: 45deg;
+}
+
+.bulle-deco {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: #ffa80033;
+    animation: monter 7s ease-in-out infinite alternate;
+}
+
+.bulle-deco:nth-of-type(2) {
+    animation-duration: 9s;
+}
+
+.bulle-deco:nth-of-type(3) {
+    animation-duration: 5s;
+}
+
+.etoile {
+    animation: sautiller 2.4s ease-in-out infinite;
+}
+
+@keyframes apparaitre {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+}
+
+@keyframes monter {
+    to {
+        translate: 12px -28px;
+        scale: 1.15;
+    }
+}
+
+@keyframes sautiller {
+    30% {
+        translate: 0 -5px;
+    }
+
+    60% {
+        translate: 0 0;
+    }
+}

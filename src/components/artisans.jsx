@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { Avatar, Vignettes } from "./galerie";
 import { JOURS } from "./calendrier";
 import Pagine, { useParPage } from "./pages";
+import { CalendarDays, FileText, Images, MessageCircle, Phone, X } from "lucide-react";
+import TexteIcone from "./texteIcone";
 
+const ONGLETS = [["Disponibilités", CalendarDays], ["Réalisations", Images], ["Contact", Phone]];
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export function useApi(chemin) {
@@ -25,26 +28,30 @@ function Profil({ a, fermer }) {
             <div className="flex items-center gap-3">
                 <Avatar nom={a.nom} id={a.avatar} />
                 <div className="me-auto"><h2 data-brut className="text-2xl font-bold">{a.nom}</h2><p><span>{a.metier}</span> · <span>{a.ville}</span></p></div>
-                <button className="btn2" onClick={() => ref.current.close()}>Fermer</button>
+                <button className="btn2" title="Fermer" onClick={() => ref.current.close()}><TexteIcone icone={X}>Fermer</TexteIcone></button>
             </div>
             {a.description && <p data-brut className="mt-4 break-words text-gray-600">{a.description}</p>}
+
+            {/* Les onglets */}
             <div className="my-4 flex gap-1 rounded-full bg-gray-100 p-1">
-                {["Disponibilités", "Réalisations", "Contact"].map((o) =>
-                    <button key={o} aria-pressed={onglet === o} className={`flex-1 rounded-full py-2 font-semibold ${onglet === o ? "bg-white shadow" : ""}`} onClick={() => setOnglet(o)}>{o}</button>)}
+                {ONGLETS.map(([o, Icone]) =>
+                    <button key={o} title={o} aria-pressed={onglet === o} className={`flex-1 rounded-full py-2 font-semibold ${onglet === o ? "bg-white shadow" : ""}`} onClick={() => setOnglet(o)}><TexteIcone icone={Icone}>{o}</TexteIcone></button>)}
             </div>
+
             {onglet === "Disponibilités" && (a.dispos.length ? <ul className="grid gap-2 sm:grid-cols-2">{a.dispos.map((c) =>
                 <li key={c.jour} className="flex justify-between rounded-xl bg-green-50 p-3"><b>{JOURS[c.jour]}</b><span dir="ltr">{c.debut} – {c.fin}</span></li>)}</ul>
                 : <p>Horaires non renseignés.</p>)}
             {onglet === "Réalisations" && (a.photos.length ? <Vignettes photos={a.photos} /> : <p>Aucune photo pour le moment.</p>)}
+
+            {/* Les liens de l'onglet Contact */}
             {onglet === "Contact" && <div className="space-y-3">
                 {a.telephone && <a dir="ltr" className="btn2 block text-center" href={`tel:${a.telephone}`}>{a.telephone}</a>}
-                <Link to={`/app?contact=${a.id}`} className="btn block text-center">Envoyer un message</Link>
-                <Link to="/app" className="btn2 block text-center">Demander un devis</Link>
+                <Link to={`/app?contact=${a.id}`} className="btn block text-center" title="Envoyer un message"><TexteIcone icone={MessageCircle}>Envoyer un message</TexteIcone></Link>
+                <Link to="/app" className="btn2 block text-center" title="Demander un devis"><TexteIcone icone={FileText}>Demander un devis</TexteIcone></Link>
             </div>}
         </dialog>
     );
 }
-
 export function Fiche({ a }) {
     const [ouvert, setOuvert] = useState(false);
     return (
