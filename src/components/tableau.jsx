@@ -8,7 +8,7 @@ export default function Tableau({ demandes: toutes = [], user, filtre, setFiltre
     const role = user?.role;
     const [attente, setAttente] = useState(0);
     useEffect(() => { if (role === "admin") api("/admin/artisans", token).then((l) => setAttente(l.filter((a) => !a.actif && !a.bloque).length)).catch(() => { }); }, [role, token]);
-    const demandes = toutes.filter((d) => d.statut !== "prise"); // prises par un autre
+    const demandes = toutes.filter((d) => !["prise", "annulee"].includes(d.statut));
     const compte = (s) => demandes.filter((d) => d.statut === s).length;
     const notes = demandes.filter((d) => d.note);
     const total = demandes.filter((d) => d.statut === "terminee").reduce((s, d) => s + (d.prix ?? 0), 0);

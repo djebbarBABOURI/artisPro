@@ -75,6 +75,7 @@ class Action(BaseModel):
     devis_id: int | None = None
     note: int | None = Field(default=None, ge=1, le=5)
     avis: str = Field(default="", max_length=500)
+    motif: str = Field(default="", max_length=300)
 
 
 async def signaler():
@@ -156,6 +157,7 @@ async def agir(num: int, action: str, a: Action, u=Depends(auth.courant)):
         "accepter": ("client", a.rdv, lambda: services.accepter(num, u.id, date_rdv(a.rdv), a.devis_id)),
         "terminer": ("artisan", True, lambda: services.terminer(num, u.id)),
         "avis": ("client", a.note, lambda: services.noter(num, u.id, a.note, a.avis)),
+        "annuler": (u.role if u.role in ("client", "artisan") else None, True, lambda: services.annuler(num, u, a.motif)),
     }
 
     if action not in regles or regles[action][0] != u.role:

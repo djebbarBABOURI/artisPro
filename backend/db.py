@@ -15,7 +15,7 @@ from metiers import METIERS
 
 ROLES = ("client", "artisan", "admin")
 URGENCES = ("urgent", "normal")
-STATUTS = ("nouvelle", "devis", "acceptee", "terminee")
+STATUTS = ("nouvelle", "devis", "acceptee", "terminee", "annulee")
 STATUTS_ACTION = ("en_attente", "confirmee", "annulee", "echouee")
 
 
@@ -116,6 +116,8 @@ class Demande(Base):
     metier: Mapped[str]
     urgence: Mapped[str]
     statut: Mapped[str] = mapped_column(server_default="nouvelle")
+    motif: Mapped[str] = mapped_column(server_default="")
+    annulee_par: Mapped[str] = mapped_column(server_default="") 
     cree_le: Mapped[datetime] = cree_le()
 
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ClipboardList, MessageCircle } from "lucide-react";
 
 // Change quand la demande évolue : statut, nouveau devis, prix, rendez-vous ou avis
-const signature = (d) => `${d.statut}|${d.offres?.length ?? 0}|${d.prix ?? ""}|${d.rdv ?? ""}${d.note ? `|${d.note}` : ""}`;
+const signature = (d) => `${d.statut}|${d.offres?.length ?? 0}|${d.prix ?? ""}|${d.rdv ?? ""}${d.note ? `|${d.note}` : ""}${d.annulee_par ? `|${d.annulee_par}` : ""}`;
 const lireVus = (cle) => JSON.parse(localStorage.getItem(cle) || "{}");
 
 export function useNotifications({ session, api, version, demandes, vue }) {
@@ -41,6 +41,8 @@ export function useNotifications({ session, api, version, demandes, vue }) {
 const ligne = "carte flex w-full items-center gap-3 text-start";
 // Titre de la notification selon le destinataire
 function titre(d, role, statuts) {
+    if (role === "artisan" && d.statut === "annulee") return <b>Demande annulée par le client</b>;
+    if (role === "client" && d.annulee_par === "artisan") return <b>L’artisan a annulé le rendez-vous</b>;
     if (role === "artisan" && d.note) return <><b>Nouvel avis reçu</b> · <span dir="ltr">{d.note}/5</span></>;
     if (role === "client" && d.statut === "terminee" && !d.note) return <b>Travail terminé : donnez votre avis</b>;
     return <><b>{d.metier}</b> · <span>{statuts[d.statut]}</span></>;

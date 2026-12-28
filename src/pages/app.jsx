@@ -17,7 +17,7 @@ import Notifications, { useNotifications } from "../components/notifications";
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const champ = "champ";
 const bouton = "btn";
-const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée", prise: "Déjà prise" };
+const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée", prise: "Déjà prise", annulee: "Annulée" };
 const lire = (f) => Object.fromEntries(new FormData(f));
 const grandEcran = () => window.matchMedia("(min-width: 1024px)").matches;
 
@@ -75,7 +75,10 @@ function Carte({ d, role, agir, supprimer }) {
             <p data-brut className="break-words">{d.texte}</p>
             {d.statut === "prise"
                 ? <><p className="text-sm text-gray-600">{d.ville}</p><p className="rounded-xl bg-gray-100 p-2 text-sm">Un autre artisan a été choisi pour cette demande.</p></>
-                : <p className="text-sm text-gray-600">Client : {d.client}, {d.ville}{d.artisan && `. Artisan : ${d.artisan}`}</p>}
+                : <p className="text-sm text-gray-600">{d.client && `Client : ${d.client}, `}{d.ville}{d.artisan && `. Artisan : ${d.artisan}`}</p>}
+            {d.annulee_par && <p className="rounded-xl bg-red-50 p-2 text-sm text-red-700">
+                <span>{d.annulee_par === "client" ? "Annulée par le client" : "L’artisan a annulé le rendez-vous"}</span>
+                {d.motif && <span data-brut> : {d.motif}</span>}</p>}
             {d.prix && <p>Devis : {d.prix} DA. {d.detail}</p>}
             {d.rdv && <p>Rendez-vous : {d.rdv.replace("T", " à ")}</p>}
             {d.note && <p>Avis : {d.note}/5. {d.avis}</p>}
@@ -96,6 +99,11 @@ function Carte({ d, role, agir, supprimer }) {
             {role === "client" && d.statut === "terminee" && !d.note && form("avis", "Publier l’avis", <>
                 <input name="note" type="number" min="1" max="5" className={champ} placeholder="Note sur 5" aria-label="Note sur 5" required />
                 <input name="avis" className={champ} placeholder="Votre commentaire" aria-label="Votre commentaire" /></>)}
+            {((role === "client" && ["nouvelle", "devis", "acceptee"].includes(d.statut)) || (role === "artisan" && d.statut === "acceptee")) &&
+                <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (window.confirm("Confirmer l’annulation ?")) agir(d.id, "annuler", lire(e.target)); }}>
+                    <input name="motif" maxLength="300" className={champ} placeholder="Motif (facultatif)" aria-label="Motif (facultatif)" />
+                    <button className="text-red-700 underline">{role === "client" ? "Annuler la demande" : "Annuler le rendez-vous"}</button>
+                </form>}
             {role === "admin" && <button className="text-red-700 underline" onClick={() => window.confirm("Supprimer définitivement cette demande ?") && supprimer(d.id)}>Supprimer</button>}
         </li>
     );

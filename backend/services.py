@@ -37,7 +37,8 @@ def lister_demandes(u: db.User) -> list[dict]:
         repondu = select(db.Devis.demande_id).where(db.Devis.artisan_id == u.id)
         recente = (db.RendezVous.cree_le > func.now() - DELAI_PRISE) & (D.metier == u.metier) & u.actif
         prises = D.statut.in_(("acceptee", "terminee")) & (D.id.in_(repondu) | recente)
-        requete = requete.where((D.artisan_id == u.id) | ouvertes | prises)
+        annulees = (D.statut == "annulee") & D.id.in_(repondu)
+        requete = requete.where((D.artisan_id == u.id) | ouvertes | prises | annulees)
     elif u.role != "admin":
         return []
     with db.session() as s:
@@ -58,10 +59,15 @@ def lister_demandes(u: db.User) -> list[dict]:
         if ligne["rdv"] is not None:  # même format que le champ datetime-local du front
             ligne["rdv"] = ligne["rdv"].astimezone(config.FUSEAU).strftime("%Y-%m-%dT%H:%M")
 
-        if u.role == "artisan" and ligne["statut"] in ("acceptee", "terminee") and ligne["artisan_id"] != u.id:
-            # rien sur le client, le gagnant, le rendez-vous ni l'avis
-            ligne.update(statut="prise", client_id=None, client=None, artisan_id=None, artisan=None,
-                         rdv=None, note=None, avis=None)
+        if u.role == "artisan":
+            if ligne["statut"] in ("nouvelle", "devis"):
+                ligne.update(motif="", annulee_par="")
+            elif ligne["artisan_id"] != u.id:
+                # rien sur le client, le gagnant, le rendez-vous, l'avis ni le motif
+                ligne.update(client_id=None, client=None, artisan_id=None, artisan=None,
+                             rdv=None, note=None, avis=None, motif="")
+                if ligne["statut"] != "annulee":
+                    ligne.update(statut="prise", annulee_par="")
     return lignes
 
 def artisans_non_retenus(num) -> list[str]:
@@ -112,11 +118,36 @@ def accepter(num, client_id, date: datetime, devis_id=None) -> bool:
                     .where(D.artisan_id == artisan.id, D.statut == "acceptee",
                            db.RendezVous.date > date - timedelta(hours=2), db.RendezVous.date < date + timedelta(hours=2))):
             raise HTTPException(409, "L'artisan a déjà un rendez-vous à ce moment")
-        if not _changer(s, num, D.statut == "devis", D.client_id == client_id, statut="acceptee", artisan_id=artisan.id):
-            return False
+        if not _changer(s, num, D.statut == "devis", D.client_id == client_id, statut="acceptee", artisan_id=artisan.id, motif="", annulee_par=""):
+             return False
         s.add(db.RendezVous(demande_id=num, date=date))
     return True
 
+def annuler(num, u: db.User, motif="") -> bool:
+    """Le client annule sa demande ; l'artisan annule seulement le rendez-vous."""
+    D, V, R = db.Demande, db.Devis, db.RendezVous
+    motif = motif.strip()
+    with db.session() as s, s.begin():
+        if u.role == "client":
+            if not _changer(s, num, D.client_id == u.id, D.statut.in_(("nouvelle", "devis", "acceptee")),
+                            statut="annulee", motif=motif, annulee_par="client"):
+                return False
+        else:
+            if not _changer(s, num, D.artisan_id == u.id, D.statut == "acceptee",
+                            statut="nouvelle", artisan_id=None, motif=motif, annulee_par="artisan"):
+                return False
+            # son devis est retiré ; le client peut choisir parmi les autres
+            s.execute(delete(V).where(V.demande_id == num, V.artisan_id == u.id))
+            if s.scalar(select(V.id).where(V.demande_id == num).limit(1)):
+                _changer(s, num, statut="devis")
+        s.execute(delete(R).where(R.demande_id == num))
+    return True
+
+
+def artisans_ayant_repondu(num) -> list[str]:
+    V, U = db.Devis, db.User
+    with db.session() as s:
+        return list(s.scalars(select(U.email).join(V, V.artisan_id == U.id).where(V.demande_id == num, U.actif)))
 
 def terminer(num, artisan_id) -> bool:
     D = db.Demande

@@ -6,7 +6,7 @@ const OUTILS = {
     mes_demandes: "Consultation de vos demandes",
     creer_demande: "Préparation de la demande",
 };
-const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée", prise: "Déjà prise" };
+const STATUT = { nouvelle: "En attente d’un devis", devis: "Devis reçu", acceptee: "Rendez-vous fixé", terminee: "Terminée", prise: "Déjà prise", annulee: "Annulée" };
 const bouton = "rounded-md bg-[#ffa800] px-4 py-2 text-white disabled:opacity-50";
 
 function Proposition({ p, decider }) {

@@ -43,6 +43,19 @@ def envoyer(destinataire, sujet, texte):
 
     threading.Thread(target=partir, daemon=True).start()
 
+def prevenir_annulation(num):
+    """Le motif reste dans l'application : aucun texte libre dans les e-mails."""
+    with db.session() as s:
+        d = s.get(db.Demande, num)
+        client = d and s.get(db.User, d.client_id)
+    if not d:
+        return
+    if d.annulee_par == "artisan":
+        informer(client.email, num, "L'artisan a annulé le rendez-vous", "ألغى الحرفي الموعد")
+    else:
+        for email in services.artisans_ayant_repondu(num):
+            informer(email, num, "Le client a annulé la demande", "ألغى الزبون الطلب")
+
 def informer(email, num, fr, ar):
     envoyer(email, f"ArtisPro : {fr}", f"{fr} (demande n° {num}).\n{ar}\n\n{config.APP_URL}/app")
 
@@ -54,6 +67,9 @@ def prevenir(num, action):
         "terminer": ("client_id", "Travail terminé : donnez votre avis", "انتهى العمل: قيّم الحرفي"),
         "avis": ("artisan_id", "Un client a publié un avis sur votre travail", "نشر زبون تقييما لعملك"),
     }
+    if action == "annuler":
+        prevenir_annulation(num)
+        return
     if action not in messages:
         return
     champ, fr, ar = messages[action]
