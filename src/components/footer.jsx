@@ -129,8 +129,8 @@ function Footer() {
                 {/* Copyright */}
                 <div className="mt-16 pt-6 text-center">
                     <p className="text-xs sm:text-sm text-[#0f2340]/60">
-                        © {new Date().getFullYear()} ArtisPro.
-                        Tous droits réservés.
+                        © {new Date().getFullYear()} ArtisPro.{" "}
+                        <span>Tous droits réservés.</span>
                     </p>
 
                     <p className="mt-2 text-xs text-[#0f2340]/45">

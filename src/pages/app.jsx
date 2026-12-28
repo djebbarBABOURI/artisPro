@@ -2,6 +2,7 @@ import { useMetiers } from "../components/metiers";
 import { locale } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AuthModal from "../components/AuthModal";
+import NonConnecte from "./nonconnecte";
 import MenuLateral from "../components/menuLateral";
 import { useNavigate } from "react-router-dom";
 import EspaceDemandes from "../components/demandes";
@@ -29,19 +30,6 @@ async function api(chemin, token, corps, method = corps ? "POST" : "GET") {
     const data = await r.json();
     if (!r.ok) throw Object.assign(new Error(typeof data.detail === "string" ? data.detail : "Vérifiez les champs saisis."), { status: r.status });
     return data;
-}
-
-function Acces({ onOk }) {
-    const [mode, setMode] = useState("connexion"); // la fenêtre s’ouvre dès qu’il faut un compte
-    return (
-        <section className="carte mx-auto max-w-md space-y-3 text-center">
-            <h2 className="text-2xl font-bold">Votre espace ArtisPro</h2>
-            <p className="text-gray-600">Connectez-vous pour suivre vos demandes, devis et rendez-vous.</p>
-            <button className="btn me-2" onClick={() => setMode("connexion")}>Connexion</button>
-            <button className="btn2" onClick={() => setMode("inscription")}>Inscription</button>
-            <AuthModal mode={mode} setMode={setMode} onOk={onOk} />
-        </section>
-    );
 }
 
 function Nouvelle({ diag, analyser, creer }) {
@@ -185,7 +173,7 @@ export default function Application() {
             </nav>}
         </section>
     );
-
+    if (!session) return <NonConnecte erreur={erreur} onOk={garder} />;
     return (
         <div className={`coque min-h-screen bg-[#fafafa] text-[#0f2340] ${session && !menuOuvert ? "coque-reduite" : ""}`}>
             <MenuLateral session={session} avatar={avatar} vue={vue} ouvert={menuOuvert}
@@ -200,16 +188,15 @@ export default function Application() {
                         analyser={(texte) => ws.current?.readyState === 1 && ws.current.send(JSON.stringify({ texte }))}
                         creer={(d, f) => faire(api("/demandes", token, d).then(() => { f.reset(); setDiag(null); }))} />
                 </div> : null} />}
-                {!session ? <Acces onOk={garder} />
-                    : vue === "demandes" ? null
-                        : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
-                            : vue === "messages" ? <Messages key={`${token}-${contactChoisi}`} api={api} token={token} version={version} initial={contactChoisi} onContacts={notifs.setContacts} />
-                                : vue === "notifications" ? <Notifications liste={notifs.liste} nonLus={notifs.nonLus} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} /> : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
-                                    : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
-                                        : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
-                                            : <>
-                                                <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
-                                            </>}
+                {vue === "demandes" ? null
+                    : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
+                        : vue === "messages" ? <Messages key={`${token}-${contactChoisi}`} api={api} token={token} version={version} initial={contactChoisi} onContacts={notifs.setContacts} />
+                            : vue === "notifications" ? <Notifications liste={notifs.liste} nonLus={notifs.nonLus} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} /> : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
+                                : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
+                                    : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
+                                        : <>
+                                            <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
+                                        </>}
             </main>
         </div>
     );
