@@ -198,13 +198,12 @@ export default function Application() {
                     : vue === "demandes" ? null
                         : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
                             : vue === "messages" ? <Messages key={`${token}-${contactChoisi}`} api={api} token={token} version={version} initial={contactChoisi} onContacts={notifs.setContacts} />
-                                : vue === "notifications" ? <Notifications nouvelles={notifs.nouvelles} nonLus={notifs.nonLus} statuts={STATUT} role={role} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} />
-                                    : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
-                                        : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
-                                            : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
-                                                : <>
-                                                    <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
-                                                </>}
+                                : vue === "notifications" ? <Notifications liste={notifs.liste} nonLus={notifs.nonLus} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} /> : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
+                                    : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
+                                        : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
+                                            : <>
+                                                <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
+                                            </>}
             </main>
         </div>
     );

@@ -20,6 +20,7 @@ import config
 import db
 import services
 import courriel
+import notifications
 from ml import diagnostiquer
 from metiers import METIERS as LISTE_METIERS
 
@@ -137,7 +138,7 @@ async def creer(d: Demande, u=Depends(auth.courant)):
         d.metier,
         urgence
     )
-
+    await run_in_threadpool(notifications.creer, num, "nouvelle")
     await signaler()
     return {"id": num, "urgence": urgence}
 
@@ -170,6 +171,7 @@ async def agir(num: int, action: str, a: Action, u=Depends(auth.courant)):
 
     if not await run_in_threadpool(operation):
         raise HTTPException(409, "Cette demande n'est plus disponible")
+    await run_in_threadpool(notifications.creer, num, action)
     await run_in_threadpool(courriel.prevenir, num, action)
     await signaler()
     return {"ok": True}
@@ -200,6 +202,7 @@ def avis():
 
 app.include_router(comptes.routeur(notifier))
 app.include_router(galerie.router)
+app.include_router(notifications.router)
 app.include_router(courriel.router)
 courriel.apres_reinitialisation = lambda email: echecs.pop(email, None)
 

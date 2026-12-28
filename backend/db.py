@@ -125,7 +125,15 @@ def vers_demande():
     """Au plus un devis, un rendez-vous et un avis par demande (unique)."""
     return mapped_column(ForeignKey("demandes.id", ondelete="CASCADE"), unique=True)
 
-
+class Notification(Base):
+    __tablename__ = "notifications"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    demande_id: Mapped[int] = mapped_column(ForeignKey("demandes.id", ondelete="CASCADE"))
+    genre: Mapped[str]
+    lu: Mapped[bool] = mapped_column(server_default="false")
+    cree_le: Mapped[datetime] = cree_le()
+    
 class Devis(Base):
     __tablename__ = "devis"
     __table_args__ = (CheckConstraint("prix > 0", name="prix"),

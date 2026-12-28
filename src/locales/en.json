@@ -316,5 +316,15 @@
     "Déjà prise": "Already taken",
     "Un autre artisan a été choisi pour cette demande.": "Another tradesperson was chosen for this request.",
     "Nouvel avis reçu": "New review received",
-    "Travail terminé : donnez votre avis": "Job done: leave your review"
+    "Travail terminé : donnez votre avis": "Job done: leave your review",
+    "Annulée": "Cancelled",
+    "Annulée par le client": "Cancelled by the client",
+    "L’artisan a annulé le rendez-vous": "The tradesperson cancelled the appointment",
+    "Demande annulée par le client": "Request cancelled by the client",
+    "Motif (facultatif)": "Reason (optional)",
+    "Annuler la demande": "Cancel request",
+    "Annuler le rendez-vous": "Cancel appointment",
+    "Votre devis a été accepté": "Your quote was accepted",
+    "Demande prise par un autre artisan": "Request taken by another tradesperson",
+    "Demande de nouveau disponible": "Request available again"
 }

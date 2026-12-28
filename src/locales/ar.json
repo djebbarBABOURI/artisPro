@@ -317,5 +317,15 @@
     "Déjà prise": "تم أخذه",
     "Un autre artisan a été choisi pour cette demande.": "تم اختيار حرفي آخر لهذا الطلب.",
     "Nouvel avis reçu": "وصلك تقييم جديد",
-    "Travail terminé : donnez votre avis": "انتهى العمل: قيّم الحرفي"
+    "Travail terminé : donnez votre avis": "انتهى العمل: قيّم الحرفي",
+    "Annulée": "ملغى",
+    "Annulée par le client": "ألغاه الزبون",
+    "L’artisan a annulé le rendez-vous": "ألغى الحرفي الموعد",
+    "Demande annulée par le client": "ألغى الزبون الطلب",
+    "Motif (facultatif)": "السبب (اختياري)",
+    "Annuler la demande": "إلغاء الطلب",
+    "Annuler le rendez-vous": "إلغاء الموعد",
+    "Votre devis a été accepté": "تم قبول عرضك",
+    "Demande prise par un autre artisan": "أخذ حرفي آخر الطلب",
+    "Demande de nouveau disponible": "الطلب متاح من جديد"
 }
