@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Avatar, PhotoProfil } from "./galerie";
 import { JOURS } from "./calendrier";
 import Pagine from "./pages";
+import Barre, { contient } from "./barre";
 
 export function Compte({ api, token, onMaj, demandes = [] }) {
     const [p, setP] = useState(null);
@@ -100,11 +101,21 @@ export function Validation({ api, token }) {
     const charger = () => api("/admin/artisans", token).then(setListe).catch((e) => setErreur(e.message));
     const agir = (chemin) => api(chemin, token, null, "POST").then(charger).catch((e) => setErreur(e.message));
     useEffect(() => { charger(); }, [token]);
+    const [texte, setTexte] = useState("");
+    const [role, setRole] = useState("");
+    const [etat, setEtat] = useState("");
+    const etatDe = (a) => (a.bloque ? "bloque" : a.actif ? "actif" : "attente");
+    const vus = liste.filter((a) => (!role || a.role === role) && (!etat || etatDe(a) === etat) && contient(texte, a.nom, a.email, a.ville, a.metier));
     return (
         <section className="space-y-3">
             <h1 className="text-2xl font-bold">Comptes</h1>
             {erreur && <p role="alert">{erreur}</p>}
-            <Pagine items={liste} parPage={8}>{(visibles) => <ul className="space-y-2">{visibles.map((a) => (
+            <Barre texte={texte} setTexte={setTexte} placeholder="Rechercher un nom, un e-mail, une ville" filtres={[
+                { nom: "Tous les rôles", valeur: role, changer: setRole, options: [["client", "Client"], ["artisan", "Artisan"]] },
+                { nom: "Tous les états", valeur: etat, changer: setEtat, options: [["actif", "Actif"], ["attente", "En attente"], ["bloque", "Bloqué"]] },
+            ]} />
+            {!vus.length && <p className="carte text-center text-gray-500">Aucun résultat.</p>}
+            <Pagine key={`${texte}|${role}|${etat}`} items={vus} parPage={8}>{(visibles) => <ul className="space-y-2">{visibles.map((a) => (
 
                 <li key={a.id} className="carte flex flex-wrap items-center gap-2">
                     <span data-brut className="me-auto"><b>{a.nom}</b> · {a.email}</span>

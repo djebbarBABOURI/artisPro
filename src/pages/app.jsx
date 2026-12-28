@@ -1,7 +1,6 @@
 import { useMetiers } from "../components/metiers";
 import { locale } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
-import AuthModal from "../components/AuthModal";
 import NonConnecte from "./nonconnecte";
 import MenuLateral from "../components/menuLateral";
 import { useNavigate } from "react-router-dom";
@@ -13,6 +12,7 @@ import Tableau from "../components/tableau";
 import { Guide, Reservation } from "../components/extras";
 import Assistant from "../components/chat/Assistant";
 import Pagine from "../components/pages";
+import Barre from "../components/barre";
 import Notifications, { useNotifications } from "../components/notifications";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
@@ -117,6 +117,8 @@ export default function Application() {
 
     const [filtre, setFiltre] = useState("");
     const [recherche, setRecherche] = useState("");
+    const [urgence, setUrgence] = useState("");
+    const [metierFiltre, setMetierFiltre] = useState("");
     const [contact] = useState(() => Number(new URLSearchParams(window.location.search).get("contact")) || null);
     const [vue, setVue] = useState(contact ? "messages" : "tableau");
     const [version, setVersion] = useState(0);
@@ -131,7 +133,7 @@ export default function Application() {
     const notifs = useNotifications({ session, api, version, demandes, vue });
     const ouvrirMessage = (id) => { choisirVue("messages"); setContactChoisi(id); };
     const [page, setPage] = useState(0);
-    useEffect(() => { setPage(0); }, [filtre, recherche]);
+    useEffect(() => { setPage(0); }, [filtre, recherche, urgence, metierFiltre]);
     const [avatar, setAvatar] = useState(null);
     const garder = (s) => { s ? sessionStorage.setItem("artispro", JSON.stringify(s)) : sessionStorage.removeItem("artispro"); setSession(s); setErreur(""); setDemandes([]); setDiag(null); setSucces(""); setChargement(true); };
     const echec = (e) => {
@@ -154,13 +156,17 @@ export default function Application() {
 
     useEffect(() => { setAvatar(null); if (token) api("/moi", token).then((u) => setAvatar(u.avatar)).catch(() => { }); }, [token]);
     const role = session?.user.role;
-    const vues = demandes.filter((d) => (!filtre || d.statut === filtre) && `${d.texte} ${d.ville} ${d.metier} ${d.client} ${d.artisan ?? ""}`.toLowerCase().includes(recherche.toLowerCase()));
+    const vues = demandes.filter((d) => (!filtre || d.statut === filtre) && (!urgence || d.urgence === urgence) && (!metierFiltre || d.metier === metierFiltre) && `${d.texte} ${d.ville} ${d.metier} ${d.client ?? ""} ${d.artisan ?? ""}`.toLowerCase().includes(recherche.toLowerCase()));
     const pages = Math.ceil(vues.length / 2);
     if (page && page >= pages) setPage(Math.max(0, pages - 1));
     const suivi = !session ? null : (
         <section id="suivi" className="space-y-3">
             <h2 className="text-xl font-bold">Demandes ({demandes.length})</h2>
-            <input type="search" className="champ" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher un problème, une ville, un nom" aria-label="Rechercher" />
+            <Barre texte={recherche} setTexte={setRecherche} placeholder="Rechercher un problème, une ville, un nom" filtres={[
+                { nom: "Tous les statuts", valeur: filtre, changer: setFiltre, options: Object.entries(STATUT) },
+                { nom: "Toutes les urgences", valeur: urgence, changer: setUrgence, options: [...new Set(demandes.map((d) => d.urgence))].map((u) => [u, u]) },
+                { nom: "Tous les métiers", valeur: metierFiltre, changer: setMetierFiltre, options: [...new Set(demandes.map((d) => d.metier))].map((m) => [m, m]) },
+            ]} />
             {chargement ? <p className="carte text-gray-500">Chargement des demandes…</p>
                 : !vues.length && <p className="carte text-center text-gray-500">{demandes.length ? "Aucun résultat. Retirez le filtre ou la recherche." : "Aucune demande pour le moment. Elles apparaîtront ici."}</p>}
             <ul className="space-y-3">{vues.slice(page * 2, page * 2 + 2).map((d) => <Carte key={d.id} d={d} role={role}
@@ -173,7 +179,9 @@ export default function Application() {
             </nav>}
         </section>
     );
+
     if (!session) return <NonConnecte erreur={erreur} onOk={garder} />;
+
     return (
         <div className={`coque min-h-screen bg-[#fafafa] text-[#0f2340] ${session && !menuOuvert ? "coque-reduite" : ""}`}>
             <MenuLateral session={session} avatar={avatar} vue={vue} ouvert={menuOuvert}
@@ -189,14 +197,15 @@ export default function Application() {
                         creer={(d, f) => faire(api("/demandes", token, d).then(() => { f.reset(); setDiag(null); }))} />
                 </div> : null} />}
                 {vue === "demandes" ? null
-                    : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
-                        : vue === "messages" ? <Messages key={`${token}-${contactChoisi}`} api={api} token={token} version={version} initial={contactChoisi} onContacts={notifs.setContacts} />
-                            : vue === "notifications" ? <Notifications liste={notifs.liste} nonLus={notifs.nonLus} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} /> : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
-                                : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
-                                    : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
-                                        : <>
-                                            <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
-                                        </>}
+                        : vue === "calendrier" ? <Calendrier demandes={demandes} api={api} token={token} />
+                            : vue === "messages" ? <Messages key={`${token}-${contactChoisi}`} api={api} token={token} version={version} initial={contactChoisi} onContacts={notifs.setContacts} />
+                                : vue === "notifications" ? <Notifications liste={notifs.liste} nonLus={notifs.nonLus} ouvrirDemandes={() => choisirVue("demandes")} ouvrirMessage={ouvrirMessage} />
+                                    : vue === "stats" && role === "admin" ? <Statistiques api={api} token={token} />
+                                        : vue === "compte" ? <div className="compte"><Compte demandes={demandes} api={api} token={token} onMaj={(u) => { setAvatar(u.avatar); const s = { token, user: { ...session.user, nom: u.nom, ville: u.ville } }; sessionStorage.setItem("artispro", JSON.stringify(s)); setSession(s); }} />{role === "artisan" && <Realisations api={api} token={token} />}</div>
+                                            : vue === "artisans" && role === "admin" ? <Validation api={api} token={token} />
+                                                : <>
+                                                    <Tableau demandes={demandes} user={session.user} filtre={filtre} setFiltre={(s) => { setFiltre(s); if (s) setVue("demandes"); }} aller={setVue} api={api} token={token} />
+                                                </>}
             </main>
         </div>
     );
