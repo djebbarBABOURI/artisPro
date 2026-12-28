@@ -327,5 +327,9 @@
     "Annuler le rendez-vous": "إلغاء الموعد",
     "Votre devis a été accepté": "تم قبول عرضك",
     "Demande prise par un autre artisan": "أخذ حرفي آخر الطلب",
-    "Demande de nouveau disponible": "الطلب متاح من جديد"
+    "Demande de nouveau disponible": "الطلب متاح من جديد",
+    "Un devis a été modifié": "تم تعديل عرض سعر",
+    "Un devis a été retiré": "تم سحب عرض سعر",
+    "Modifier le devis": "تعديل العرض",
+    "Retirer le devis": "سحب العرض"
 }

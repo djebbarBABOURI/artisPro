@@ -25,6 +25,10 @@ def creer(num, action):
             envois = dict.fromkeys(metier | set(admins), "nouvelle")
         elif action == "devis":
             envois = {d.client_id: "devis"}
+        elif action == "modifier":
+            envois = {d.client_id: "devis_modifie"}
+        elif action == "retirer":
+            envois = {d.client_id: "devis_retire"}
         elif action == "accepter":
             envois = dict.fromkeys(metier | repondu, "prise")
             envois[d.artisan_id] = "acceptee"

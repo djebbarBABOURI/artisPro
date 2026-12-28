@@ -66,6 +66,8 @@ def prevenir(num, action):
         "accepter": ("artisan_id", "Un client a accepté votre devis et fixé un rendez-vous", "قبل زبون عرضك وحدد موعدا"),
         "terminer": ("client_id", "Travail terminé : donnez votre avis", "انتهى العمل: قيّم الحرفي"),
         "avis": ("artisan_id", "Un client a publié un avis sur votre travail", "نشر زبون تقييما لعملك"),
+        "modifier": ("client_id", "Un devis a été modifié", "تم تعديل عرض سعر"),
+        "retirer": ("client_id", "Un devis a été retiré", "تم سحب عرض سعر"),
     }
     if action == "annuler":
         prevenir_annulation(num)

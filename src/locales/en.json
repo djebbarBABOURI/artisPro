@@ -326,5 +326,9 @@
     "Annuler le rendez-vous": "Cancel appointment",
     "Votre devis a été accepté": "Your quote was accepted",
     "Demande prise par un autre artisan": "Request taken by another tradesperson",
-    "Demande de nouveau disponible": "Request available again"
+    "Demande de nouveau disponible": "Request available again",
+    "Un devis a été modifié": "A quote was updated",
+    "Un devis a été retiré": "A quote was withdrawn",
+    "Modifier le devis": "Update quote",
+    "Retirer le devis": "Withdraw quote"
 }

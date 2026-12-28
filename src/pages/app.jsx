@@ -85,6 +85,12 @@ function Carte({ d, role, agir, supprimer }) {
             {role === "artisan" && ["nouvelle", "devis"].includes(d.statut) && !d.prix && form("devis", "Envoyer le devis", <>
                 <input name="prix" type="number" min="1" className={champ} placeholder="Prix en DA" aria-label="Prix en DA" required />
                 <input name="detail" className={champ} placeholder="Ce qui est inclus" aria-label="Ce qui est inclus" /></>)}
+            {role === "artisan" && d.statut === "devis" && d.prix && <>
+                {form("modifier", "Modifier le devis", <>
+                    <input name="prix" type="number" min="1" step="any" defaultValue={d.prix} className={champ} placeholder="Prix en DA" aria-label="Prix en DA" required />
+                    <input name="detail" maxLength="500" defaultValue={d.detail} className={champ} placeholder="Ce qui est inclus" aria-label="Ce qui est inclus" /></>)}
+                <button type="button" className="text-red-700 underline" onClick={() => window.confirm("Retirer votre devis ?") && agir(d.id, "retirer", {})}>Retirer le devis</button>
+            </>}
             {role === "client" && d.statut === "devis" && d.offres.length > 0 && <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); agir(d.id, "accepter", lire(e.target)); }}>
                 <fieldset className="space-y-1"><legend className="font-semibold">Choisissez un devis ({d.offres.length})</legend>
                     {d.offres.map((o) => <label key={o.id} className="flex gap-2 rounded-xl border border-gray-200 p-2 has-checked:border-[#ffa800] has-checked:bg-amber-50">

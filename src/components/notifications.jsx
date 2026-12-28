@@ -51,6 +51,8 @@ const TITRES = {
     annulee_client: "Demande annulée par le client",
     annulee_artisan: "L’artisan a annulé le rendez-vous",
     rouverte: "Demande de nouveau disponible",
+    devis_modifie: "Un devis a été modifié",
+    devis_retire: "Un devis a été retiré",
 };
 
 export default function Notifications({ liste, nonLus, ouvrirDemandes, ouvrirMessage }) {

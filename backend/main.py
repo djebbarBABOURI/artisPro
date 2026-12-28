@@ -159,6 +159,8 @@ async def agir(num: int, action: str, a: Action, u=Depends(auth.courant)):
         "terminer": ("artisan", True, lambda: services.terminer(num, u.id)),
         "avis": ("client", a.note, lambda: services.noter(num, u.id, a.note, a.avis)),
         "annuler": (u.role if u.role in ("client", "artisan") else None, True, lambda: services.annuler(num, u, a.motif)),
+        "modifier": ("artisan", a.prix, lambda: services.modifier_devis(num, u, a.prix, a.detail)),
+        "retirer": ("artisan", True, lambda: services.modifier_devis(num, u)),
     }
 
     if action not in regles or regles[action][0] != u.role:

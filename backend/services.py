@@ -96,6 +96,23 @@ def envoyer_devis(num, artisan: db.User, prix, detail) -> bool:
         return False
     return True
 
+def modifier_devis(num, artisan: db.User, prix=None, detail="") -> bool:
+    """Modifie son devis, ou le retire si prix vaut None, tant que rien n'est accepté."""
+    D, V = db.Demande, db.Devis
+    if not artisan.actif:
+        return False
+    with db.session() as s, s.begin():
+        # verrouille la demande : le client ne peut pas accepter en même temps
+        if not _changer(s, num, D.statut == "devis", statut="devis"):
+            return False
+        if s.scalar(delete(V).where(V.demande_id == num, V.artisan_id == artisan.id).returning(V.id)) is None:
+            return False
+        if prix is not None:
+            # nouveau numéro : l'ancienne version ne peut plus être acceptée
+            s.add(V(demande_id=num, artisan_id=artisan.id, prix=prix, detail=detail))
+        elif not s.scalar(select(V.id).where(V.demande_id == num).limit(1)):
+            _changer(s, num, statut="nouvelle")
+    return True
 
 def accepter(num, client_id, date: datetime, devis_id=None) -> bool:
     D, V = db.Demande, db.Devis
@@ -103,6 +120,7 @@ def accepter(num, client_id, date: datetime, devis_id=None) -> bool:
     if local <= datetime.now(config.FUSEAU):
         raise HTTPException(422, "Choisissez une date à venir")
     with db.session() as s, s.begin():
+        s.execute(select(D.id).where(D.id == num).with_for_update())  # aucun devis ne change pendant le choix
         choix = select(V).where(V.demande_id == num)
         offres = s.scalars(choix.where(V.id == devis_id) if devis_id else choix).all()
         if len(offres) != 1:
