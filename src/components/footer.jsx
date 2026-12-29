@@ -113,7 +113,7 @@ function Footer() {
                         </p>
 
                         <a
-                            href="/app"
+                            href="/contact"
                             className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ffa800] text-[#0f2340] px-6 py-3 text-sm font-bold shadow-lg shadow-[#ffa800]/20 hover:bg-[#ffba33] hover:-translate-y-1 transition-all duration-300"
                         >
                             Écrire à l'administrateur

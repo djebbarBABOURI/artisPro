@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 import auth
 import chat
 import comptes
+import contact
 import galerie
 import regles
 import time
@@ -205,6 +206,7 @@ def avis():
 app.include_router(comptes.routeur(notifier))
 app.include_router(galerie.router)
 app.include_router(notifications.router)
+app.include_router(contact.router)
 app.include_router(courriel.router)
 courriel.apres_reinitialisation = lambda email: echecs.pop(email, None)
 

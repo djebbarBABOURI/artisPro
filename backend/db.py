@@ -133,7 +133,28 @@ class Notification(Base):
     genre: Mapped[str]
     lu: Mapped[bool] = mapped_column(server_default="false")
     cree_le: Mapped[datetime] = cree_le()
-    
+
+
+class Contact(Base):
+    __tablename__ = "contacts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nom: Mapped[str]
+    email: Mapped[str]
+    sujet: Mapped[str]
+    message: Mapped[str]
+    reponse: Mapped[str] = mapped_column(server_default="")
+    code_hash: Mapped[str] = mapped_column(server_default="")
+    traite: Mapped[bool] = mapped_column(server_default="false")
+    cree_le: Mapped[datetime] = cree_le()
+
+class ContactPiece(Base):
+    __tablename__ = "contact_pieces"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    contact_id: Mapped[int] = mapped_column(ForeignKey("contacts.id", ondelete="CASCADE"), index=True)
+    nom: Mapped[str]
+    type: Mapped[str]
+    donnees: Mapped[bytes]
+
 class Devis(Base):
     __tablename__ = "devis"
     __table_args__ = (CheckConstraint("prix > 0", name="prix"),

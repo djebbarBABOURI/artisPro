@@ -2,6 +2,7 @@ import { useMetiers } from "./metiers";
 import { useEffect, useRef, useState } from "react";
 import { LogIn, UserPlus, X } from "lucide-react";
 import TexteIcone from "./texteIcone";
+import { Link } from "react-router-dom";
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export default function AuthModal({ mode, setMode, onOk }) {
@@ -37,7 +38,10 @@ export default function AuthModal({ mode, setMode, onOk }) {
             if (data.attente) { window.alert("Compte créé. Un administrateur doit le valider avant votre première connexion."); setMode(null); return; }
             setTimeout(() => onOk(data), 700);
         } catch (err) {
-            setErreurs({ global: err instanceof TypeError ? "Serveur injoignable. Réessayez dans un instant." : err.message });
+            setErreurs({
+                global: err instanceof TypeError ? "Serveur injoignable. Réessayez dans un instant." : err.message,
+                contact: /administrateur/.test(err.message) && d.email
+            });
             setEtat("");
         }
     };
@@ -73,7 +77,10 @@ export default function AuthModal({ mode, setMode, onOk }) {
                     {champ("email", "Adresse e-mail", { type: "email", placeholder: "E-mail", autoComplete: "email" })}
                     {champ("mdp", "Mot de passe", { type: voir ? "text" : "password", placeholder: "Mot de passe", maxLength: 100, autoComplete: nouveau ? "new-password" : "current-password" })}
                     <label className="flex gap-2 text-sm"><input type="checkbox" checked={voir} onChange={(e) => setVoir(e.target.checked)} />Afficher le mot de passe</label>
-                    {erreurs.global && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{erreurs.global}</p>}
+                    {erreurs.global && <div role="alert" className="space-y-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+                        <p>{erreurs.global}</p>
+                        {erreurs.contact && <Link to="/contact" state={{ email: erreurs.contact, sujet: "Accès à mon compte" }} onClick={fermer} className="inline-block font-bold underline">Contacter l’administrateur</Link>}
+                    </div>}
                     {etat === "ok" && <p role="status" className="rounded-xl bg-green-50 p-3 text-sm text-green-800">{nouveau ? "Compte créé." : "Connexion réussie."}</p>}
                     <button className="btn w-full" disabled={!!etat} title={nouveau ? "Créer le compte" : "Se connecter"}>
                         {etat === "envoi" ? "Patientez…" : <TexteIcone icone={nouveau ? UserPlus : LogIn}>{nouveau ? "Créer le compte" : "Se connecter"}</TexteIcone>}

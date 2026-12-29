@@ -5,7 +5,7 @@ import Recherche from './pages/recherche'
 import Application from './pages/app'
 import MotDePasse from "./pages/motdepasse";
 import Introuvable from "./pages/introuvable";
-
+import Contact from './pages/contact'
 function App() {
     return (
         <Routes>
@@ -13,6 +13,7 @@ function App() {
             <Route path="/artisans" element={<Recherche />} />
             <Route path="/mot-de-passe" element={<MotDePasse />} />
             <Route path="/app" element={<Application />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Introuvable />} />
         </Routes>
     )

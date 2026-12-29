@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bell, CalendarDays, ChartColumn, ClipboardList, LayoutDashboard, LogOut, Menu, MessageCircle, Users, X } from "lucide-react";
+import { Bell, CalendarDays, ChartColumn, ClipboardList, LayoutDashboard, LogOut, Menu, MessageCircle, Users, X, LifeBuoy } from "lucide-react";
 import Logo from "./logo";
 import { Avatar } from "./galerie";
 import logoCourt from "../assets/artispro-sombreShort.png";
@@ -11,7 +11,7 @@ const LIENS = [
     ["messages", "Messages", MessageCircle],
     ["notifications", "Notifications", Bell],
 ];
-const LIENS_ADMIN = [["artisans", "Comptes", Users], ["stats", "Statistiques", ChartColumn]];
+const LIENS_ADMIN = [["artisans", "Comptes", Users], ["stats", "Statistiques", ChartColumn], ["support", "Support", LifeBuoy]];
 
 export default function MenuLateral({ session, avatar, vue, ouvert, basculer, choisir, deconnecter, compteurs = {} }) {
     const reduit = !!session && !ouvert;
