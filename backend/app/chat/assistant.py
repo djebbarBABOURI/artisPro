@@ -6,12 +6,12 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi.concurrency import run_in_threadpool
 
-import db
-import llm
-import mcp_client
-import regles
-import services
-from ml import diagnostiquer
+import app.core.db as db
+import app.chat.llm as llm
+import app.chat.mcp_client as mcp_client
+import app.chat.regles as regles
+import app.services.services as services
+from ml.ml import diagnostiquer
 
 MAX_OUTILS = 4
 MAX_HISTORIQUE = 6

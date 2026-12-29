@@ -9,11 +9,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-import auth
-import config
-import courriel
-import db
-import galerie
+import app.core.auth as auth
+import app.core.config as config
+import app.services.courriel as courriel
+import app.core.db as db
+import app.routes.galerie as galerie
 
 C, P = db.Contact, db.ContactPiece
 MAX_OCTETS = 2 * 1024 * 1024

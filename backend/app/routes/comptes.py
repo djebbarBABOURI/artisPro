@@ -6,11 +6,11 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-import auth
-import courriel
-import db
-from metiers import METIERS
-import galerie
+import app.core.auth as auth
+import app.services.courriel as courriel
+import app.core.db as db
+from app.core.metiers import METIERS
+import app.routes.galerie as galerie
 
 U, M = db.User, db.Message
 CHAMPS = ("id", "nom", "email", "role", "metier", "ville", "telephone", "description", "actif", "dispos", "bloque")

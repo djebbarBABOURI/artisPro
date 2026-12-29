@@ -7,9 +7,9 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import aliased
 
-import config
-import db
-import galerie
+import app.core.config as config
+import app.core.db as db
+import app.routes.galerie as galerie
 DELAI_PRISE = timedelta(days=30)
 def creer_demande(client_id, texte, ville, metier, urgence) -> int:
     with db.session() as s, s.begin():

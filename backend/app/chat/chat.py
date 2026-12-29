@@ -7,11 +7,11 @@ from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisco
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import func, select, update
 
-import assistant
-import auth
-import db
-import llm
-import mcp_client
+import app.chat.assistant as assistant
+import app.core.auth as auth
+import app.core.db as db
+import app.chat.llm as llm
+import app.chat.mcp_client as mcp_client
 
 journal = logging.getLogger("artispro.chat")
 

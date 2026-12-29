@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import Depends, Header, HTTPException
 from sqlalchemy import delete, func, select
 
-import db
+import app.core.db as db
 
 DUREE = timedelta(hours=24)
 

@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy import select, update
 
-import auth
-import db
+import app.core.auth as auth
+import app.core.db as db
 
 N = db.Notification
 router = APIRouter()

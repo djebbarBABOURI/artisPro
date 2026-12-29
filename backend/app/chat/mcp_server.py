@@ -8,10 +8,10 @@ from typing import Any, Literal
 
 import httpx
 from mcp.server.fastmcp import FastMCP
-import regles
+import app.chat.regles as regles
 
-import ml
-from metiers import METIERS
+import ml.ml as ml
+from app.core.metiers import METIERS
 
 mcp = FastMCP("artispro", log_level="WARNING")
 API = os.getenv("ARTISPRO_API", "http://127.0.0.1:8000")

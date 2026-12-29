@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 
-DOSSIER = Path(__file__).parent
+DOSSIER = Path(__file__).resolve().parents[2]
 load_dotenv(DOSSIER / ".env", encoding="utf-8-sig")  # tolère le BOM du Bloc-notes
 
 

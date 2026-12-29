@@ -1,5 +1,5 @@
 import asyncio
-import mcp_client
+import app.chat.mcp_client as mcp_client
 
 
 async def main():

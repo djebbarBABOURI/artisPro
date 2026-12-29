@@ -10,8 +10,8 @@ from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, MetaData, N
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-import config
-from metiers import METIERS
+import app.core.config as config
+from app.core.metiers import METIERS
 
 ROLES = ("client", "artisan", "admin")
 URGENCES = ("urgent", "normal")

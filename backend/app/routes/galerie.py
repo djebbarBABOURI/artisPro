@@ -4,8 +4,8 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import delete, func, select
 
-import auth
-import db
+import app.core.auth as auth
+import app.core.db as db
 
 MAX_OCTETS = 2 * 1024 * 1024
 router = APIRouter()

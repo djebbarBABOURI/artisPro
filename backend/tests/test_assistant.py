@@ -132,7 +132,7 @@ def test_exemple_meme_si_le_modele_n_appelle_rien_puis_ville(base):
 
 
 def test_question_apres_ville_demandee_n_est_pas_une_ville(base):
-    from regles import ville_repondue
+    from app.chat.regles import ville_repondue
     assert ville_repondue("à Tizi Ouzou") == "Tizi Ouzou" and ville_repondue("Oran") == "Oran"
     assert not any(map(ville_repondue, ["merci", "Merci", "liste mes demandes", "c'est combien ?", "oui"]))
 
@@ -194,7 +194,7 @@ def test_double_confirmation_meme_simultanee(base):
 
 
 def test_confirmation_expiree_apres_dix_minutes(base):
-    import db
+    import app.core.db as db
     client = jeton("client")
     p = proposer(base, client)
     restant = datetime.fromisoformat(p["expire_le"]) - datetime.now(timezone.utc)
@@ -222,7 +222,7 @@ def test_acces_refuse_aux_autres_roles(base):
 
 
 def test_isolation_entre_deux_clients(base):
-    import db
+    import app.core.db as db
     lina, karim = jeton("client"), inscrire("karim")
     p = proposer(base, lina)
     with http(karim) as c:
@@ -241,7 +241,7 @@ def test_isolation_entre_deux_clients(base):
 
 
 def test_session_expiree_pendant_la_discussion(base):
-    import db
+    import app.core.db as db
     with Chat(jeton("client")) as chat:
         chat.dire("bonjour")
         with db.session() as s, s.begin():
@@ -251,7 +251,7 @@ def test_session_expiree_pendant_la_discussion(base):
 
 
 def test_ollama_arrete_et_modele_absent(base, monkeypatch):
-    import config
+    import app.core.config as config
     from conftest import PORT_FERME
     client = jeton("client")
     base.modeles = ["llama3:latest"]
@@ -265,7 +265,7 @@ def test_ollama_arrete_et_modele_absent(base, monkeypatch):
 
 def test_mcp_sans_jeton_pas_de_compte_de_demonstration(base, monkeypatch):
     import pytest
-    import mcp_server
+    import app.chat.mcp_server as mcp_server
     monkeypatch.setenv("ARTISPRO_CHAT", "1")
     monkeypatch.delenv("ARTISPRO_TOKEN", raising=False)
     with pytest.raises(RuntimeError):
@@ -284,8 +284,8 @@ def test_onglet_ferme_en_pleine_reponse(base, caplog):
 
 
 def test_detection_des_pannes():
-    from ml import diagnostiquer
-    from regles import decrit_une_panne
+    from ml.ml import diagnostiquer
+    from app.chat.regles import decrit_une_panne
     pannes = ["Les toilettes débordent", "Ma porte est bloquée", "Je n'ai plus d'eau chaude", "Pas d’électricité chez moi",
               "Le volet ne s'ouvre plus", "L'évier ne se vide plus"]
     autres = ["Bonjour", "Merci beaucoup", "Quels sont vos tarifs ?", "Je ne veux plus rien", "Où en est ma demande ?"]

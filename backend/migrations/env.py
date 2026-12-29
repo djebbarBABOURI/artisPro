@@ -1,6 +1,6 @@
 from alembic import context
 
-import db
+import app.core.db as db
 
 
 def lancer():

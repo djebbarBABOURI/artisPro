@@ -12,10 +12,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select, update
 
-import auth
-import config
-import db
-import services
+import app.core.auth as auth
+import app.core.config as config
+import app.core.db as db
+import app.services.services as services
 
 journal = logging.getLogger("artispro.courriel")
 R = db.Reinitialisation

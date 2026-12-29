@@ -1,7 +1,7 @@
 """Comptes de démonstration (relançable sans doublons) : python seed.py"""
 from sqlalchemy import select
 
-import db
+import app.core.db as db
 
 # artisans (nom, identifiant e-mail, "artisan", métier, ville)
 COMPTES = [

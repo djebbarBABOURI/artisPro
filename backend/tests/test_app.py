@@ -55,7 +55,7 @@ def test_deux_artisans_ne_prennent_pas_la_meme_demande(base):
 
 
 def test_session_expire_apres_24_heures(base):
-    import db
+    import app.core.db as db
     with http(jeton("client")) as c:
         with db.session() as s:
             session = s.scalar(select(db.SessionConnexion))
@@ -68,7 +68,7 @@ def test_session_expire_apres_24_heures(base):
 
 
 def test_contraintes_de_la_base(base):
-    import db
+    import app.core.db as db
     for requete in ["UPDATE users SET role='pirate'",
                     "INSERT INTO demandes(client_id,texte,ville,metier,urgence) VALUES(999,'x','x','Plomberie','normal')",
                     "INSERT INTO demandes(client_id,texte,ville,metier,urgence,statut) VALUES(2,'x','x','Plomberie','normal','volee')",

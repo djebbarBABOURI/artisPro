@@ -2,7 +2,7 @@
 from sklearn.metrics import classification_report
 from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
 
-from ml import charger, pipeline
+from ml.ml import charger, pipeline
 
 textes, metiers, urgences = charger()
 groupes = [t.removeprefix("bonjour, ").removeprefix("chez moi ") for t in textes]

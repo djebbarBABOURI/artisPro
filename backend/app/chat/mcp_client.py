@@ -7,7 +7,7 @@ from datetime import timedelta
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-import config
+import app.core.config as config
 
 
 class ErreurOutil(Exception):

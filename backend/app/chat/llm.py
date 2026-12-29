@@ -3,7 +3,7 @@ import json
 
 import httpx
 
-import config
+import app.core.config as config
 
 OPTIONS = {"temperature": 0.1, "num_ctx": 4096, "num_predict": 300}
 

@@ -1,6 +1,6 @@
 import asyncio
-import llm
-import config
+import app.chat.llm as llm
+import app.core.config as config
 
 
 async def main():

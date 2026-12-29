@@ -2,8 +2,8 @@
 import json
 import re
 
-from metiers import METIERS
-from ml import normaliser
+from app.core.metiers import METIERS
+from ml.ml import normaliser
 
 PROMPT = """Tu es l'assistant de ArtisPro, un service de dépannage à domicile.
 Réponds en français, en 2 phrases maximum.

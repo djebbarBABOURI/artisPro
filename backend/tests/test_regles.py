@@ -1,8 +1,8 @@
 
 """Tests automatiques des règles de l'assistant ArtisPro."""
 
-import regles
-from ml import diagnostiquer
+import app.chat.regles as regles
+from ml.ml import diagnostiquer
 
 TESTS_PANNE = [
     "Mon évier fuit",

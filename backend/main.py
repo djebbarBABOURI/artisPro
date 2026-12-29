@@ -10,20 +10,20 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 
-import auth
-import chat
-import comptes
-import contact
-import galerie
-import regles
+import app.core.auth as auth
+import app.chat.chat as chat
+import app.routes.comptes as comptes
+import app.routes.contact as contact
+import app.routes.galerie as galerie
+import app.chat.regles as regles
 import time
-import config
-import db
-import services
-import courriel
-import notifications
-from ml import diagnostiquer
-from metiers import METIERS as LISTE_METIERS
+import app.core.config as config
+import app.core.db as db
+import app.services.services as services
+import app.services.courriel as courriel
+import app.routes.notifications as notifications
+from ml.ml import diagnostiquer
+from app.core.metiers import METIERS as LISTE_METIERS
 
 ORIGINES = ["http://localhost:5173", "http://127.0.0.1:5173"]
 sockets: dict[WebSocket, int] = {}

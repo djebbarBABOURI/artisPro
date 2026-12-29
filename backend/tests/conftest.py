@@ -93,7 +93,7 @@ def serveurs():
     llm = ThreadingHTTPServer(("127.0.0.1", PORT_LLM), Gestionnaire)
     threading.Thread(target=llm.serve_forever, daemon=True).start()
 
-    import db
+    import app.core.db as db
     from sqlalchemy import text
     with db.moteur().begin() as c:  # l'API vérifie au démarrage que le schéma existe
         c.execute(text("SELECT 1 FROM users LIMIT 1"))
@@ -121,8 +121,8 @@ COMPTES_TEST = [
 
 @pytest.fixture
 def base(serveurs, monkeypatch):
-    import config
-    import db
+    import app.core.config as config
+    import app.core.db as db
     import seed
     from sqlalchemy import text
 
