@@ -1,5 +1,5 @@
-import { useApi } from "./artisans";
-import Pagine, { useParPage } from "./pages";
+import { useApi } from "../artisans/artisans";
+import Pagine, { useParPage } from "../ui/pages";
 
 export default function TestimonialsSection() {
     const { liste } = useApi("/avis");

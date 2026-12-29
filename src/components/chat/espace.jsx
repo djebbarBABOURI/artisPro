@@ -1,9 +1,9 @@
-import { locale } from "../i18n";
+import { locale } from "../../lib/i18n";
 import { useEffect, useState } from "react";
-import { Avatar, PhotoProfil } from "./galerie";
-import { JOURS } from "./calendrier";
-import Pagine from "./pages";
-import Barre, { contient } from "./barre";
+import { Avatar, PhotoProfil } from "../artisans/galerie";
+import { JOURS } from "../demandes/calendrier";
+import Pagine from "../ui/pages";
+import Barre, { contient } from "../ui/barre";
 
 export function Compte({ api, token, onMaj, demandes = [] }) {
     const [p, setP] = useState(null);

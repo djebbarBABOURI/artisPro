@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { CircleCheck, House, Paperclip, Send, X } from "lucide-react";
-import Logo from "../components/logo";
-import Suivi from "../components/suivi";
+import Logo from "../components/layout/logo";
+import Suivi from "../components/support/suivi";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 const MAX = 2 * 1024 * 1024;

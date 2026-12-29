@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, CheckCircle2, Clock, FileText, MessageCircle, Siren, Star, UserCog, Users, Wallet } from "lucide-react";
-import { locale } from "../i18n";
+import { locale } from "../../lib/i18n";
 
 const STATUTS = [["nouvelle", "En attente d’un devis", Clock, "#4c6fd1"], ["devis", "Devis reçu", FileText, "#ffa800"], ["acceptee", "Rendez-vous fixé", CalendarDays, "#ff7a00"], ["terminee", "Terminée", CheckCircle2, "#1f9d63"]];
 

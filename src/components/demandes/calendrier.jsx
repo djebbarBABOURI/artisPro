@@ -1,7 +1,7 @@
-import { locale } from "../i18n";
+import { locale } from "../../lib/i18n";
 import { useEffect, useState } from "react";
 import { CalendarDays } from "lucide-react";
-import Pagine from "./pages";
+import Pagine from "../ui/pages";
 
 export const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 

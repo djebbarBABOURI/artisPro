@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { House, KeyRound } from "lucide-react";
-import Logo from "../components/logo";
+import Logo from "../components/layout/logo";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 

@@ -1,5 +1,5 @@
-import clair from "../assets/artispro.png";
-import sombre from "../assets/artispro-sombre.png";
+import clair from "../../assets/artispro.png";
+import sombre from "../../assets/artispro-sombre.png";
 
 // fonceToujours : pour un fond bleu nuit, quel que soit le thème
 export default function Logo({ className = "h-12", fonceToujours = false }) {

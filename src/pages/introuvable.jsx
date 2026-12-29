@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import NavBar from "../components/navbar";
+import NavBar from "../components/layout/navbar";
 
 export default function Introuvable() {
     return (

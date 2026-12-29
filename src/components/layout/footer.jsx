@@ -1,6 +1,6 @@
 
 import React from "react";
-import Logo from "../components/logo";
+import Logo from "./logo";
 import { Link as ScrollLink } from "react-scroll";
 
 function Footer() {

@@ -1,9 +1,9 @@
 // Administrateur : messages reçus, pièces jointes et réponses.
 import { useEffect, useState } from "react";
 import { Paperclip } from "lucide-react";
-import Barre, { contient } from "./barre";
-import Pagine from "./pages";
-import { locale } from "../i18n";
+import Barre, { contient } from "../ui/barre";
+import Pagine from "../ui/pages";
+import { locale } from "../../lib/i18n";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 

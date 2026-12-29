@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { Bell, CalendarDays, ChartColumn, ClipboardList, LayoutDashboard, LogOut, Menu, MessageCircle, Users, X, LifeBuoy } from "lucide-react";
 import Logo from "./logo";
-import { Avatar } from "./galerie";
-import logoCourt from "../assets/artispro-sombreShort.png";
+import { Avatar } from "../artisans/galerie";
+import logoCourt from "../../assets/artispro-sombreShort.png";
 
 const LIENS = [
     ["tableau", "Tableau de bord", LayoutDashboard],

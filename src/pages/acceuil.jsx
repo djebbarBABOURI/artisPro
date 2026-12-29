@@ -1,9 +1,9 @@
-import Header from '../components/header';
-import Artisans from '../components/artisans';
-import Info from '../components/info';
-import { Methode, Villes } from '../components/sections';
-import Footer from '../components/footer';
-import TestimonialsSection from '../components/TestimonialsSection';
+import Header from '../components/accueil/header';
+import Artisans from '../components/artisans/artisans';
+import Info from '../components/accueil/info';
+import { Methode, Villes } from '../components/accueil/sections';
+import Footer from '../components/layout/footer';
+import TestimonialsSection from '../components/accueil/TestimonialsSection';
 function Acceuil() {
 
     return (

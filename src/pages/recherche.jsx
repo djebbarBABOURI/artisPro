@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BrickWall, Flame, Hammer, Paintbrush, Search, SlidersHorizontal, Sprout, Star, Wrench, X, Zap } from "lucide-react";
-import Groupe, { Puce } from "../components/filtres";
-import NavBar from "../components/navbar";
-import { useMetiers } from "../components/metiers";
-import { Fiche, useApi } from "../components/artisans";
-import Pagine, { useParPage } from "../components/pages";
+import Groupe, { Puce } from "../components/artisans/filtres";
+import NavBar from "../components/layout/navbar";
+import { useMetiers } from "../components/artisans/metiers";
+import { Fiche, useApi } from "../components/artisans/artisans";
+import Pagine, { useParPage } from "../components/ui/pages";
 
 const ICONES = { Plomberie: Wrench, "Electricité": Zap, Chauffage: Flame, Peinture: Paintbrush, Menuiserie: Hammer, "Maçonnerie": BrickWall, Jardinage: Sprout };
 

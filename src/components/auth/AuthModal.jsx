@@ -1,7 +1,7 @@
-import { useMetiers } from "./metiers";
+import { useMetiers } from "../artisans/metiers";
 import { useEffect, useRef, useState } from "react";
 import { LogIn, UserPlus, X } from "lucide-react";
-import TexteIcone from "./texteIcone";
+import TexteIcone from "../ui/texteIcone";
 import { Link } from "react-router-dom";
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import FeatureCard from './FeatureCard';
+import FeatureCard from '../accueil/FeatureCard';
 
 function Info() {
     return (

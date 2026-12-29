@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Avatar, Vignettes } from "./galerie";
-import { JOURS } from "./calendrier";
-import Pagine, { useParPage } from "./pages";
+import { Avatar, Vignettes } from "../artisans/galerie";
+import { JOURS } from "../demandes/calendrier";
+import Pagine, { useParPage } from "../ui/pages";
 import { CalendarDays, FileText, Images, MessageCircle, Phone, X } from "lucide-react";
-import TexteIcone from "./texteIcone";
+import TexteIcone from "../ui/texteIcone";
 
 const ONGLETS = [["Disponibilités", CalendarDays], ["Réalisations", Images], ["Contact", Phone]];
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";

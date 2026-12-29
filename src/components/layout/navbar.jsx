@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CircleUser, LogIn, UserPlus } from "lucide-react";
-import Logo from "../components/logo";
-import AuthModal from "./AuthModal";
+import Logo from "./logo";
+import AuthModal from "../auth/AuthModal";
 
 // Icône seule sur mobile, texte à partir de 640 px
 const contenu = (Icone, texte) => <>

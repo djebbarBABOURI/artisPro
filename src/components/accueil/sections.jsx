@@ -1,7 +1,7 @@
 import { MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useApi } from "./artisans";
-import Pagine, { useParPage } from "./pages";
+import { useApi } from "../artisans/artisans";
+import Pagine, { useParPage } from "../ui/pages";
 
 const ETAPES = [["Décrire", "Expliquez votre panne en quelques mots"], ["Comparer", "Recevez les devis des artisans"], ["Réserver", "Choisissez un créneau qui vous convient"], ["Noter", "Donnez votre avis après le travail"]];
 

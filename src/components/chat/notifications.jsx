@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ClipboardList, MessageCircle } from "lucide-react";
-import Barre, { contient } from "./barre";
+import Barre, { contient } from "../ui/barre";
 
 export function useNotifications({ session, api, version, demandes, vue }) {
     const token = session?.token;

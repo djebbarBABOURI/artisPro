@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { House, LogIn } from "lucide-react";
-import AuthModal from "../components/AuthModal";
-import Logo from "../components/logo";
+import AuthModal from "../components/auth/AuthModal";
+import Logo from "../components/layout/logo";
 
 const DELAI = 6;
 

@@ -1,6 +1,6 @@
-import { useMetiers } from "./metiers";
+import { useMetiers } from "../artisans/metiers";
 import { useState } from "react";
-import Pagine from "./pages";
+import Pagine from "../ui/pages";
 
 export function Reservation({ api, token, ville = "", onCree }) {
     const METIERS = useMetiers();

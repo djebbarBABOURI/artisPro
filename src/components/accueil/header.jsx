@@ -1,11 +1,11 @@
-import { useMetiers } from './metiers'
+import { useMetiers } from '../artisans/metiers'
 import React from 'react'
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Navbar from './navbar'
-import { useApi } from './artisans'
-import { Avatar } from './galerie'
-import photo from '../assets/artisan.png'
+import Navbar from '../layout/navbar'
+import { useApi } from '../artisans/artisans'
+import { Avatar } from '../artisans/galerie'
+import photo from '../../assets/artisan.png'
 import { Search, ChevronDown, Star } from "lucide-react";
 
 function Header() {
