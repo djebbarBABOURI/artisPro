@@ -38,7 +38,7 @@ async def ouvrir(jeton: str):
     # Le SDK n'y ajoute que quelques variables système : DATABASE_URL n'est pas transmise.
     parametres = StdioServerParameters(
         command=sys.executable,
-        args=[str(config.DOSSIER / "mcp_server.py")],
+        args=["-m", "app.chat.mcp_server"],
         cwd=str(config.DOSSIER),
         env={"ARTISPRO_TOKEN": jeton, "ARTISPRO_CHAT": "1", "ARTISPRO_API": config.ARTISPRO_API,
              "PYTHONUTF8": "1", "PYTHONWARNINGS": "ignore::FutureWarning"},

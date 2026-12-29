@@ -56,6 +56,7 @@ def tester(titre, fonction, exemples):
 
     print(f"Résultat : {reussites}/{len(exemples)}")
 
+tester.__test__ = False 
 
 def resultat_obtenu(entree, attendu):
     return regles.ville_repondue(entree) == attendu
