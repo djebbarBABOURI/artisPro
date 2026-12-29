@@ -33,9 +33,9 @@ export default function AuthModal({ mode, setMode, onOk }) {
             const r = await fetch(API + (nouveau ? "/inscription" : "/connexion"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
             const data = await r.json();
             if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Vérifiez les champs saisis.");
-            sessionStorage.setItem("artispro", JSON.stringify(data)); // même clé de session qu'avant
             setEtat("ok");
             if (data.attente) { window.alert("Compte créé. Un administrateur doit le valider avant votre première connexion."); setMode(null); return; }
+            sessionStorage.setItem("artispro", JSON.stringify(data));
             setTimeout(() => onOk(data), 700);
         } catch (err) {
             setErreurs({
