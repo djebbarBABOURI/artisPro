@@ -31,10 +31,12 @@ python -m alembic -c alembic.ini upgrade head
 python seed.py
 ```
 
+Pour l'envoi des courriels, ajouter dans `.env` : `SMTP_HOST`, `SMTP_PORT` (587 par défaut), `SMTP_FROM`, `SMTP_USER` et `SMTP_PASSWORD`.
+
 Vérifier la connexion (résultat attendu : `Connexion PostgreSQL OK`) :
 
 ```powershell
-python -c "import db; c = db.moteur().connect(); print('Connexion PostgreSQL OK'); c.close()"
+python -c "import app.core.db as db; c = db.moteur().connect(); print('Connexion PostgreSQL OK'); c.close()"
 ```
 
 ## 3. Lancement
@@ -64,36 +66,36 @@ Le retour en arrière (`downgrade`) n'est pas possible avec les migrations actue
 
 ## 5. Diagnostic (scikit-learn)
 
-`ml.py` propose le métier et l'urgence (TF-IDF et régression logistique), à partir de `data.csv`.
+`ml/ml.py` propose le métier et l'urgence (TF-IDF et régression logistique), à partir de `ml/data.csv`.
 
 ```powershell
-python evaluer.py
+python -m ml.evaluer
 ```
 
-Évaluation sur 1 400 descriptions, validation croisée en 5 groupes (`StratifiedGroupKFold`), qui limite les fuites entre variantes d'une même description.
+Évaluation sur 1 406 descriptions, validation croisée en 5 groupes (`StratifiedGroupKFold`), qui limite les fuites entre variantes d'une même description.
 
 | Indicateur | Métier | Urgence |
 |---|---|---|
-| Accuracy | 94 % | 97 % |
-| Précision (macro) | 94 % | 97 % |
-| Rappel (macro) | 93 % | 97 % |
-| F1-score (macro) | 94 % | 97 % |
+| Accuracy | 93 % | 98 % |
+| Précision (macro) | 93 % | 98 % |
+| Rappel (macro) | 93 % | 98 % |
+| F1-score (macro) | 93 % | 98 % |
 
 | Métier | F1-score |
 |---|---|
 | Chauffage | 96 % |
-| Plomberie | 96 % |
+| Peinture | 96 % |
 | Menuiserie | 94 % |
-| Peinture | 94 % |
+| Plomberie | 94 % |
 | Électricité | 93 % |
 | Jardinage | 92 % |
 | Maçonnerie | 90 % |
 
-Urgence : F1-score de 97 % pour « normal » comme pour « urgent ». La maçonnerie reste la catégorie à améliorer.
+Urgence : F1-score de 98 % pour « normal » comme pour « urgent ». La maçonnerie reste la catégorie à améliorer.
 
 ## 6. Assistant (Ollama et MCP)
 
-Ollama exécute en local le modèle `qwen2.5:3b`, qui choisit les outils à appeler. Le backend lance lui-même `mcp_server.py` (transport STDIO). Dans le site, aucune demande n'est envoyée sans la confirmation du client.
+Ollama exécute en local le modèle `qwen2.5:3b`, qui choisit les outils à appeler. Le backend lance lui-même `app/chat/mcp_server.py` (transport STDIO). Dans le site, aucune demande n'est envoyée sans la confirmation du client.
 
 | Outil | Paramètres | Rôle |
 |---|---|---|
@@ -102,7 +104,7 @@ Ollama exécute en local le modèle `qwen2.5:3b`, qui choisit les outils à appe
 | `mes_demandes` | aucun | Lister ses demandes |
 | `creer_demande` | `texte`, `ville`, `metier` | Préparer une demande |
 
-`metier` doit être une valeur de `metiers.METIERS` : Plomberie, Electricité, Chauffage, Peinture, Menuiserie, Maçonnerie, Jardinage.
+`metier` doit être une valeur de `app.core.metiers.METIERS` : Plomberie, Electricité, Chauffage, Peinture, Menuiserie, Maçonnerie, Jardinage.
 
 ## 7. Tester avec MCP Inspector
 
@@ -116,7 +118,7 @@ npx -y @modelcontextprotocol/inspector
 |---|---|
 | Transport | `STDIO` |
 | Command | `<chemin du projet>\backend\.venv\Scripts\python.exe` |
-| Arguments | `mcp_server.py` |
+| Arguments | `-m app.chat.mcp_server` |
 | Working Directory | `<chemin du projet>\backend` |
 
 Variables d'environnement, avec un compte client validé de `seed.py` :
