@@ -42,7 +42,7 @@ python -c "import app.core.db as db; c = db.moteur().connect(); print('Connexion
 ## 3. Lancement
 
 ```powershell
-ollama pull qwen2.5:3b
+ollama pull qwen3:8b
 python -m uvicorn main:app --reload
 ```
 
@@ -95,7 +95,7 @@ Urgence : F1-score de 98 % pour « normal » comme pour « urgent ». La maçonn
 
 ## 6. Assistant (Ollama et MCP)
 
-Ollama exécute en local le modèle `qwen2.5:3b`, qui choisit les outils à appeler. Le backend lance lui-même `app/chat/mcp_server.py` (transport STDIO). Dans le site, aucune demande n'est envoyée sans la confirmation du client.
+Ollama exécute en local le modèle `qwen3:8b`, qui choisit les outils à appeler. Le backend lance lui-même `app/chat/mcp_server.py` (transport STDIO). Dans le site, aucune demande n'est envoyée sans la confirmation du client.
 
 | Outil | Paramètres | Rôle |
 |---|---|---|

@@ -256,7 +256,7 @@ def test_ollama_arrete_et_modele_absent(base, monkeypatch):
     client = jeton("client")
     base.modeles = ["llama3:latest"]
     with http(client) as c, Chat(client) as chat:
-        assert "ollama pull qwen2.5:3b" in c.get("/chat/etat").json()["probleme"]
+        assert "ollama pull qwen3:8b" in c.get("/chat/etat").json()["probleme"]
         assert "ollama pull" in de_type(chat.dire("bonjour"), "erreur")[0]["texte"]
         monkeypatch.setattr(config, "OLLAMA_URL", f"http://127.0.0.1:{PORT_FERME}")
         assert "ne répond pas" in c.get("/chat/etat").json()["probleme"]

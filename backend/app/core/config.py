@@ -16,7 +16,7 @@ def url_base(url: str) -> str:
 
 DATABASE_URL = url_base(os.getenv("DATABASE_URL", ""))
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
 
 ARTISPRO_API = os.getenv("ARTISPRO_API", "http://127.0.0.1:8000")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")

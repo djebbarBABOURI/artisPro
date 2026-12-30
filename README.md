@@ -19,7 +19,7 @@ Plateforme qui met en relation des clients et des artisans.
 | Serveur | FastAPI, SQLAlchemy, Alembic |
 | Base de données | PostgreSQL |
 | Diagnostic | scikit-learn |
-| Assistant | Ollama (`qwen2.5:3b`) et MCP |
+| Assistant | Ollama (`qwen3:8b`) et MCP |
 
 ## Architecture
 ```text

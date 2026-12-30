@@ -31,7 +31,7 @@ if "test" not in (_test.database or "") or (_principale and make_url(_principale
 
 PORT_API, PORT_LLM, PORT_FERME = port_libre(), port_libre(), port_libre()
 os.environ.update(DATABASE_URL=URL_TEST, ARTISPRO_API=f"http://127.0.0.1:{PORT_API}",
-                  OLLAMA_URL=f"http://127.0.0.1:{PORT_LLM}", OLLAMA_MODEL="qwen2.5:3b", ARTISPRO_TZ="Africa/Algiers")
+                  OLLAMA_URL=f"http://127.0.0.1:{PORT_LLM}", OLLAMA_MODEL="qwen3:8b", ARTISPRO_TZ="Africa/Algiers")
 
 
 class FauxOllama:
@@ -41,7 +41,7 @@ class FauxOllama:
         self.reinitialiser()
 
     def reinitialiser(self):
-        self.reponses, self.requetes, self.modeles, self.delai = [], [], ["qwen2.5:3b"], 0
+        self.reponses, self.requetes, self.modeles, self.delai = [], [], ["qwen3:8b"], 0
 
     def texte(self, contenu):
         self.reponses.append({"content": contenu})
