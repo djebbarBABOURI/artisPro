@@ -19,6 +19,8 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
 ARTISPRO_API = os.getenv("ARTISPRO_API", "http://127.0.0.1:8000")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
+RAG_SEUIL = float(os.getenv("RAG_SEUIL", "0.45"))
 FUSEAU = ZoneInfo(os.getenv("ARTISPRO_TZ", "Africa/Algiers"))
 
 APP_URL = os.getenv("APP_URL", "http://localhost:5173").rstrip("/")

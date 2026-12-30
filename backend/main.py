@@ -24,6 +24,7 @@ import app.services.courriel as courriel
 import app.routes.notifications as notifications
 from ml.ml import diagnostiquer
 from app.core.metiers import METIERS as LISTE_METIERS
+import app.routes.aide as aide
 
 ORIGINES = ["http://localhost:5173", "http://127.0.0.1:5173"]
 sockets: dict[WebSocket, int] = {}
@@ -208,6 +209,7 @@ app.include_router(galerie.router)
 app.include_router(notifications.router)
 app.include_router(contact.router)
 app.include_router(courriel.router)
+app.include_router(aide.router)
 courriel.apres_reinitialisation = lambda email: echecs.pop(email, None)
 
 @app.websocket("/ws")
