@@ -78,7 +78,7 @@ export default function Aide() {
     }
 
     const moi = (texte) => (
-        <p data-brut className="ms-auto w-fit max-w-[85%] break-words rounded-2xl rounded-ee-sm bg-[#ffa800] px-4 py-2 font-semibold text-[#0f2340]">{texte}</p>
+        <p data-brut dir="auto" className="ms-auto w-fit max-w-[85%] break-words rounded-2xl rounded-ee-sm bg-[#ffa800] px-4 py-2 font-semibold text-[#0f2340]">{texte}</p>
     );
 
     return (
@@ -108,7 +108,7 @@ export default function Aide() {
                         {SUJETS[sujet][2].map((q) => (
                             <li key={q}>
                                 <button type="button" className="carte w-full text-start text-sm hover:border-[#ffa800] disabled:opacity-50"
-                                    disabled={!!enCours} onClick={() => demander(q)}>{q}</button>
+                                    disabled={!!enCours} onClick={(e) => demander(e.currentTarget.textContent)}>{q}</button>
                             </li>
                         ))}
                     </ul>
@@ -135,11 +135,11 @@ export default function Aide() {
                             <div key={i} className="space-y-2">
                                 {moi(x.question)}
                                 <div className="w-fit max-w-[92%] space-y-2 rounded-2xl rounded-es-sm border border-gray-200 px-4 py-3">
-                                    <p data-brut className="whitespace-pre-wrap break-words">{avecLiens(x.reponse)}</p>
+                                    <p data-brut dir="auto" className="whitespace-pre-wrap break-words">{avecLiens(x.reponse)}</p>
                                     {x.sources.map((s) => (
                                         <details key={s.numero} className="text-sm">
-                                            <summary className="cursor-pointer font-semibold text-gray-600">[{s.numero}] {s.titre}</summary>
-                                            <p data-brut className="mt-1 whitespace-pre-wrap border-s-4 border-[#ffa800] ps-3">{s.texte}</p>
+                                            <summary data-brut className="cursor-pointer font-semibold text-gray-600">[{s.numero}] {s.titre}</summary>
+                                            <p data-brut dir="auto" className="mt-1 whitespace-pre-wrap border-s-4 border-[#ffa800] ps-3">{s.texte}</p>
                                         </details>
                                     ))}
                                     <button type="button" className="flex items-center gap-1 text-xs text-gray-600" onClick={() => copier(x.reponse, i)}>
@@ -162,7 +162,7 @@ export default function Aide() {
                     </div>
 
                     <form onSubmit={(e) => { e.preventDefault(); demander(saisie); }} className="flex items-end gap-2">
-                        <textarea rows="2" maxLength={500} value={saisie} onChange={(e) => setSaisie(e.target.value)}
+                        <textarea dir="auto" rows="2" maxLength={500} value={saisie} onChange={(e) => setSaisie(e.target.value)}
                             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); demander(saisie); } }}
                             className="champ min-w-0 flex-1 resize-none" aria-label="Votre question" placeholder="Écrivez votre question" />
                         <button className="btn flex items-center gap-2" disabled={saisie.trim().length < 2 || !!enCours}>
