@@ -6,6 +6,7 @@ import Application from './pages/app'
 import MotDePasse from "./pages/motdepasse";
 import Introuvable from "./pages/introuvable";
 import Contact from './pages/contact'
+import Aide from './pages/aide'
 function App() {
     return (
         <Routes>
@@ -14,6 +15,7 @@ function App() {
             <Route path="/mot-de-passe" element={<MotDePasse />} />
             <Route path="/app" element={<Application />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/aide" element={<Aide />} />
             <Route path="*" element={<Introuvable />} />
         </Routes>
     )

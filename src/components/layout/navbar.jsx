@@ -19,6 +19,7 @@ export default function Navbar() {
             <Link to="/"><Logo /></Link>
             <nav className="ms-auto flex flex-wrap items-center justify-end gap-2 text-sm">
                 <Link to="/artisans" className="px-2 font-semibold hover:text-blue-600">Artisans</Link>
+                <Link to="/aide" className="px-2 font-semibold hover:text-blue-600">Aide</Link>
                 {connecte
                     ? <Link to="/app" className="btn icone-mobile" aria-label="Mon espace" title="Mon espace">{contenu(CircleUser, "Mon espace")}</Link>
                     : <>

@@ -83,3 +83,12 @@ npm run dev
 3. Ouvrir http://localhost:5173
 
 Par défaut, l'interface appelle l'API sur `http://localhost:8000`. Pour une autre adresse, définir `VITE_API_URL` dans un fichier `.env` à la racine.
+
+
+## Aide documentaire (RAG)
+Page `/aide` : questions sur la plateforme, réponses avec sources et prise en compte du contexte.
+
+- `backend/app/rag/` : moteur de recherche et de réponse
+- `backend/app/routes/aide.py` : route `POST /aide`
+- `backend/documents/` : textes consultés
+- `src/pages/aide.jsx` : interface

@@ -156,3 +156,9 @@ Exemples (choisir l'outil, remplir, puis **Run**) :
 ```powershell
 python -m pytest -v
 ```
+
+## 9. Aide documentaire (RAG)
+
+```powershell
+ollama pull bge-m3
+```
